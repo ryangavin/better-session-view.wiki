@@ -23,7 +23,8 @@ through a Max for Live device — it never touches your `.als` file.
 | [Naming scenes](Naming) | the convention, and renaming a whole song at once |
 | [Roles](Roles) | tagging what a scene is for — intro, verse, chorus, jam |
 | [Color](Color) | clips, songs, and coloring a whole set from a rule |
-| [The running order](The-running-order) | dragging songs into the order you want |
+| [The running order](The-running-order) | dragging songs and scenes into the order you want |
+| [Moving clips](Moving-clips) | dragging clips between slots |
 
 ## When it goes wrong
 
@@ -46,4 +47,4 @@ you're labelling a set. See [Playing things](Playing-things).
 **Live's ⌘Z will not bring back anything this app writes.** Renames and recolors go
 straight into Live's object model, which doesn't participate in Live's undo history.
 The app provides its own single-level undo instead. See [Undo](Undo) — including the
-one operation that has no undo at all.
+operations that have no undo at all: reordering scenes, and moving clips.

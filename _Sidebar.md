@@ -7,6 +7,7 @@
 - [Roles](Roles)
 - [Color](Color)
 - [The running order](The-running-order)
+- [Moving clips](Moving-clips)
 - [Undo](Undo)
 - [Keyboard reference](Keyboard-reference)
 - [Troubleshooting](Troubleshooting)

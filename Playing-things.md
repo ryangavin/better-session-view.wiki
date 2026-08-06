@@ -15,19 +15,23 @@ songs, and nothing plays.
 
 | | plain — organizing | with ⌘ |
 |---|---|---|
-| **clip cell** | click selects · ⇧ extends a block · ⌥ toggles | ⌘-click **fires the clip** |
-| **scene name** | click selects the row · ⇧ extends over scenes | ⌘-click **fires the scene** |
+| **clip cell** | click selects · ⇧ extends a block · drag moves it | ⌘-click **fires the clip** |
+| **scene name** | click selects the row · ⇧ extends · the number drags | ⌘-click **fires the scene** |
 | **song header** | click folds · the title selects · drag reorders | — |
-| **track header** | click a group to collapse | ⌘-click **stops that track** |
+| **track header** | click a group to fold it | ⌘-click **stops that track** |
+| **group header** | click folds the group | ⌘-click **stops the whole group** |
 | **arrow keys** | `↑ ↓ ← →` move the active cell | `⌘↑ ⌘↓` **move and fire** · `⌘⏎` fire |
 
-Two deliberate exceptions:
+Two deliberate exceptions, both the same idea — firing is the button's only job, so it
+gets to be visible rather than a modifier away:
 
-- **The ▶ button in the scene gutter fires on a plain click.** Firing is that button's
-  only job, and launching a scene is the primary gesture — it has to be visible rather
-  than a modifier away.
-- **⌥, not ⌘, adds to a selection.** That inverts the usual macOS idiom, because ⌘ is
-  spoken for above and launching earns the scarcer key.
+- **The ▶ in the scene gutter** fires that scene. Launching a scene is the primary
+  gesture in a set.
+- **The ▶ in a group's slot** fires the group — every clip it holds in that scene. A
+  group slot has nothing to select, so there is no selection for the modifier to protect.
+
+**⌥ does nothing on a click.** It used to add to a selection; ⇧ already does that, and
+one key for the idea is enough.
 
 ## The sweep
 

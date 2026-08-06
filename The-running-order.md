@@ -3,7 +3,7 @@
 > **This is the only thing in the app that can destroy work, and the only write with no
 > undo on our side.** Read [Undo](Undo) before using it in anger.
 
-Two ways to reorder, for two different jobs.
+Three ways to reorder, for three different jobs.
 
 ## Dragging one song in the grid
 
@@ -29,6 +29,21 @@ A log line afterwards is too late to be a decision.
 
 **Fold the songs first.** A folded song is draggable, which is the whole point of
 folding — a hundred-song set becomes a table of contents you can reorder.
+
+## Dragging one scene
+
+**Drag a scene by its number** to move that single scene. Same amber line, same rules,
+same lack of undo — a scene is a run of one, and it goes through exactly the machinery
+above.
+
+The number is the grip rather than the whole row, because the row already means *select*
+and ⇧ already means *extend*; making the row draggable would have one gesture stealing
+from another. Clicking the number still selects the row — a drag and a click are
+different gestures.
+
+**If the scene you grab is part of a selection, the whole selection moves** — including
+scenes that aren't next to each other. Grab a scene outside the selection and only that
+one travels.
 
 ## Setting the whole order at once
 

@@ -50,9 +50,14 @@ the snapshot, and a snapshot holds nothing that could rebuild a deleted scene's 
 move therefore *clears* the undo entry — a ⌘Z that wrote clip names against the wrong rows
 would be worse than no undo at all.
 
-Instead, a move asks Live to group itself into one step in **Live's own** history, and
-the log says whether Live agreed. Treat that as a safety net that hasn't been proven, not
-as a guarantee. **Save before you reorder.** See
+**Moving clips has no undo either, for a different reason.** A clip drag *overwrites*
+whatever was in the slot it lands on, and a snapshot holds nothing that can rebuild an
+overwritten clip. Dragging the clips back would restore their positions and not the
+casualties, so this clears the undo entry too. See [Moving clips](Moving-clips).
+
+Instead, both moves ask Live to group themselves into one step in **Live's own** history,
+and the log says whether Live agreed. Treat that as a safety net that hasn't been proven,
+not as a guarantee. **Save before you reorder or move clips in bulk.** See
 [The running order](The-running-order).
 
 ## Where failures show up

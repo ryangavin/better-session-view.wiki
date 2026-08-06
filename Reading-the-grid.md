@@ -4,15 +4,14 @@ The grid is scenes down, tracks across — the same shape as Live's Session View
 room to actually read it. Everything else in the app opens from it and closes again.
 
 ```
-┌─ header ─ status pills · playback · fold · S M L · log · snapshot ─┐
-├─ track groups ────────────────────────────────────────────────────┤
-├─ track names ─────────────────────────────────────────────────────┤
-│ order…  color… │                                                  │
-│  ▾ 128 Bm NIGHTFALL ·············· mixed color · part 2 of 2      │  ← song header
-│  ▶ 12  [CHORUS]  @128-Bm NIGHTFALL │ ■  ■     ■ │                 │  ← scene row
-│  ▶ 13  [VERSE]   @128-Bm NIGHTFALL │ ■     ■    │                 │
-├─ the rail opens on the right when you pick something ─────────────┤
-└─ counts along the bottom edge ────────────────────────────────────┘
+┌─ header ─ pills · playback · fold · S M L · meters · log · snapshot ─┐
+├─ track headers, each in its own Live color, groups banded on top ───┤
+│ order…  color… │                                                    │
+│  ▾ 128 Bm NIGHTFALL ················ mixed color · part 2 of 2      │  ← song header
+│  ▶ 12  [CHORUS]  @128-Bm NIGHTFALL │ ■  ■     ■ │                   │  ← scene row
+│  ▶ 13  [VERSE]   @128-Bm NIGHTFALL │ ■     ■    │                   │
+├─ the rail opens on the right when you pick something ───────────────┤
+└─ counts along the bottom edge ──────────────────────────────────────┘
 ```
 
 ## Two panes that start closed
@@ -33,7 +32,7 @@ they're for glancing at after a snapshot or before an apply.
 
 Two kinds of selection, deliberately separate:
 
-- **Clips** — click a cell. ⇧-click extends a block, ⌥-click toggles one cell.
+- **Clips** — click a cell. ⇧-click extends a block.
 - **Scenes** — click a **scene name**. ⇧ extends over scenes. Selected scene rows get an
   amber left edge.
 
@@ -68,8 +67,8 @@ Each run of scenes belonging to one song gets a **full-width header row** above 
 - **Click a header** to fold that song down to just the header row.
 - **Click the song title** in a header to select every scene of that song — across all
   its runs — and unfold it first.
-- **Drag a header** to move that whole run of scenes. See
-  [The running order](The-running-order).
+- **Drag a header** to move that whole run of scenes, or **drag a scene by its number**
+  to move that one scene. See [The running order](The-running-order).
 - The **hamburger** in the header folds or unfolds every song at once. A hundred songs
   fold to a hundred rows, which turns the set into a table of contents.
 
@@ -103,18 +102,52 @@ A few things you'll see on a header:
 
 None of those are errors. They're the grid telling you something to go and decide.
 
-## Track groups
+## Track headers, and groups
 
-Group tracks are the header row above the track names, spanning their members. Click a
-group header to collapse it; click the folded column to expand it again.
+**Every track header is filled with that track's own color from Live**, so the grid
+reads the way your set does. A group track is a column like it is in Live — a real
+track, sitting at the head of the tracks it contains — and a colored bar runs along the
+top of the group and everything in it, showing how far it reaches.
 
-A collapsed group becomes one column showing **how many of its tracks have a clip in
-that scene**, tinted with the group's color — so you can still see where the material is
-without expanding.
+```
+ ┌────────────────────────────────────┐  ← the group's bar, unbroken
+ │ PADS    ⊙ │ SPARKLE │ BEATING │  …     ← the group, then its tracks
+ ├───────────┼─────────┼─────────┤
+ │  ▶     3  │    ■    │         │       ← the group's slot: fire it, and a count
+```
 
-Collapsing never writes to Live. It's re-seeded from Live's own fold state on every
-snapshot, so your local toggles win until the next one. Selection is left alone when a
-group collapses, which does mean the selected count can exceed what's on screen.
+**The ⊙ badge on the right of a header marks a group** — a circled chevron, the way Live
+draws it, and the fastest way to tell a group column from an ordinary track. Click
+anywhere on the header to fold the group: its tracks hide behind it and the chevron
+turns. Click again to unfold.
+
+**Folding writes to Live.** Fold a group here and it folds in Live's Session View too,
+which means it survives your next snapshot. (It didn't always: before this, every write
+silently unfolded whatever you had folded.)
+
+### A group's slots
+
+A group track has real clip slots, and firing one **fires every clip the group holds in
+that scene** — exactly what the same slot does in Live. Its color is the first of those
+clips, again like Live.
+
+- **▶ fires the group.** Plain click, no ⌘ — see [Playing things](Playing-things) for
+  why this is one of the two exceptions to that rule.
+- **The number** is how many of the group's tracks have a clip in that scene. That's the
+  thing a folded group hides and nothing else on screen answers.
+- **⌘-click a group's header** stops the whole group.
+
+A group slot holds no clip of its own, so it can't be selected, named or colored, and
+the arrow keys step over it.
+
+Selection is left alone when a group folds, which does mean the selected count can
+exceed what's on screen.
+
+## Meters
+
+The **meter icon** in the header turns on output level meters in the track headers.
+Only tracks you can actually see are metered — fold a group and its members stop
+reporting — so the stream costs nothing for the tracks that are off screen.
 
 ## Column widths
 
