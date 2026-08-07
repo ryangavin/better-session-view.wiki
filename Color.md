@@ -10,15 +10,19 @@ Three separate things get colored, and they answer different questions:
 
 ## Color writes on click
 
-Click a swatch and it's written. No preview, no confirm.
+The rail's **Song color** and **Clip color** controls each show the current color and open
+Live's palette when you press them. Pick a swatch and it's written — no preview, no
+confirm, and the palette closes behind you.
 
-That's deliberate, and it's the opposite of how naming works. A color is instantly
-legible in the grid and picking a different one costs nothing, so the swatch *is* the
-action. A name overwrites something you can no longer see, which is why that side keeps
-a button.
+That's deliberate, and it's the opposite of how naming works. A color is instantly legible
+in the grid and picking a different one costs nothing, so the swatch *is* the action. A
+name overwrites something you can no longer see, which is why that side keeps a button.
 
-The fast path this buys is the one the app exists for: **click a scene name, click a
-swatch** — the scene's whole row of clips, recolored, in two clicks.
+The closed control says **Mixed or uncolored** when the selection has no single answer,
+rather than showing one of the colors as though it were the answer.
+
+The fast path this buys is the one the app exists for: **click a scene name, pick a
+swatch** — the scene's whole row of clips, recolored.
 
 Writes that would change nothing are filtered out. Recoloring a scene where 22 of 30
 clips are already that color writes 8, and the progress bar says 8.
@@ -86,26 +90,28 @@ Live has 70 clip colors and several are hard to tell apart at the size a scene r
 them. **Eight chosen colors read better across a hundred songs than seventy do.**
 
 The rule picker lets you pick the allowed set — start from the whole palette and remove,
-or start from nothing and pick the few you want. The choice is remembered on this
-machine, because it's a preference about how you like to look at a set rather than a
-fact about this set.
+or start from nothing and pick the few you want.
+
+**That choice is stored in the set**, beside your role vocabulary, in a hidden parameter
+on the device — so Live saves it into the `.als`. Two sets can want different palettes,
+and a set that travels to another machine takes its answer with it.
 
 Leaving it untouched means "whatever the palette holds", which is deliberately not the
-same as ticking all 70: a future Live that shipped more colors should hand them to
-someone who never chose, and not to someone who did.
+same as ticking all 70: a future Live that shipped more colors should hand them to someone
+who never chose, and not to someone who did.
 
 ## The palette
 
-The app derives Live's actual palette the first time it needs it, and caches it
-machine-wide. You don't have to ask for it.
+Live's 70 clip colors are **compiled into the app**. There's nothing to derive, nothing
+cached on your machine, and no button to press.
 
-It's derived once per Live version rather than per snapshot, because the derivation has
-to briefly add and remove a clip — doing that on every read would mark your set dirty
-and churn Live's undo history every time.
+That's a change from how this used to work. Reading the palette out of Live meant briefly
+adding and removing a clip, which marks your set dirty and churns Live's undo history —
+and the table hasn't changed across the Live versions this supports, so paying that on
+every install bought nothing.
 
-**Re-derive palette** in the rail is there for after a Live upgrade, and as the retry if
-the automatic attempt failed. A failure never blocks your set from loading: you get the
-grid without swatches rather than an error where the grid should be.
+If the swatches are missing entirely, the app was built without the table and the fix is
+to rebuild it — the rail says so rather than showing you an empty grid.
 
 ## One wart
 

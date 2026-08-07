@@ -12,9 +12,11 @@ So the app provides its own undo. It's the only way back that exists.
 
 **⌘Z**, or **Undo last write** in the rail.
 
-**One level, and no redo.** That's on purpose rather than unfinished: every write
-re-reads the set, so a stack would have to stay valid across that, and a stale entry that
-quietly restores the wrong thing is worse than having no stack at all.
+**One level, and no redo.** That's on purpose rather than unfinished: the picture an undo
+entry was captured against keeps moving under it — patched after most writes, fully
+re-walked after the rest, and re-walked again every time you switch back from Live. A
+stack would have to stay valid across all of that, and a stale entry that quietly restores
+the wrong thing is worse than having no stack at all.
 
 The entry is used up whether or not the undo succeeded, so a failed undo can't be
 replayed into a half-reverted state by pressing ⌘Z twice.

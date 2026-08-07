@@ -45,11 +45,19 @@ every timing line lands there. More in [Troubleshooting](Troubleshooting).
 **Nothing you make is stored in the device folder**, so replacing it on an update costs
 you nothing:
 
-- Your **role vocabulary** lives in a `bsv.json` beside your `.als`, so it travels with
-  the set.
-- The **color palette** is cached machine-wide, under Application Support.
-- Everything else — names, colors, roles — lives in the set itself. Roles are written
-  into scene names, which is why they survive a restart and show up in Live.
+- Your **role vocabulary** and your **chosen colors** are stored in the device itself, in
+  a hidden parameter — which means Live writes them into the `.als`. Save, Save As,
+  presets and moving the set to another machine all carry them, with no sidecar file to
+  lose. An older `bsv.json` or `roles.json` is imported once, the first time a device with
+  nothing in it loads.
+- The **color palette** is Live's own 70 colors, compiled into the app. Nothing to derive,
+  nothing to cache.
+- Everything else — names, keys, tags, colors, roles — lives in the set itself. Roles and
+  song tags are written into scene names, which is why they survive a restart and show up
+  in Live.
+
+Only the **column width** and the **fold state** are per-machine view settings, and
+neither is worth carrying anywhere.
 
 The server binds `127.0.0.1` only, and nothing is downloaded at runtime. This is built
 to work on stage with no network.

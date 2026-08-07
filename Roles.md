@@ -4,8 +4,12 @@ A role is what a scene is *for* — `intro`, `verse`, `chorus`, `jam`, `ending`.
 per scene, written into the scene's own name as a bracketed tag:
 
 ```
-[CHORUS] @128-Bm NIGHTFALL
+[CHORUS] @Bm NIGHTFALL
 ```
+
+A role says what a *scene* is. The [song tag](Naming#song-tags) — `{COVER}` at the tail of
+the same name — says what the whole song is. Two different questions, two different marks:
+the role is the solid chip, the tag is the outlined one.
 
 The set is the storage. That means a role travels with your `.als`, shows up in Live's
 own scene column, and survives anything — there's no sidecar file to lose or to fall out
@@ -25,7 +29,9 @@ press, with no trip to the rail and back.
   it's never inferred.
 - Esc closes the menu. It won't also stop your clips.
 
-**From the rail.** Select scenes, and the scene panel's role chips do the same job.
+**From the rail.** Select scenes, and the scene panel's **Role** dropdown does the same
+job — with the chosen role's color beside it, and **No role** at the top of the list to
+take a tag off. **Manage…** sits next to it.
 
 Either way, **clicking a role writes it straight away.** That only looks like it breaks
 the rule that naming needs a button. A role tag is *additive* — it goes on the front and
@@ -37,10 +43,12 @@ To remove one, pick **take the role tag off** from the same menu.
 
 ## The vocabulary
 
-Your roles and their colors live in `bsv.json` beside your `.als`, so the vocabulary
-travels with the set.
+Your roles and their colors are stored in the device, which means Live saves them into
+your `.als`. The vocabulary travels with the set — through Save As, through a copy to the
+gig laptop — with no sidecar file to lose or to fall out of sync. An older `bsv.json` is
+imported once, the first time a device with nothing in it loads.
 
-Open it with **Manage roles**, from the rail or from the bottom of the role menu.
+Open it with **Manage…**, from the rail or from the bottom of the role menu.
 
 The list you see is your configured vocabulary **unioned with every role actually tagged
 in the set**. So a role someone typed straight into Live shows up here uncolored, rather
@@ -71,11 +79,14 @@ inside it.
 
 - **A chip on every scene row**, ahead of the name, on its own vertical line so a column
   of roles reads as a column.
-- **On a folded song header**, as one small square per section each track plays — color
-  only, with the names and counts on hover. At a hundred folded songs, a word per role
-  would turn a table of contents into a wall of text.
+- **On a folded song header**, as one slice per scene of the song, in order — so each
+  track column is a miniature of that track's part in the song, and you can see where the
+  pad enters rather than only that it's in the choruses. Color only, with the names and
+  counts on hover. At a hundred folded songs, a word per role would turn a table of
+  contents into a wall of text.
 - **In Live**, as `[CHORUS]` at the front of the scene name.
 
-A role with no color assigned draws as a hollow square rather than a dashed one, and an
-untagged scene's clips get a neutral grey mark rather than nothing — a set mid-mapping
-is mostly untagged, and a track used only there still has to read as used.
+A role with no color assigned draws as a hollow slice rather than a dashed one, and an
+untagged scene's clips get a neutral grey slice rather than nothing — a set mid-mapping is
+mostly untagged, and a track used only there still has to read as used. An empty clip slot
+draws nothing at all: an absence answers faster than a faint presence.

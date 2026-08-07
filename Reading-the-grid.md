@@ -1,18 +1,21 @@
 # Reading the grid
 
-The grid is scenes down, tracks across — the same shape as Live's Session View, with
-room to actually read it. Everything else in the app opens from it and closes again.
+The grid is scenes down, tracks across — the same shape as Live's Session View, with room
+to actually read it. Everything else in the app opens from it and closes again.
 
 ```
-┌─ header ─ pills · playback · fold · S M L · meters · log · snapshot ─┐
-├─ track headers, each in its own Live color, groups banded on top ───┤
-│ order…  color… │                                                    │
-│  ▾ 128 Bm NIGHTFALL ················ mixed color · part 2 of 2      │  ← song header
-│  ▶ 12  [CHORUS]  @128-Bm NIGHTFALL │ ■  ■     ■ │                   │  ← scene row
-│  ▶ 13  [VERSE]   @128-Bm NIGHTFALL │ ■     ■    │                   │
-├─ the rail opens on the right when you pick something ───────────────┤
-└─ counts along the bottom edge ──────────────────────────────────────┘
+┌─ pills · bar.beat.16th · playback · fold · S M L · meters · log · snapshot ─┐
+├─ track headers, each in its own Live color, groups banded on top ──────────┤
+│ order…  color… │                                                           │
+│  ▾ 128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2           │  ← song header
+│  ▶ 12  [CHORUS]  @Bm NIGHTFALL │ ■  ■     ■ │                              │  ← scene row
+│  ▶ 13  [VERSE]   @Bm NIGHTFALL │ ■     ■    │                              │
+├─ the rail opens on the right when you pick something ─────────────────────┤
+└─ counts along the bottom edge ────────────────────────────────────────────┘
 ```
+
+The **bar.beat.sixteenth** readout left of the playback buttons is Live's Arrangement
+position, live while the song rolls and `–.–.–` when Live isn't reporting one.
 
 ## Two panes that start closed
 
@@ -36,14 +39,18 @@ Two kinds of selection, deliberately separate:
 - **Scenes** — click a **scene name**. ⇧ extends over scenes. Selected scene rows get an
   amber left edge.
 
-Clicking a scene name also selects every clip in that row, which is the fast path the
-app exists for: **click a scene name, click a swatch** recolors the whole scene.
+Clicking a scene name also selects every clip in that row, which is the fast path the app
+exists for: **click a scene name, pick a swatch** recolors the whole scene.
 
-Scene selection is its own thing because a scene with no clips still needs to be
-taggable with a role. So "which scenes am I about to tag" is never a guess.
+Scene selection is its own thing because a scene with no clips still needs to be taggable
+with a role. So "which scenes am I about to tag" is never a guess.
 
-Blocks only pick up cells that actually **hold a clip** — sweeping over 4,000 empty
-slots would make the selected count a lie.
+**⌘A selects every scene in the set**, unfolding any folded songs first — so the selection
+and what's on screen always agree. Selecting rows hidden behind a folded header would arm
+a bulk write against scenes you can't see.
+
+Blocks only pick up cells that actually **hold a clip** — sweeping over 4,000 empty slots
+would make the selected count a lie.
 
 ### The active cell
 
@@ -59,16 +66,16 @@ scenes you can't see and firing them.
 ## Songs
 
 The app reads your scene names and works out which song each scene belongs to. It does
-this on every snapshot — nothing is stored on the side. See [Naming scenes](Naming)
-for the convention it reads.
+this on every snapshot — nothing is stored on the side. See [Naming scenes](Naming) for
+the convention it reads.
 
 Each run of scenes belonging to one song gets a **full-width header row** above it.
 
 - **Click a header** to fold that song down to just the header row.
-- **Click the song title** in a header to select every scene of that song — across all
-  its runs — and unfold it first.
-- **Drag a header** to move that whole run of scenes, or **drag a scene by its number**
-  to move that one scene. See [The running order](The-running-order).
+- **Click the song title** in a header to select every scene of that song — across all its
+  runs — and unfold it first.
+- **Drag a header** to move that whole run of scenes, or **drag a scene by its number** to
+  move that one scene. See [The running order](The-running-order).
 - The **hamburger** in the header folds or unfolds every song at once. A hundred songs
   fold to a hundred rows, which turns the set into a table of contents.
 
@@ -77,25 +84,32 @@ Folding is a view state. It never writes to Live, and it survives a re-snapshot.
 ### What a folded song tells you
 
 ```
-▸  124  F#m GLASS TUNNEL··············· │  ■■  │      │ ■■■■ │  ■
-   └────────── the scene column ───────┘ └ the sections each track plays ┘
+▸  124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
+   └───────── the scene column ───┘ └ one slice per scene, per track ┘
 ```
 
-The facts lead — bpm, then key, then the name — and every slot keeps its width whether
-or not the song fills it, so the next song's name is where your eye already is. A song
-that states neither fact shows `---` and `--` rather than a gap: a dash means the set
-never named one, which is a thing to go and fix.
+The facts lead — bpm, then key, then the name, then the song tag — and every slot keeps
+its width whether or not the song fills it, so the next song's name is where your eye
+already is. A song that states neither fact shows `---` and `--` rather than a gap: a dash
+means the set never named one, which is a thing to go and fix.
 
-Out in the track columns, each track gets **one small square per section it plays** —
-so you can see that the sparkle pad is in the choruses and the jam, not merely that it's
-used somewhere. Colors come from your role vocabulary; hover a cell for the names and
-counts. Clips on scenes with no role get a neutral grey mark, so a track used only in
-untagged scenes still reads as used.
+The **bpm shown here comes from the scenes' own tempo** when the name doesn't state one —
+and only when *every* scene of the song agrees on it. Partial tempo automation across a
+song is not a fact about the song, so it shows nothing rather than the first scene's
+answer. A name written the old way that still carries a bpm is used first.
+
+Out in the track columns, each track gets **one slice per scene of the song, in order** —
+so a folded song is a miniature of its own shape, and you can see that the sparkle pad
+enters at the second chorus rather than merely that it's in the choruses. A slice takes
+its scene's role color; an empty slot stays blank. Clips on scenes with no role get a
+neutral grey slice, so a track used only in untagged scenes still reads as used. Hover a
+cell for the section names and counts.
 
 A few things you'll see on a header:
 
 | | |
 |---|---|
+| an outlined pill, e.g. `COVER` | the song's [tag](Naming#song-tags), drawn in the song's own color |
 | `part 2 of 2` (or `2/2` folded) | this song appears in more than one run — a reprise, or two songs sharing a name |
 | `mixed color` | some scenes of this song are colored and some aren't. A song is meant to be one color |
 | amber values | the scenes of this song **disagree** about a fact. Both values are shown rather than one being picked |
@@ -104,10 +118,10 @@ None of those are errors. They're the grid telling you something to go and decid
 
 ## Track headers, and groups
 
-**Every track header is filled with that track's own color from Live**, so the grid
-reads the way your set does. A group track is a column like it is in Live — a real
-track, sitting at the head of the tracks it contains — and a colored bar runs along the
-top of the group and everything in it, showing how far it reaches.
+**Every track header is filled with that track's own color from Live**, so the grid reads
+the way your set does. A group track is a column like it is in Live — a real track,
+sitting at the head of the tracks it contains — and a colored bar runs along the top of
+the group and everything in it, showing how far it reaches.
 
 ```
  ┌────────────────────────────────────┐  ← the group's bar, unbroken
@@ -118,12 +132,11 @@ top of the group and everything in it, showing how far it reaches.
 
 **The ⊙ badge on the right of a header marks a group** — a circled chevron, the way Live
 draws it, and the fastest way to tell a group column from an ordinary track. Click
-anywhere on the header to fold the group: its tracks hide behind it and the chevron
-turns. Click again to unfold.
+anywhere on the header to fold the group: its tracks hide behind it and the chevron turns.
+Click again to unfold.
 
 **Folding writes to Live.** Fold a group here and it folds in Live's Session View too,
-which means it survives your next snapshot. (It didn't always: before this, every write
-silently unfolded whatever you had folded.)
+which means it survives your next snapshot.
 
 ### A group's slots
 
@@ -131,23 +144,23 @@ A group track has real clip slots, and firing one **fires every clip the group h
 that scene** — exactly what the same slot does in Live. Its color is the first of those
 clips, again like Live.
 
-- **▶ fires the group.** Plain click, no ⌘ — see [Playing things](Playing-things) for
-  why this is one of the two exceptions to that rule.
+- **▶ fires the group.** Plain click, no ⌘ — see [Playing things](Playing-things) for why
+  this is one of the two exceptions to that rule.
 - **The number** is how many of the group's tracks have a clip in that scene. That's the
   thing a folded group hides and nothing else on screen answers.
 - **⌘-click a group's header** stops the whole group.
 
-A group slot holds no clip of its own, so it can't be selected, named or colored, and
-the arrow keys step over it.
+A group slot holds no clip of its own, so it can't be selected, named or colored, and the
+arrow keys step over it.
 
-Selection is left alone when a group folds, which does mean the selected count can
-exceed what's on screen.
+Selection is left alone when a group folds, which does mean the selected count can exceed
+what's on screen.
 
 ## Meters
 
-The **meter icon** in the header turns on output level meters in the track headers.
-Only tracks you can actually see are metered — fold a group and its members stop
-reporting — so the stream costs nothing for the tracks that are off screen.
+The **meter icon** in the header turns on output level meters in the track headers. Only
+tracks you can actually see are metered — fold a group and its members stop reporting — so
+the stream costs nothing for the tracks that are off screen.
 
 ## Column widths
 
@@ -159,18 +172,43 @@ reporting — so the stream costs nothing for the tracks that are off screen.
 | `m` | 74px | ~14 tracks |
 | `l` | 116px | ~9 tracks |
 
-The setting sizes the **track columns only**. The scene name column stays put, because
-the question the setting answers is *how many tracks fit on screen*, and a scene name is
-the same length whatever the answer is.
+The setting sizes the **track columns only**. The scene name column stays put, because the
+question the setting answers is *how many tracks fit on screen*, and a scene name is the
+same length whatever the answer is.
 
 Live tells us nothing here — the Live object model has no Session View column width, so
 these are ours to pick. Your choice is remembered on this machine.
 
-## Re-reading the set
+## Staying in step with Live
 
-The set loads by itself when you connect. The **sync** icon in the header re-walks it,
-which is what you want after changing something in Live directly.
+Three different things keep the grid honest, and they cover different ground.
 
-Every snapshot prints a timing breakdown to the browser console, and the counts along
-the bottom show the walk and slot-scan times. On a big set this is worth a look — see
+**Moving a clip in Live shows up here.** The app watches Live's Session cursor — the
+selected track and scene — and re-reads a track whenever the cursor touches it. You have
+to select a clip to drag it, so both ends of a move get re-read: where it went, and where
+it came from. Nothing tries to detect the drag itself, which is what makes it hard to
+fool.
+
+> This is new, and it's the part of the app that talks to Live most directly. If you ever
+> see **the same clip drawn in two places**, that's this getting it wrong — press
+> **sync** and it'll come back clean. Worth reporting if it happens.
+
+**Coming back to this window re-reads the whole set.** Deleting, renaming or recoloring a
+clip *in place* doesn't move the cursor, so nothing above catches it. Switching back from
+Live is the moment that costs nothing to spend a walk on, and the moment you're about to
+look at the grid and trust it — so that's when it happens. Not while a write is in
+flight.
+
+**A write no longer re-reads the set.** Tagging four scenes with a role used to mean
+re-walking every clip in the set to be told what you'd just written; now the app updates
+what it's holding. That's the difference between a chip that changes instantly and one
+that changes after a pause — but it does mean a write is no longer a free re-read of
+changes *you* made in Live. The two above cover that, and **sync** is the answer whenever
+the grid and Live disagree.
+
+The set loads by itself when you connect. The **sync** icon in the header re-walks it by
+hand, which is what you want after doing something substantial in Live directly.
+
+Every snapshot prints a timing breakdown to the browser console, and the counts along the
+bottom show the walk and slot-scan times. On a big set this is worth a look — see
 [Troubleshooting](Troubleshooting).

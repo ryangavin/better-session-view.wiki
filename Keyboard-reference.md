@@ -30,6 +30,16 @@ are skipped too — their slots hold no clip to select or edit.
 `←` from the first track column lands on the scene name; `→` from the scene name goes
 back to the first track.
 
+## Selecting
+
+| | |
+|---|---|
+| `⌘A` | select every scene in the set |
+
+`⌘A` unfolds any folded songs first, so the selection and what's on screen agree —
+selecting rows hidden behind a folded header would arm a bulk write against scenes you
+can't see.
+
 ## Editing
 
 | | |
@@ -60,4 +70,5 @@ Unmodified input never makes a sound. Everything plain is organizing — selecti
 folding, moving. Add ⌘ and Live responds.
 
 The exceptions are the two **▶ buttons** — the scene gutter's and a group slot's, whose
-only job is firing — and **⌘Z**, which isn't a grid gesture at all.
+only job is firing — and the two ⌘ shortcuts that aren't grid gestures at all: **⌘Z** and
+**⌘A**, which mean what they mean everywhere else on the machine.

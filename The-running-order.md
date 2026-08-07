@@ -47,12 +47,48 @@ one travels.
 
 ## Setting the whole order at once
 
-**order…** at the head of the scene column opens the running order. Drag songs into the
-order you want, then **Apply**.
+**order…** at the head of the scene column opens the running order. Build a sort
+hierarchy, drag songs into the order you want, or both — then **Apply**.
 
 One row per song, however many runs it has, because a running order is written in songs.
 The draft is free — push it around as much as you like, nothing is written until you
 press Apply.
+
+### Sorting
+
+**+ level** adds a sort rule. Each rule picks a field — **Name**, **Tag**, **Key** or
+**BPM** — and a direction, and the levels apply in order:
+
+```
+sort by   Tag  ↑
+then by   Key  ↑
+then by   BPM  ↓
+```
+
+**Each level only breaks ties left by the one above it.** That reads as: gather the covers
+together, order them by key so the set mixes, and inside one key put the faster songs
+first. It's the same rule a spreadsheet's multi-level sort follows, and it's why the order
+of the levels matters more than the fields in them. `↑`/`↓` on a level moves it up or down
+the hierarchy; `×` removes it.
+
+Each field can be used once. Four levels is the whole set of them.
+
+Three behaviours worth knowing:
+
+- **Songs missing that fact go to the end, in both directions.** Reversing a sort changes
+  the values, not whether the songs nobody has keyed yet interrupt every useful group.
+- **Songs still tied after the last level keep the order the set has them in.** A partial
+  hierarchy never invents a rule you didn't ask for, so sorting by Tag alone leaves each
+  tag's songs in their current order rather than shuffling them.
+- **Dragging or nudging a sorted list turns it into a manual draft** and clears the rules.
+  The controls will never claim a hand-tuned order came out of them. Removing the last
+  rule keeps its result as the draft rather than snapping back.
+
+**BPM sorts numerically**, so 94 comes before 128 — except where a song's scenes disagree
+about it and the value reads `120 / 128`, which sorts as text rather than pretending the
+first number is the song's answer.
+
+**Reset** puts the list back the way the set has it and clears the rules with it.
 
 Two consequences the modal says out loud rather than springing on you:
 

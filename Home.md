@@ -20,7 +20,7 @@ through a Max for Live device — it never touches your `.als` file.
 
 | | |
 |---|---|
-| [Naming scenes](Naming) | the convention, and renaming a whole song at once |
+| [Naming scenes](Naming) | the convention, song tags, and renaming a whole song at once |
 | [Roles](Roles) | tagging what a scene is for — intro, verse, chorus, jam |
 | [Color](Color) | clips, songs, and coloring a whole set from a rule |
 | [The running order](The-running-order) | dragging songs and scenes into the order you want |
@@ -48,3 +48,12 @@ you're labelling a set. See [Playing things](Playing-things).
 straight into Live's object model, which doesn't participate in Live's undo history.
 The app provides its own single-level undo instead. See [Undo](Undo) — including the
 operations that have no undo at all: reordering scenes, and moving clips.
+
+## Where your work is kept
+
+Everything the app knows about your set is **in the set**. Song names, keys, song tags and
+roles are written into scene names; colors are Live's own clip and scene colors; your role
+vocabulary and chosen palette live in the device, which Live saves into the `.als`.
+
+There's no database and no sidecar file. Copy the `.als` to the gig laptop and it's all
+there — and it's all readable in Live's own Session View without this app running at all.

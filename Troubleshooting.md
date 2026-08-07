@@ -57,12 +57,28 @@ is the retry.
 
 ## Swatches are missing
 
-The palette is derived from Live the first time it's needed and cached. A failure never
-blocks your set from loading — you get the grid without swatches rather than an error
-where the grid should be.
+Live's 70 colors are compiled into the app, so there's nothing to derive and nothing
+cached — if the swatches are gone, the app was built without the table and the rail says
+so. Reinstall the device from [Releases](https://github.com/ryangavin/better-session-view/releases).
 
-**Re-derive palette** in the rail is the retry, and it's also what to press after a Live
-upgrade.
+## The grid disagrees with Live
+
+The app follows two things by itself: **clips moved in Live**, by watching where Live's
+Session cursor goes, and **everything**, whenever you switch back to the browser window.
+
+What neither catches immediately is a clip you delete, rename or recolor *in place* while
+the app window is already in front of you — nothing moves, so nothing fires. Click into
+Live and back, or press **sync**.
+
+| | |
+|---|---|
+| a clip appears in **two places at once** | the follow-along got it wrong. Press **sync**. Worth reporting — this shouldn't happen |
+| a rename you did in Live isn't showing | switch to Live and back, or press **sync** |
+| the grid is stale after a lot of work in Live | press **sync**. It re-walks everything |
+
+**A write no longer re-reads the set.** That's what makes tagging and coloring feel
+instant, and the trade is that a write used to quietly catch up on your Live-side changes
+as a side effect. It doesn't now — **sync** is how you ask.
 
 ## A song looks wrong
 
@@ -74,6 +90,8 @@ Most of these are the grid reporting something rather than failing:
 | values in **amber** | the song's scenes **disagree** about a fact. Both are shown rather than one being picked |
 | `part 2 of 2` | the song appears in more than one run. A reprise, or two songs sharing a name |
 | a song is missing entirely | its scene names don't match the convention — check [Naming](Naming). Unmapped scenes are counted along the bottom edge |
+| the bpm shows `---` but the scenes have tempos | the song's scenes don't all agree on one. Partial tempo automation isn't a fact about the song, so nothing is shown rather than the first scene's answer |
+| a song tag shows in amber | its scenes carry different tags. A tag describes the song, so they're meant to match |
 
 ## A rename or recolor did nothing
 

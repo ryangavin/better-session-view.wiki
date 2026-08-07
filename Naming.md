@@ -5,71 +5,114 @@
 A scene name looks like this:
 
 ```
-[CHORUS] @128-Bm NIGHTFALL
- └ role ┘  │   │  └ song ┘
-           │   └ key
-           └ bpm
+[CHORUS] @Bm NIGHTFALL {COVER}
+ └ role ┘  │  └ song ┘  └ tag ┘
+           └ key
 ```
 
-All three parts are optional. **Role first, facts second, name last**, so a column of
-scene names reads as structure rather than as a list of titles.
+All four parts are optional. **Role first, key and name next, song tag last** — so a
+column of scene names reads as structure rather than as a list of titles, and Live's own
+narrow scene column truncates the tag before it truncates anything you need on stage.
 
 This is the whole design, not a formatting preference: **the name *is* the mapping.**
-Scenes have no stable id in Live, so there's nothing to key a sidecar file to. Putting
-the song and the role in the name means they survive a restart, travel with the `.als`
-to the gig laptop, and are visible in Live itself. Every time the app reads your set it
-re-reads the names and works out which scene belongs to which song. Nothing is stored on
-the side, and there is nothing to lose.
+Scenes have no stable id in Live, so there's nothing to key a sidecar file to. Putting the
+song, the key and the role in the name means they survive a restart, travel with the
+`.als` to the gig laptop, and are visible in Live itself. Every time the app reads your
+set it re-reads the names and works out which scene belongs to which song. Nothing is
+stored on the side, and there is nothing to lose.
 
-In the grid the role is lifted out into a colored chip, so Live holds
-`[CHORUS] @128-Bm NIGHTFALL` and you read `@128-Bm NIGHTFALL · CHORUS`.
+In the grid the parts are pulled out into their own presentation, so Live holds
+`[CHORUS] @Bm NIGHTFALL {COVER}` and you read `@Bm NIGHTFALL · COVER · CHORUS`.
 
-### Why those two punctuation marks
+## bpm is not in the name
 
-`@` and `-` are the only punctuation the facts need. After an `@`, a digit begins a
-tempo and a letter begins a key — so `@128-Bm`, `@128` and `@Bm` are all readable with
-nothing further, and the `-` simply drops with whichever part is missing.
+**The tempo lives on the scene itself**, in Live's own `Scene.tempo`, and not in what the
+scene is called. It's the one fact here that Live already has a home for, and duplicating
+it into the name would mean two answers that could disagree.
 
-The role keeps its brackets for a different reason: a role is recognised by
-*vocabulary*, so a tag has to stay visibly there even when its name is unfamiliar. A
-bare word would go silently missing the moment you renamed the role.
+So the rail has a **bpm** field, and it writes `Scene.tempo` with its own button. See
+[Tempo is a separate button](#tempo-is-a-separate-button) below.
+
+### Why those punctuation marks
+
+`@` is the only punctuation the key needs. It can't appear in a role and won't start a
+title, so `@Bm` is readable from the front with nothing closing it.
+
+The song tag keeps **literal braces** because its vocabulary is open. `{COVER}` and
+`{LATE NIGHT}` both read, and neither has to be on a list for the app to find it again —
+the braces are what make an arbitrary tag reversible.
+
+The role keeps its brackets for the same reason turned around: a role *is* recognised by
+vocabulary, so its tag has to stay visibly there even when the word is unfamiliar. A bare
+word would go silently missing the moment you renamed the role.
 
 Names are parsed from the front and never guessed at in the middle, so `Arp Jam 2` keeps
-its whole title rather than having the `2` read as a tempo, and `Em Dash` keeps its
-whole title rather than having `Em` read as a key.
+its whole title rather than having the `2` read as a tempo, and `Em Dash` keeps its whole
+title rather than having `Em` read as a key.
 
-The song is **written in caps and read case-insensitively** — `NIGHTFALL` and
-`Nightfall` are one song. The caps are presentation, not identity.
+The song is **written in caps and read case-insensitively** — `NIGHTFALL` and `Nightfall`
+are one song. The caps are presentation, not identity.
 
-### If your set is named the old way
+## Song tags
 
-An older convention put the facts at the end: `Nightfall 128 Bm [chorus]`. That still
-reads — the app understands both, and picks whichever gets more out of a given name, so
-your songs still show up.
+A song tag is one open, optional classification of what the song *is* —
+`{COVER}`, `{ORIGINAL}`, `{JAM}`, `{REMIX}`, `{LATE NIGHT}`.
+
+**It's a vocabulary of one word you choose, not a list you pick from.** The rail's tag
+field suggests `COVER`, `ORIGINAL` and `JAM` as you type, and those are suggestions only —
+anything made of letters, numbers, spaces, `&`, `'` or `-` is a tag, and it's written in
+caps like the song.
+
+Unlike a role, which describes one scene, a tag describes the **song**, so every scene of
+a song is normally tagged the same. The grid draws it as an outlined pill in the song's
+own color — the role stays the solid marker, so the two never read as the same kind of
+thing. Where a song's scenes disagree about their tag, the header shows it in amber like
+any other clash rather than picking one.
+
+Tags are what the [running order](The-running-order) can sort on, which is where they earn
+their keep: `Tag ↑ → Key ↑` puts every cover together and orders them by key.
+
+## If your set is named an older way
+
+The convention has changed twice, and the app reads all three forms, picking whichever
+gets more out of a given name:
+
+| | |
+|---|---|
+| `[CHORUS] @Bm NIGHTFALL {COVER}` | current |
+| `[CHORUS] @128-Bm NIGHTFALL` | bpm was in the name |
+| `Nightfall 128 Bm [chorus]` | the facts were at the end |
+
+A name written the short-lived `{COVER} @Bm NIGHTFALL` way — the tag at the front — still
+reads too.
 
 **Any rename converts that scene** to the current convention. A set moves over scene by
-scene as you work through it, and a half-converted song still collects into one entry.
-You don't have to convert anything in one go.
+scene as you work through it, and a half-converted song still collects into one entry. You
+don't have to convert anything in one go.
+
+A bpm carried by an older name is still *read* — it shows in the grid and prefills the
+field — but a rename won't write it back into the name. To keep the tempo, use **Set
+tempo** and it moves onto the scene where it belongs.
 
 ## Renaming scenes
 
 Select some scenes — click a scene name, ⇧-click to extend, or click a **song title** to
-get every scene of that song. The rail opens with three fields: **song**, **bpm**,
-**key**.
+get every scene of that song. The rail opens with four fields: **song**, **tag**, **bpm**
+and **key**.
 
 The rule that makes this work across a mixed selection:
 
 > **A field you leave alone stays as it is on each scene. A field you clear is cleared.**
 
 That's what lets you select two songs' worth of scenes, set one shared key, and not
-flatten their different names. A blank field means "these scenes disagree" when it
-arrives and "delete this part" once you've emptied it, so the app tracks which fields
-you actually *touched* rather than reading the values alone.
+flatten their different names. A blank field means "these scenes disagree" when it arrives
+and "delete this part" once you've emptied it, so the app tracks which fields you actually
+*touched* rather than reading the values alone.
 
-- Fields prefill from what the selection already agrees on. Where scenes disagree you
-  get a **`mixed`** placeholder rather than one scene's answer spread over the rest.
-- **bpm and key are validated as you type** and will block the button. A bad key is a
-  rename you'd have to undo across a whole song.
+- Fields prefill from what the selection already agrees on. Where scenes disagree you get
+  a **`mixed`** placeholder rather than one scene's answer spread over the rest.
+- **tag, bpm and key are validated as you type.** A bad tag or key blocks **Rename**; a
+  bad bpm blocks **Set tempo**. Each blocks only the button that would write it.
 - A preview line shows what you're about to write. Read it — it's what makes the
   leave-alone rule legible.
 
@@ -80,16 +123,15 @@ doesn't disturb the roles you assigned them.
 
 ## Tempo is a separate button
 
-Under the fields is **Set tempo on N scenes** (or **Clear tempo on N scenes** when the
-bpm field is empty).
+Under the fields is **Set tempo on N scenes** (or **Clear tempo on N scenes** when the bpm
+field is empty).
 
 **This is deliberately not part of Rename.** Everything else in the panel changes what a
 scene is *called*. This changes what the set *does* — Live takes a scene's own tempo the
-moment that scene fires. Folding it into a rename would mean a naming pass quietly
-altered playback.
+moment that scene fires. Folding it into a rename would mean a naming pass quietly altered
+playback.
 
-So `{bpm}` in a name and Live's actual `Scene.tempo` are two different things, and you
-set them separately. Clearing the tempo is how you hand a scene back to the song tempo.
+Clearing the tempo is how you hand a scene back to the song tempo.
 
 Unlike scene color, tempo reverses cleanly — turning one on is fully undoable.
 
@@ -106,9 +148,9 @@ Tokens that have no value are dropped and the whitespace closes up, so a missing
 never writes a literal `{key}` into a clip name and never leaves a double space.
 
 Naming keeps a preview and an explicit **Rename N** button — unlike color, which writes
-the moment you click a swatch. The asymmetry is on purpose: a color is instantly legible
-in the grid and costs nothing to change, but a name overwrites something you can no
-longer see.
+the moment you pick a swatch. The asymmetry is on purpose: a color is instantly legible in
+the grid and costs nothing to change, but a name overwrites something you can no longer
+see.
 
 Writes that would change nothing are filtered out. Renaming a scene where 22 of 30 clips
 already carry that name writes 8, and the progress bar says 8 — a count that included
@@ -117,8 +159,8 @@ no-op writes would be a lie about how much work is happening.
 ## What the app read back
 
 The **Songs** and **Unmapped** counts along the bottom edge are derived fresh from the
-names on every snapshot. Click either to open the songs list; click a song there to
-select its scenes.
+names on every snapshot. Click either to open the songs list; click a song there to select
+its scenes.
 
 **That list is read-only on purpose.** Its job is to answer "did the app read my set
 correctly" — and it can't give you a misleading answer if it has nothing to write with.
