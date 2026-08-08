@@ -38,10 +38,15 @@ Live's own Control Bar behavior.
 The three icon buttons beside **Scene** add a song, set the running order and color all
 songs from a rule. Hover an icon to see its action in words.
 
-## Two panes that start closed
+## Three surfaces that start closed
 
-Neither is what you came for, so neither is in the way until you want it.
+None is what you came for, so none is in the way until you want it.
 
+- **The song index** (left) opens from the list icon in the header. It shows each mapped
+  song once with its key, BPM and type; search matches all four fields, and clicking a
+  column heading sorts it in either direction without changing the set's running order.
+  A consistently colored song uses that color for its name; mixed and uncolored songs
+  stay neutral. Click a song name to jump to its first block in the grid.
 - **The rail** (right) opens the moment you pick something to work on — a clip, a scene
   name, or a song title. Its `×` closes it and gives the grid back its width. You can't
   get stranded: clicking any of those three opens it again.
