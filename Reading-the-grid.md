@@ -11,7 +11,7 @@ to actually read it. Everything else in the app opens from it and closes again.
 │  ▶ 12  [CHORUS]  @Bm NIGHTFALL │ ■  ■     ■ │                              │  ← scene row
 │  ▶ 13  [VERSE]   @Bm NIGHTFALL │ ■     ■    │                              │
 ├─ the rail opens on the right when you pick something ─────────────────────┤
-└─ readiness · counts along the bottom edge ────────────────────────────────┘
+└─ readiness · counts · debug console along the bottom edge ───────────────┘
 ```
 
 The **bar.beat.sixteenth** readout left of the playback buttons is Live's Arrangement
@@ -35,8 +35,10 @@ currently or most recently selected clips, and changing it applies to the select
 with no clip selected it becomes the setting for subsequently created clips. This matches
 Live's own Control Bar behavior.
 
-The three icon buttons beside **Scene** add a song, set the running order and color all
-songs from a rule. Hover an icon to see its action in words.
+The scene-name column is headed **Songs**. Add follows the heading directly. At the right,
+the hamburger folds or unfolds every song and changes only this app's display; a separate
+action group sets the running order and colors all songs from a rule. Hover an icon to see
+its action in words.
 
 ## Three surfaces that start closed
 
@@ -46,13 +48,14 @@ None is what you came for, so none is in the way until you want it.
   song once with its key, BPM and type; search matches all four fields, and clicking a
   column heading sorts it in either direction without changing the set's running order.
   A consistently colored song uses that color for its name; mixed and uncolored songs
-  stay neutral. Click a song name to jump to its first block in the grid.
+  stay neutral. Click a song name to jump to its first block in the grid and select its
+  first scene in Live, centering that scene in Live's Session View.
 - **The rail** (right) opens the moment you pick something to work on — a clip, a scene
   name, or a song title. Its `×` closes it and gives the grid back its width. You can't
   get stranded: clicking any of those three opens it again.
-- **The log** (bottom) is behind the bug icon in the header — and it **opens itself when
-  something fails**. Every write reports into it rather than throwing, so if a write
-  didn't take, that's where it says so.
+- **The log** (bottom) starts closed and opens from the bug icon in the bottom status
+  strip. It also **opens itself when a new failure arrives**. Every write reports into it
+  rather than throwing, so if a write didn't take, that's where it says so.
 
 The **counts** along the bottom edge don't open or close. They're one line high, and
 they're for glancing at after a snapshot or before an apply.

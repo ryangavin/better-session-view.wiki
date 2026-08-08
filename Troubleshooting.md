@@ -43,7 +43,8 @@ Common causes:
 
 ## The log
 
-The bug icon in the header toggles it, and **it opens itself whenever something fails**.
+The bug icon in the bottom status strip toggles it. It starts closed and **opens itself
+when a new failure arrives**.
 
 Every write in this app reports there rather than throwing, so if a rename or recolor
 didn't take, the log is where it says why. Log text is selectable — an error message you

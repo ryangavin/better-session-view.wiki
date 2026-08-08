@@ -27,8 +27,10 @@ A log line afterwards is too late to be a decision.
 - **The drop clears your selection and your undo entry.** Every scene index just came to
   mean a different row.
 
-**Fold the songs first.** A folded song is draggable, which is the whole point of
-folding — a hundred-song set becomes a table of contents you can reorder.
+**Fold the songs first** with the hamburger at the top of the **Songs** column. It sits in
+its own display-control group, separate from the adjacent Live Set actions. A folded song
+is draggable, which is the whole point of folding — a hundred-song set becomes a table
+of contents you can reorder.
 
 ## Dragging one scene
 
@@ -47,8 +49,8 @@ one travels.
 
 ## Setting the whole order at once
 
-The **running-order icon** beside **Scene** opens the running order. Build a sort hierarchy,
-drag songs into the order you want, or both — then **Apply**.
+The **running-order icon** at the right of **Songs** opens the running order. Build a sort
+hierarchy, drag songs into the order you want, or both — then **Apply**.
 
 One row per song, however many runs it has, because a running order is written in songs.
 The draft is free — push it around as much as you like, nothing is written until you
