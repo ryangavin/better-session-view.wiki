@@ -32,7 +32,7 @@ through a Max for Live device — it never touches your `.als` file.
 |---|---|
 | [Undo](Undo) | what comes back, and the one thing that doesn't |
 | [Keyboard reference](Keyboard-reference) | every shortcut on one page |
-| [Troubleshooting](Troubleshooting) | the status line, the log, and common stalls |
+| [Troubleshooting](Troubleshooting) | the device's Status, the log, and common stalls |
 
 Bugs and questions go to
 [Issues](https://github.com/ryangavin/better-session-view/issues).

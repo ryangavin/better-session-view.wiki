@@ -23,19 +23,29 @@ Move the folder, not the `.amxd`.
 
 1. Drag `SessionBridge.amxd` onto any track. It's an audio effect with a straight
    passthrough, so it's inert on the signal path — the Master track is a fine home.
-2. Wait for the status line to read **connected to Live**.
-3. Click **Open Session Manager**. Your browser opens `http://127.0.0.1:17800`.
+2. Wait for the device's Status to read **No connections**.
+3. Click **Open Session Manager**. Your browser opens `http://127.0.0.1:17800`, and the
+   Status goes to **1 connection**.
 
 The set loads by itself — you don't have to ask for it. The snapshot starts as soon as
 the device reports it's ready to talk to Live.
 
-## The status line
+## The status
+
+Once it's running, **Status** counts how many windows are connected to the device.
+That's the number to look at: if the grid has gone quiet, the device will tell you
+whether it still has anyone on the other end. Two or three connections means you left
+old tabs open, and they're all reading and writing the same set.
 
 | it says | it means |
 |---|---|
-| `starting…` | the patcher loaded, Node hasn't booted yet |
-| `server up` | the server is listening, but Live isn't answering yet |
-| `connected to Live` | both halves are talking — you're good |
+| `Starting…` | the patcher loaded, Node hasn't booted yet |
+| `Waiting for Live` | the server is listening, but Live isn't answering yet |
+| `No connections` | running and waiting for you — the resting state |
+| `1 connection` | a Session Manager window is attached |
+| `3 connections` | three of them are, all on the same set |
+
+Below the address, **GitHub** opens the project page in your browser.
 
 Stuck on either of the first two? **Options ▸ Max ▸ Open Max Window.** Every error and
 every timing line lands there. More in [Troubleshooting](Troubleshooting).

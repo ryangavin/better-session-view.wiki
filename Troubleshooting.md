@@ -14,24 +14,30 @@ rather than making you combine two separate states.
 The app retries the connection about once a second, so a device that comes back is
 picked up without reloading the page.
 
-## The device's status line, in Live
+## The device's Status, in Live
 
 | it says | it means |
 |---|---|
-| `starting…` | the patcher loaded, Node hasn't booted |
-| `server up` | listening, but the handshake with Live hasn't completed |
-| `connected to Live` | working |
+| `Starting…` | the patcher loaded, Node hasn't booted |
+| `Waiting for Live` | listening, but the handshake with Live hasn't completed |
+| `No connections` | working, nothing attached — normal before you open the app |
+| `1 connection` / `3 connections` | that many windows are talking to it |
 
 **Stuck on either of the first two? Options ▸ Max ▸ Open Max Window.** Every error and
 every timing line lands there. That's the first place to look for anything the browser
 can't tell you.
+
+A count that stays at `No connections` after you've clicked **Open Session Manager**
+means the browser never reached the device — not that the device is broken. A count
+higher than the number of windows you *think* you have open is worth chasing too: an
+old tab left on another desktop is still connected, and still writing.
 
 Common causes:
 
 - **Two copies of the device.** Only one can run — they'd fight over port 17800. A second
   instance posts a warning rather than crashing, but it won't serve anything.
 - **The three files got separated.** `SessionBridge.amxd` loads `bridge.js` and `lom.js`
-  from beside itself. If you moved only the `.amxd`, it will never get past `starting…`.
+  from beside itself. If you moved only the `.amxd`, it will never get past `Starting…`.
 - **The device was loaded before Live finished opening the set.** Delete it from the
   track and drag it back on.
 
@@ -138,6 +144,6 @@ Bug reports go to
 [Issues](https://github.com/ryangavin/better-session-view/issues). Worth including:
 
 - your Live version and OS
-- what the device's status line said
+- what the device's Status said
 - anything in the Max window (Options ▸ Max ▸ Open Max Window)
 - the app's log, which you can select and copy

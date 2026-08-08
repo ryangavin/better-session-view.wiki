@@ -158,9 +158,12 @@ what's on screen.
 
 ## Meters
 
-The **meter icon** in the header turns on output level meters in the track headers. Only
-tracks you can actually see are metered — fold a group and its members stop reporting — so
-the stream costs nothing for the tracks that are off screen.
+The **meter icon** in the header turns on output level meters below the grid. Every visible
+track column gets a meter, and the scene overview column shows the Master output meter.
+Folded-away tracks do not render meters. The Live meter observers are installed only while
+this mixer row is open. Drag the handle along the panel's top edge up or down to resize all
+meters together. When the handle has keyboard focus, the arrow keys resize it in smaller
+steps and Page Up / Page Down use larger steps.
 
 ## Column widths
 
