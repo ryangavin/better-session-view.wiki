@@ -4,14 +4,14 @@ The grid is scenes down, tracks across — the same shape as Live's Session View
 to actually read it. Everything else in the app opens from it and closes again.
 
 ```
-┌─ pills · bar.beat.16th · playback · fold · S M L · meters · log · snapshot ─┐
+┌─ logo · bar.beat.16th · playback · fold · S M L · meters · log · snapshot ──┐
 ├─ track headers, each in its own Live color, groups banded on top ──────────┤
 │ order…  color… │                                                           │
 │  ▾ 128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2           │  ← song header
 │  ▶ 12  [CHORUS]  @Bm NIGHTFALL │ ■  ■     ■ │                              │  ← scene row
 │  ▶ 13  [VERSE]   @Bm NIGHTFALL │ ■     ■    │                              │
 ├─ the rail opens on the right when you pick something ─────────────────────┤
-└─ counts along the bottom edge ────────────────────────────────────────────┘
+└─ readiness · counts along the bottom edge ────────────────────────────────┘
 ```
 
 The **bar.beat.sixteenth** readout left of the playback buttons is Live's Arrangement

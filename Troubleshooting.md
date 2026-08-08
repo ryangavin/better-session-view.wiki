@@ -1,14 +1,15 @@
 # Troubleshooting
 
-## The two status pills
+## The status pill
 
-The header carries a connection pill and a LOM pill. Both have to be good before
-anything works.
+The status strip along the bottom shows the first thing the app is waiting for,
+rather than making you combine two separate states.
 
 | | means | do |
 |---|---|---|
-| `connecting` / `closed` | the browser can't reach the device | check the device is still on a track in Live and the status line reads `connected to Live` |
-| `lom waiting` | the server is up, but Live isn't answering | give it a moment after loading the device; if it stays, see below |
+| `waiting for device` | the browser can't reach the device | check the device is still on a track in Live and the status line reads `connected to Live` |
+| `waiting for lom` | the server is up, but Live isn't answering | give it a moment after loading the device; if it stays, see below |
+| `ready` | the device and Live are both answering | nothing — the app is ready to work |
 
 The app retries the connection about once a second, so a device that comes back is
 picked up without reloading the page.
@@ -47,7 +48,7 @@ can't copy is one you retype by hand.
 The empty state says *Load the device in Live, then hit ⟳ in the header.* If the set is
 loaded and you still see it:
 
-- Check both pills. Without a connection there's nothing to read.
+- Check the status pill. It names the dependency the app is still waiting for.
 - Press the **sync** icon to re-walk the set by hand.
 
 The set normally loads by itself the moment Live reports ready. That happens **once per
