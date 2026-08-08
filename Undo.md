@@ -14,9 +14,9 @@ So the app provides its own undo. It's the only way back that exists.
 
 **One level, and no redo.** That's on purpose rather than unfinished: the picture an undo
 entry was captured against keeps moving under it — patched after most writes, fully
-re-walked after the rest, and re-walked again every time you switch back from Live. A
-stack would have to stay valid across all of that, and a stale entry that quietly restores
-the wrong thing is worse than having no stack at all.
+re-walked after the rest, and re-walked again whenever the app decides what it holds has
+gone stale. A stack would have to stay valid across all of that, and a stale entry that
+quietly restores the wrong thing is worse than having no stack at all.
 
 The entry is used up whether or not the undo succeeded, so a failed undo can't be
 replayed into a half-reverted state by pressing ⌘Z twice.

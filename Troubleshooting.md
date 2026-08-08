@@ -70,17 +70,25 @@ so. Reinstall the device from [Releases](https://github.com/ryangavin/better-ses
 
 ## The grid disagrees with Live
 
-The app follows two things by itself: **clips moved in Live**, by watching where Live's
-Session cursor goes, and **everything**, whenever you switch back to the browser window.
+The app follows what you do in Live by watching where Live's Session cursor goes — and,
+because you have to select a clip to edit it, by watching the clip it's sitting on. So
+moving a clip, and renaming, recoloring or deleting one where it stands, all reach the
+grid on their own.
 
-What neither catches immediately is a clip you delete, rename or recolor *in place* while
-the app window is already in front of you — nothing moves, so nothing fires. Click into
-Live and back, or press **sync**.
+On top of that it re-walks the whole set now and then, but only when what it holds has
+actually gone stale rather than every time you switch windows. A full walk costs Live
+about a second of its attention, and spending one on every alt-tab to be told nothing
+changed isn't a trade worth making.
+
+Two things still won't show up until it does look: **a clip's length changed in Live**, and
+**a group folded or unfolded there**. Live offers no way to be notified about either, so
+there's nothing to watch. **sync** is how you ask rather than waiting.
 
 | | |
 |---|---|
 | a clip appears in **two places at once** | the follow-along got it wrong. Press **sync**. Worth reporting — this shouldn't happen |
-| a rename you did in Live isn't showing | switch to Live and back, or press **sync** |
+| a clip's length looks wrong | press **sync**. Live never says when a length changes |
+| a group is folded here but not in Live | press **sync**. Same reason |
 | the grid is stale after a lot of work in Live | press **sync**. It re-walks everything |
 
 **A write no longer re-reads the set.** That's what makes tagging and coloring feel
