@@ -4,7 +4,7 @@ The grid is scenes down, tracks across — the same shape as Live's Session View
 to actually read it. Everything else in the app opens from it and closes again.
 
 ```
-┌─ logo · bar.beat.16th · playback · fold · widths · meters · log · snapshot ─┐
+┌─ logo · BPM · metro · quantize · scale · bar.beat.16th · playback · views ─┐
 ├─ track headers, each in its own Live color, groups banded on top ──────────┤
 │ song workflow icons │                                                        │
 │  ▾ 128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2           │  ← song header
@@ -16,6 +16,24 @@ to actually read it. Everything else in the app opens from it and closes again.
 
 The **bar.beat.sixteenth** readout left of the playback buttons is Live's Arrangement
 position, live while the song rolls and `–.–.–` when Live isn't reporting one.
+
+The controls beside the logo mirror Live's Control Bar:
+
+- **BPM** displays the Live Set tempo. Type a value from 20–999 and press Enter or leave
+  the field to commit it.
+- The **metronome icon** toggles Live's metronome.
+- The first dropdown is Live's **global clip-launch quantization**.
+- The scale icon, root-note dropdown and scale-name dropdown are Live's complete
+  **Current Scale** controls.
+
+Header values use one neutral text color. Amber is reserved for controls that are on,
+such as the metronome and Scale Mode, so state stands out without every value competing
+for attention.
+
+Live's Current Scale is not a command that rewrites every clip in the Set. It reflects the
+currently or most recently selected clips, and changing it applies to the selected clips;
+with no clip selected it becomes the setting for subsequently created clips. This matches
+Live's own Control Bar behavior.
 
 The three icon buttons beside **Scene** add a song, set the running order and color all
 songs from a rule. Hover an icon to see its action in words.
