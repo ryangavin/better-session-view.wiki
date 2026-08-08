@@ -170,7 +170,8 @@ steps and Page Up / Page Down use larger steps.
 
 ## Column widths
 
-**S / M / L / Auto / 8 / 16** in the header:
+The **width dropdown** in the header offers **Small / Medium / Large / Auto / 8 tracks /
+16 tracks**:
 
 | | track column | fits in ~1100px |
 |---|---|---|
