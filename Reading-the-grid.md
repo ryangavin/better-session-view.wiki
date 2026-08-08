@@ -4,9 +4,9 @@ The grid is scenes down, tracks across — the same shape as Live's Session View
 to actually read it. Everything else in the app opens from it and closes again.
 
 ```
-┌─ logo · bar.beat.16th · playback · fold · S M L · meters · log · snapshot ──┐
+┌─ logo · bar.beat.16th · playback · fold · widths · meters · log · snapshot ─┐
 ├─ track headers, each in its own Live color, groups banded on top ──────────┤
-│ order…  color… │                                                           │
+│ song workflow icons │                                                        │
 │  ▾ 128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2           │  ← song header
 │  ▶ 12  [CHORUS]  @Bm NIGHTFALL │ ■  ■     ■ │                              │  ← scene row
 │  ▶ 13  [VERSE]   @Bm NIGHTFALL │ ■     ■    │                              │
@@ -16,6 +16,9 @@ to actually read it. Everything else in the app opens from it and closes again.
 
 The **bar.beat.sixteenth** readout left of the playback buttons is Live's Arrangement
 position, live while the song rolls and `–.–.–` when Live isn't reporting one.
+
+The three icon buttons beside **Scene** add a song, set the running order and color all
+songs from a rule. Hover an icon to see its action in words.
 
 ## Two panes that start closed
 
@@ -167,17 +170,32 @@ steps and Page Up / Page Down use larger steps.
 
 ## Column widths
 
-**S / M / L** in the header, roughly:
+**S / M / L / Auto / 8 / 16** in the header:
 
 | | track column | fits in ~1100px |
 |---|---|---|
 | `s` | 40px | ~26 tracks |
 | `m` | 74px | ~14 tracks |
 | `l` | 116px | ~9 tracks |
+| `auto` | at least 40px | shares the available width across all visible tracks |
+| `8` | adapts to the window | one 8-track clip-launcher bank |
+| `16` | adapts to the window | two 8-track clip-launcher banks |
+
+**Auto** adjusts whenever the browser changes size, the rail opens or closes, or a group
+folds. If all tracks cannot fit at the Small width, the grid scrolls instead of squeezing
+them further.
+
+**8 and 16** always size the columns so exactly that many fit beside the scene column.
+Additional tracks continue off the right edge and scroll into view. These layouts mirror
+one or two common 8-track clip-launcher hardware banks, which makes the grid useful for
+previewing what those devices can address at once.
 
 The setting sizes the **track columns only**. The scene name column stays put, because the
 question the setting answers is *how many tracks fit on screen*, and a scene name is the
 same length whatever the answer is.
+
+The scene and song-name column stays pinned to the left while you scroll across the tracks,
+including its Master meter when meters are open.
 
 Live tells us nothing here — the Live object model has no Session View column width, so
 these are ours to pick. Your choice is remembered on this machine.

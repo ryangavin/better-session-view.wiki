@@ -47,8 +47,8 @@ one travels.
 
 ## Setting the whole order at once
 
-**order…** at the head of the scene column opens the running order. Build a sort
-hierarchy, drag songs into the order you want, or both — then **Apply**.
+The **running-order icon** beside **Scene** opens the running order. Build a sort hierarchy,
+drag songs into the order you want, or both — then **Apply**.
 
 One row per song, however many runs it has, because a running order is written in songs.
 The draft is free — push it around as much as you like, nothing is written until you

@@ -54,7 +54,7 @@ point of showing Live's color.
 
 ## Coloring the whole set from a rule
 
-**color…** at the head of the scene column opens the rule picker. Four rules:
+The **palette icon** beside **Scene** opens the rule picker. Four rules:
 
 | | says |
 |---|---|
