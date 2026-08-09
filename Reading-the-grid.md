@@ -87,6 +87,16 @@ a bulk write against scenes you can't see.
 Blocks only pick up cells that actually **hold a clip** — sweeping over 4,000 empty slots
 would make the selected count a lie.
 
+Every cell holding a clip carries Live's **▶ launcher** at its left edge. Pressing it
+fires that clip and does nothing else: it doesn't select the clip, move the active cell
+or open the rail. Click anywhere else in the cell and it selects and opens the editor
+exactly as it always has. Empty slots have no launcher, the same as in Live — see
+[Playing things](Playing-things).
+
+The launcher is also where a clip reports itself: it goes **green while the clip is
+sounding** and **amber while it's queued** and waiting for the next launch point, the
+same colors the scene and group launchers use.
+
 ### The active cell
 
 Exactly one cell is *active* — the one the arrow keys move, and the one the name field

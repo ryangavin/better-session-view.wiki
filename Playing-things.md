@@ -15,20 +15,29 @@ songs, and nothing plays.
 
 | | plain — organizing | with ⌘ |
 |---|---|---|
-| **clip cell** | click selects · ⇧ extends a block · drag moves it | ⌘-click **fires the clip** |
+| **clip cell** | click selects · ⇧ extends a block · drag moves it · **▶ fires it** | ⌘-click **fires the clip** |
 | **scene name** | click selects the row · ⇧ extends · the number drags | ⌘-click **fires the scene** |
 | **song header** | click folds · the title selects · drag reorders | — |
 | **track header** | click a group to fold it | ⌘-click **stops that track** |
 | **group header** | click folds the group | ⌘-click **stops the whole group** |
 | **arrow keys** | `↑ ↓ ← →` move the active cell | `⌘↑ ⌘↓` **move and fire** · `⌘⏎` fire |
 
-Two deliberate exceptions, both the same idea — firing is the button's only job, so it
-gets to be visible rather than a modifier away:
+The **▶ launchers** are the deliberate exceptions, all the same idea — firing is the
+button's only job, so it gets to be visible rather than a modifier away. The rule is
+there to keep firing away from *selecting*, and a button that can't select has nothing
+to take:
 
 - **The ▶ in the scene gutter** fires that scene. Launching a scene is the primary
   gesture in a set.
 - **The ▶ in a group's slot** fires the group — every clip it holds in that scene. A
   group slot has nothing to select, so there is no selection for the modifier to protect.
+- **The ▶ in a clip** fires that clip, exactly where Live puts it. Only the triangle
+  fires: click anywhere else in the cell and it still selects the clip and opens the
+  editor, same as before.
+
+A ▶ only fires. It doesn't select the clip, move the active cell or open the editor, so
+pressing it and ⌘-clicking the cell are not quite the same gesture even though both
+start the same clip.
 
 **⌥ does nothing on a click.** It used to add to a selection; ⇧ already does that, and
 one key for the idea is enough.
