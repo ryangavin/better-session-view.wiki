@@ -38,7 +38,8 @@ Live's own Control Bar behavior.
 The scene-name column is headed **Songs**. Add follows the heading directly. At the right,
 the hamburger folds or unfolds every song and changes only this app's display; a separate
 action group sets the running order and colors all songs from a rule. Hover an icon to see
-its action in words.
+its action in words. These buttons are the same size as the icon controls in the main
+header.
 
 ## Three surfaces that start closed
 
