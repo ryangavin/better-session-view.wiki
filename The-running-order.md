@@ -27,10 +27,10 @@ A log line afterwards is too late to be a decision.
 - **The drop clears your selection and your undo entry.** Every scene index just came to
   mean a different row.
 
-**Fold the songs first** with the hamburger at the top of the **Songs** column. It sits in
-its own display-control group, separate from the adjacent Live Set actions. A folded song
-is draggable, which is the whole point of folding — a hundred-song set becomes a table
-of contents you can reorder.
+**Fold the songs first** with the hamburger in the first button group after the logo. It
+shares that app-only display group with the song-index toggle. A folded song is draggable,
+which is the whole point of folding — a hundred-song set becomes a table of contents you
+can reorder.
 
 ## Dragging one scene
 

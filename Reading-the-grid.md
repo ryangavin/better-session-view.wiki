@@ -35,17 +35,20 @@ currently or most recently selected clips, and changing it applies to the select
 with no clip selected it becomes the setting for subsequently created clips. This matches
 Live's own Control Bar behavior.
 
-The scene-name column is headed **Songs**. Add follows the heading directly. At the right,
-the hamburger folds or unfolds every song and changes only this app's display; a separate
-action group sets the running order and colors all songs from a rule. Hover an icon to see
-its action in words. These buttons are the same size as the icon controls in the main
-header.
+The first button group after the logo opens the song index and folds or unfolds every
+song. Both controls change only this app's display. The scene-name column starts with the
+larger **Songs** label. At the right, one action group contains running order, coloring all
+songs from a rule and Add, in that order. Hover an icon to see its action in words.
+
+The **Songs header uses the Master track's color from Live**, with dark or light text
+chosen to remain legible. Recolor Master in Live and the header follows; if its color is
+unavailable, the header stays on the app's neutral surface.
 
 ## Three surfaces that start closed
 
 None is what you came for, so none is in the way until you want it.
 
-- **The song index** (left) opens from the list icon in the header. It shows each mapped
+- **The song index** (left) opens from the list icon beside the logo. It shows each mapped
   song once with its key, BPM and type; search matches all four fields, and clicking a
   column heading sorts it in either direction without changing the set's running order.
   A consistently colored song uses that color for its name; mixed and uncolored songs
