@@ -41,8 +41,9 @@ larger **Songs** label. At the right, one action group contains running order, c
 songs from a rule and Add, in that order. Hover an icon to see its action in words.
 
 The **Songs header uses the Master track's color from Live**, with dark or light text
-chosen to remain legible. Recolor Master in Live and the header follows; if its color is
-unavailable, the header stays on the app's neutral surface.
+chosen to remain legible. Its transparent action buttons adapt their icons, outline and
+dividers to that same dark-or-light choice. Recolor Master in Live and the header follows;
+if its color is unavailable, the header stays on the app's neutral surface.
 
 ## Three surfaces that start closed
 
@@ -57,9 +58,10 @@ None is what you came for, so none is in the way until you want it.
 - **The rail** (right) opens the moment you pick something to work on — a clip, a scene
   name, or a song title. Its `×` closes it and gives the grid back its width. You can't
   get stranded: clicking any of those three opens it again.
-- **The log** (bottom) starts closed and opens from the bug icon in the bottom status
-  strip. It also **opens itself when a new failure arrives**. Every write reports into it
-  rather than throwing, so if a write didn't take, that's where it says so.
+- **The log** (bottom) starts closed after every refresh and opens only from the bug icon
+  in the bottom status strip. Its open state is never remembered, and errors do not open
+  it automatically. Every write still reports into it rather than throwing, so if a write
+  didn't take, toggle it open to see what happened.
 
 The **counts** along the bottom edge don't open or close. They're one line high, and
 they're for glancing at after a snapshot or before an apply.
@@ -189,14 +191,22 @@ arrow keys step over it.
 Selection is left alone when a group folds, which does mean the selected count can exceed
 what's on screen.
 
-## Meters
+## Mixer
 
-The **meter icon** in the header turns on output level meters below the grid. Every visible
-track column gets a meter, and the scene overview column shows the Master output meter.
-Folded-away tracks do not render meters. The Live meter observers are installed only while
-this mixer row is open. Drag the handle along the panel's top edge up or down to resize all
-meters together. When the handle has keyboard focus, the arrow keys resize it in smaller
-steps and Page Up / Page Down use larger steps.
+The **meter icon** in the header opens a mixer below the grid. Every visible track column
+gets an output meter, vertical volume fader, Track Activator button, **S**olo and record
+Arm. The numbered activator button lights when the track is enabled; Arm is disabled on
+tracks Live says cannot be armed. The pinned scene overview column shows Master's output
+meter and volume fader.
+
+These are Live's controls, not a local preview: clicking a button or moving a fader writes
+to Live, and changes made in Live follow back into the panel. A fader controlled by
+automation or another mapping is disabled when Live says it cannot be edited directly.
+Folded-away tracks do not render mixer strips.
+
+The Live observers are installed only while the mixer is open. Drag the handle along the
+panel's top edge up or down to resize every strip together. When the handle has keyboard
+focus, the arrow keys resize it in smaller steps and Page Up / Page Down use larger steps.
 
 ## Column widths
 
