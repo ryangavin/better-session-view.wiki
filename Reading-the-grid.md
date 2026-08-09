@@ -7,9 +7,9 @@ to actually read it. Everything else in the app opens from it and closes again.
 ┌─ logo · BPM · metro · quantize · scale · bar.beat.16th · playback · views ─┐
 ├─ track headers, each in its own Live color, groups banded on top ──────────┤
 │ song workflow icons │                                                        │
-│  ▾ 128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2           │  ← song header
-│  ▶ 12  [CHORUS]  @Bm NIGHTFALL │ ■  ■     ■ │                              │  ← scene row
-│  ▶ 13  [VERSE]   @Bm NIGHTFALL │ ■     ■    │                              │
+│  ▾       128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2     │  ← song header
+│  ▶ 12    128 Bm [CHORUS] ·········· COVER │ ■  ■     ■ │                │  ← scene row
+│  ▶ 13    128 Bm [VERSE]  ·········· COVER │ ■     ■    │                │
 ├─ the rail opens on the right when you pick something ─────────────────────┤
 └─ readiness · counts · debug console along the bottom edge ───────────────┘
 ```
@@ -116,10 +116,16 @@ Each run of scenes belonging to one song gets a **full-width header row** above 
 
 Folding is a view state. It never writes to Live, and it survives a re-snapshot.
 
+Each open scene row shows that scene's own **BPM**, then its key, role, and song tag.
+These use fixed-width slots shared with the song header, so BPM, key, identity, and tag
+each form one vertical column. `---` means the scene has no tempo of its own and follows
+the Live Set tempo instead. A set still using the old scene-name spelling shows the BPM
+from that name until it is migrated onto the scene.
+
 ### What a folded song tells you
 
 ```
-▸  124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
+▸       124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
    └───────── the scene column ───┘ └ one slice per scene, per track ┘
 ```
 
