@@ -7,7 +7,7 @@ to actually read it. Everything else in the app opens from it and closes again.
 ┌─ logo · BPM · metro · quantize · scale · bar.beat.16th · playback · views ─┐
 ├─ track headers, each in its own Live color, groups banded on top ──────────┤
 │ song workflow icons │                                                        │
-│  ▾       128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2     │  ← song header
+│    ▾     128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2     │  ← song header
 │  ▶ 12    128 Bm [CHORUS] ·········· COVER │ ■  ■     ■ │                │  ← scene row
 │  ▶ 13    128 Bm [VERSE]  ·········· COVER │ ■     ■    │                │
 ├─ the rail opens on the right when you pick something ─────────────────────┤
@@ -122,10 +122,13 @@ each form one vertical column. `---` means the scene has no tempo of its own and
 the Live Set tempo instead. A set still using the old scene-name spelling shows the BPM
 from that name until it is migrated onto the scene.
 
+The song header's collapse icon sits on the same vertical guide as the draggable scene
+numbers beneath it. The launcher space remains clear, while the BPM column stays fixed.
+
 ### What a folded song tells you
 
 ```
-▸       124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
+    ▸   124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
    └───────── the scene column ───┘ └ one slice per scene, per track ┘
 ```
 
