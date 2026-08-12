@@ -238,7 +238,8 @@ brighter, heavier line at 0 dB. Click the peak readout to reset its held value. 
 controls use the same alignment as an ordinary strip, centered together in the wider
 pinned column. A light vertical line separates neighboring track strips from top to
 bottom. The output rail stays compact in narrow columns and widens when a roomier track
-column has the space.
+column has the space. Activator, Solo, Arm and the numeric fields are slightly wider at
+every track width, with proportionally taller shapes rather than stretched controls.
 
 The **sends icon** beside the meter icon adds Live-style send rows above every track
 fader. The rows are labelled **A**, **B**, **C** and so on in the same order as Live's
@@ -273,10 +274,10 @@ The **width dropdown** in the header offers **Small / Medium / Large / Auto / 8 
 
 | | track column | fits in ~1100px |
 |---|---|---|
-| `s` | 40px | ~26 tracks |
+| `s` | 44px | ~24 tracks |
 | `m` | 74px | ~14 tracks |
 | `l` | 116px | ~9 tracks |
-| `auto` | at least 40px | shares the available width across all visible tracks |
+| `auto` | at least 44px | shares the available width across all visible tracks |
 | `8` | adapts to the window | one 8-track clip-launcher bank |
 | `16` | adapts to the window | two 8-track clip-launcher banks |
 
