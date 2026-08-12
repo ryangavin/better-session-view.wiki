@@ -55,10 +55,10 @@ and fire scenes you can't see.
 
 ## Stopping, and the song
 
-A stop row stays pinned beneath the grid, like Live's Session View. Every visible track
-column has a stop-clips button; a group column stops the group and its members. The slot
-under **Songs / Master** stops clips on every track. If the mixer is open, the stop row
-sits directly above it.
+A stop row starts pinned beneath the grid, like Live's Session View. The filled-square
+header toggle shows or hides the whole row. Every visible track column has a stop-clips
+button; a group column stops the group and its members. The slot under **Songs / Master**
+stops clips on every track. If the mixer is open, the stop row sits directly above it.
 
 | | |
 |---|---|

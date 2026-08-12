@@ -229,7 +229,8 @@ what's on screen.
 
 ## Stop row
 
-A stop-clips row stays pinned beneath the visible tracks. Press the button under one track
+A stop-clips row starts pinned beneath the visible tracks. Use the filled-square toggle in
+the header to show or hide the whole row. Press the button under one track
 to stop its clips; the button under a folded group stops the group and its members. The
 pinned button under **Songs / Master** stops clips on every track while leaving Live's
 transport running—the same action as **Esc**. A pending stop lights its button from Live's
@@ -254,11 +255,10 @@ bottom. The output rail stays compact in narrow columns and widens when a roomie
 column has the space. Activator, Solo, Arm and the numeric fields are slightly wider at
 every track width, with proportionally taller shapes rather than stretched controls.
 
-The **sends icon** beside the meter icon adds Live-style send rows above every track
-fader. The rows are labelled **A**, **B**, **C** and so on in the same order as Live's
-return tracks. Master has no sends, so its meter and fader keep the full panel height.
-Opening sends also opens the mixer if it was closed. With many returns, scroll within the
-send rows — the volume, pan and switch controls below keep their space.
+The **sends icon** beside the meter icon adds a Live-style sends section above every track
+fader. Its rows are labelled **A**, **B**, **C** and so on in the same order as Live's
+return tracks. Master has no sends. Opening sends also opens the mixer if it was closed.
+The sends section grows the whole footer, so it never shortens the meters below.
 
 The volume, pan and send fields use the same values Live displays. Drag vertically anywhere
 along the meter to change volume; drag the pan field horizontally to move left or right.
@@ -276,26 +276,26 @@ controlled by automation or another mapping is disabled when Live says it cannot
 edited directly. Folded-away tracks do not render mixer strips.
 
 The Live observers are installed only while the mixer is open, and the additional send
-observers exist only while the sends button is on. Drag the thin divider along the panel's
-top edge up or down to resize every strip together. When the divider has keyboard
+observers exist only while the sends button is on. Every footer section uses the same 2px
+border. Drag the border directly above the meters up or down to resize every strip
+together; only the meter section changes height. When the divider has keyboard
 focus, the arrow keys resize it in smaller steps and Page Up / Page Down use larger steps.
 
 ## Column widths
 
-The **width dropdown** in the header offers **Small / Medium / Large / Auto / 8 tracks /
-16 tracks**:
+The **width dropdown** in the header offers **Narrow / Wide / Auto / 8 tracks / 16
+tracks**:
 
 | | track column | fits in ~1100px |
 |---|---|---|
-| `s` | 44px | ~24 tracks |
-| `m` | 74px | ~14 tracks |
-| `l` | 116px | ~9 tracks |
-| `auto` | at least 44px | shares the available width across all visible tracks |
+| Narrow | 74px | ~14 tracks |
+| Wide | 116px | ~9 tracks |
+| `auto` | at least 74px | shares the available width across all visible tracks |
 | `8` | adapts to the window | one 8-track clip-launcher bank |
 | `16` | adapts to the window | two 8-track clip-launcher banks |
 
 **Auto** adjusts whenever the browser changes size, the rail opens or closes, or a group
-folds. If all tracks cannot fit at the Small width, the grid scrolls instead of squeezing
+folds. If all tracks cannot fit at the Narrow width, the grid scrolls instead of squeezing
 them further.
 
 **8 and 16** always size the columns so exactly that many fit beside the scene column.
