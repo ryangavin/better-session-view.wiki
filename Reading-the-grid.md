@@ -254,7 +254,9 @@ gets a full-height output meter with 6 dB tick marks, a draggable volume indicat
 it, peak and volume readouts at the upper left, a compact pan field, Track Activator
 button, **S**olo and record Arm. The meter uses green below 0 dB, amber above it and red
 near the top of the +6 dB range; the tick marks stay inside the narrow meter rail, with a
-brighter, heavier line at 0 dB. Click the peak readout to reset its held value. Master's
+brighter, heavier line at 0 dB. A track at unity puts its volume indicator exactly on that
+0 dB line — the rail is scaled around where Live itself puts unity, so the pointer and the
+marking are the same height. Click the peak readout to reset its held value. Master's
 fader uses the same rail and numerical-field sizing as an ordinary strip, centered
 together in the wider pinned column. Its unavailable track switches are invisible but
 still retain their space, keeping Master's pan aligned with every track. The empty switch
