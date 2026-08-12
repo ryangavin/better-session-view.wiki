@@ -236,7 +236,8 @@ button, **S**olo and record Arm. The meter uses green below 0 dB, amber above it
 near the top of the +6 dB range; the tick marks stay inside the narrow meter rail, with a
 brighter, heavier line at 0 dB. Click the peak readout to reset its held value. Master's
 controls use the same alignment as an ordinary strip, centered together in the wider
-pinned column.
+pinned column. A light vertical line separates neighboring track strips from top to
+bottom.
 
 The **sends icon** beside the meter icon adds Live-style send rows above every track
 fader. The rows are labelled **A**, **B**, **C** and so on in the same order as Live's
