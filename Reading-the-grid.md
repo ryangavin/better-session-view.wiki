@@ -227,6 +227,15 @@ arrow keys step over it.
 Selection is left alone when a group folds, which does mean the selected count can exceed
 what's on screen.
 
+## Stop row
+
+A stop-clips row stays pinned beneath the visible tracks. Press the button under one track
+to stop its clips; the button under a folded group stops the group and its members. The
+pinned button under **Songs / Master** stops clips on every track while leaving Live's
+transport running—the same action as **Esc**. A pending stop lights its button from Live's
+own state. When the mixer is open, this row moves directly above it.
+With the mixer closed, it sits flush against the bottom status strip.
+
 ## Mixer
 
 The **meter icon** in the header opens a mixer below the grid. Every visible track column

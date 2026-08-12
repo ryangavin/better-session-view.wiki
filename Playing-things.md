@@ -55,12 +55,16 @@ and fire scenes you can't see.
 
 ## Stopping, and the song
 
-The header carries play, stop, and stop-clips:
+A stop row stays pinned beneath the grid, like Live's Session View. Every visible track
+column has a stop-clips button; a group column stops the group and its members. The slot
+under **Songs / Master** stops clips on every track. If the mixer is open, the stop row
+sits directly above it.
 
 | | |
 |---|---|
 | **Space** | start or stop the song |
-| **Esc** | stop all clips, but keep the song rolling |
+| **Master stop slot / Esc** | stop all clips, but keep the song rolling |
+| track stop slot | stop clips on that track |
 | ⌘-click a track header | stop that track |
 
 Esc sparing the song is the point of having both. Stopping clips while the transport
