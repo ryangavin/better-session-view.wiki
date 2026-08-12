@@ -142,10 +142,13 @@ numbers beneath it. The launcher space remains clear, while the BPM column stays
    └───────── the scene column ───┘ └ one slice per scene, per track ┘
 ```
 
-The facts lead — bpm, then key, then the name, then the song tag — and every slot keeps
-its width whether or not the song fills it, so the next song's name is where your eye
-already is. A song that states neither fact shows `---` and `--` rather than a gap: a dash
-means the set never named one, which is a thing to go and fix.
+The facts lead — bpm, then key, then the name, then the artist, then the song tag — and
+every slot keeps its width whether or not the song fills it, so the next song's name is
+where your eye already is. A song that states neither fact shows `---` and `--` rather than
+a gap: a dash means the set never named one, which is a thing to go and fix.
+
+The artist is the one part that gives way: in a narrow scene column it truncates before the
+song name does. The name is what a column of these is read by, so it stays whole.
 
 The **bpm shown here comes from the scenes' own tempo** when the name doesn't state one —
 and only when *every* scene of the song agrees on it. Partial tempo automation across a

@@ -5,14 +5,15 @@
 A scene name looks like this:
 
 ```
-[CHORUS] @Bm NIGHTFALL {COVER}
- └ role ┘  │  └ song ┘  └ tag ┘
+[CHORUS] @Bm NIGHTFALL - THE AVIATORS {COVER}
+ └ role ┘  │  └ song ┘   └ artist ┘    └ tag ┘
            └ key
 ```
 
-All four parts are optional. **Role first, key and name next, song tag last** — so a
-column of scene names reads as structure rather than as a list of titles, and Live's own
-narrow scene column truncates the tag before it truncates anything you need on stage.
+Everything but the song is optional. **Role first, key and name next, then who plays it,
+song tag last** — so a column of scene names reads as structure rather than as a list of
+titles, and Live's own narrow scene column truncates the tag before it truncates anything
+you need on stage.
 
 This is the whole design, not a formatting preference: **the name *is* the mapping.**
 Scenes have no stable id in Live, so there's nothing to key a sidecar file to. Putting the
@@ -22,7 +23,33 @@ set it re-reads the names and works out which scene belongs to which song. Nothi
 stored on the side, and there is nothing to lose.
 
 In the grid the parts are pulled out into their own presentation, so Live holds
-`[CHORUS] @Bm NIGHTFALL {COVER}` and you read `@Bm NIGHTFALL · COVER · CHORUS`.
+`[CHORUS] @Bm NIGHTFALL - THE AVIATORS {COVER}` and you read
+`@Bm NIGHTFALL · THE AVIATORS · COVER · CHORUS`.
+
+## Who plays it
+
+The artist is optional and goes after the song behind ` - `:
+
+```
+NIGHTFALL - THE AVIATORS
+```
+
+**The spaces around the hyphen are what make it a separator**, so a hyphenated title like
+`TWENTY-ONE` stays one name. And because both halves are free text, the *first* ` - ` is
+the split: `SUNDAY - BLOODY SUNDAY - THE BAND` reads as the song `SUNDAY` by
+`BLOODY SUNDAY - THE BAND`.
+
+That's the one thing to know about it. A song genuinely called `SUNDAY - BLOODY SUNDAY`
+reads as a song and an artist, and there's no way around that while both are free text in
+one name — so the app won't *write* one: type ` - ` into the song field and Rename is
+blocked until you move that half into **artist**. A name typed straight into Live is the
+only way to end up with one, and renaming the scene fixes it.
+
+**The artist doesn't change which song a scene belongs to.** Songs are still identified by
+name alone, so `NIGHTFALL - THE AVIATORS` and `NIGHTFALL` are the same song, half named —
+which is what lets you add artists to a set a song at a time. If two scenes of one song
+name *different* artists, the songs list shows both in amber, the same as any other
+disagreement.
 
 ## bpm is not in the name
 
@@ -79,12 +106,16 @@ gets more out of a given name:
 
 | | |
 |---|---|
-| `[CHORUS] @Bm NIGHTFALL {COVER}` | current |
+| `[CHORUS] @Bm NIGHTFALL - THE AVIATORS {COVER}` | current |
 | `[CHORUS] @128-Bm NIGHTFALL` | bpm was in the name |
 | `Nightfall 128 Bm [chorus]` | the facts were at the end |
 
 A name written the short-lived `{COVER} @Bm NIGHTFALL` way — the tag at the front — still
 reads too.
+
+Only the current form reads an artist. A set still on an older one keeps the whole thing as
+the song name until you rename the scene, which is the same way every other change has
+moved across.
 
 **Any rename converts that scene** to the current convention. A set moves over scene by
 scene as you work through it, and a half-converted song still collects into one entry. You
@@ -97,8 +128,8 @@ tempo** and it moves onto the scene where it belongs.
 ## Renaming scenes
 
 Select some scenes — click a scene name, ⇧-click to extend, or click a **song title** to
-get every scene of that song. The rail opens with four fields: **song**, **tag**, **bpm**
-and **key**.
+get every scene of that song. The rail opens with five fields: **song**, **artist**,
+**tag**, **bpm** and **key**.
 
 The rule that makes this work across a mixed selection:
 
@@ -111,8 +142,9 @@ and "delete this part" once you've emptied it, so the app tracks which fields yo
 
 - Fields prefill from what the selection already agrees on. Where scenes disagree you get
   a **`mixed`** placeholder rather than one scene's answer spread over the rest.
-- **tag, bpm and key are validated as you type.** A bad tag or key blocks **Rename**; a
-  bad bpm blocks **Set tempo**. Each blocks only the button that would write it.
+- **song, tag, bpm and key are validated as you type.** A bad tag or key blocks **Rename**,
+  as does a song containing ` - `; a bad bpm blocks **Set tempo**. Each blocks only the
+  button that would write it.
 - A preview line shows what you're about to write. Read it — it's what makes the
   leave-alone rule legible.
 
@@ -146,6 +178,10 @@ clips, and the Inspector's **Rename selected** field takes a template:
 
 Tokens that have no value are dropped and the whitespace closes up, so a missing `{key}`
 never writes a literal `{key}` into a clip name and never leaves a double space.
+
+The tokens come from the clip's own scene, so anything the scene name states is available:
+`{song}`, `{artist}`, `{tag}`, `{key}`, `{bpm}` and `{role}`, plus `{track}`, `{scene}`,
+`{name}`, `{label}` and `{n}`.
 
 Naming keeps a preview and an explicit **Rename N** button — unlike color, which writes
 the moment you pick a swatch. The asymmetry is on purpose: a color is instantly legible in
