@@ -17,6 +17,12 @@ to actually read it. Everything else in the app opens from it and closes again.
 The **bar.beat.sixteenth** readout left of the playback buttons is Live's Arrangement
 position, live while the song rolls and `–.–.–` when Live isn't reporting one.
 
+The playback buttons are Live's transport, in Live's order: **play**, **stop** and
+**record**. Record is Live's Arrangement Record button — it arms, and turns red when
+Live says it's armed, exactly as it does in Live's own Control Bar. Arm it before you
+start the song and the next start records into the Arrangement; arm it while the song is
+already rolling and the take begins there. Nothing in this app arms it for you.
+
 The controls beside the logo mirror Live's Control Bar:
 
 - **BPM** displays the Live Set tempo. Type a value from 20–999 and press Enter or leave
@@ -28,7 +34,8 @@ The controls beside the logo mirror Live's Control Bar:
 
 Header values use one neutral text color. Amber is reserved for controls that are on,
 such as the metronome and Scale Mode, so state stands out without every value competing
-for attention.
+for attention. The transport is the exception, and takes its colors from Live: green
+while the song is rolling, red while Arrangement Record is armed.
 
 Live's Current Scale is not a command that rewrites every clip in the Set. It reflects the
 currently or most recently selected clips, and changing it applies to the selected clips;
