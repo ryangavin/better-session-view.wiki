@@ -246,7 +246,9 @@ button, **S**olo and record Arm. The meter uses green below 0 dB, amber above it
 near the top of the +6 dB range; the tick marks stay inside the narrow meter rail, with a
 brighter, heavier line at 0 dB. Click the peak readout to reset its held value. Master's
 fader uses the same rail and numerical-field sizing as an ordinary strip, centered
-together in the wider pinned column; its label remains fully visible below. A light
+together in the wider pinned column. Its unavailable track switches are invisible but
+still retain their space, keeping Master's pan aligned with every track; its label remains
+fully visible below. A light
 vertical line separates neighboring track strips from top to
 bottom. The output rail stays compact in narrow columns and widens when a roomier track
 column has the space. Activator, Solo, Arm and the numeric fields are slightly wider at
