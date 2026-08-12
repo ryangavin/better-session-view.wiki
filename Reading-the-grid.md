@@ -276,9 +276,8 @@ controlled by automation or another mapping is disabled when Live says it cannot
 edited directly. Folded-away tracks do not render mixer strips.
 
 The Live observers are installed only while the mixer is open, and the additional send
-observers exist only while the sends button is on. Drag the segmented handle along the
-panel's top edge up or down to resize every strip together. Its rules continue the same
-track gutters as the stop row and mixer. When the handle has keyboard
+observers exist only while the sends button is on. Drag the thin divider along the panel's
+top edge up or down to resize every strip together. When the divider has keyboard
 focus, the arrow keys resize it in smaller steps and Page Up / Page Down use larger steps.
 
 ## Column widths
