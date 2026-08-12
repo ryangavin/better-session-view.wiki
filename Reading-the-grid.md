@@ -226,17 +226,24 @@ what's on screen.
 ## Mixer
 
 The **meter icon** in the header opens a mixer below the grid. Every visible track column
-gets a full-height output meter, a draggable volume indicator beside it, Track Activator
-button, **S**olo and record Arm. The numbered activator button lights when the track is
-enabled and is twice the height of the compact Solo and Arm rows; Arm is disabled on
-tracks Live says cannot be armed. Group tracks hide Arm entirely while retaining its
-space, so every strip stays aligned. The pinned scene overview column shows Master's
-output meter and volume indicator. Selected Solo buttons are blue, matching Live.
+gets a full-height output meter with 6 dB tick marks, a draggable volume indicator beside
+it, peak and volume readouts at the upper left, a compact pan field, Track Activator
+button, **S**olo and record Arm. The meter uses green below 0 dB, amber above it and red
+near the top of the +6 dB range. Click the peak readout to reset its held value.
 
-These are Live's controls, not a local preview: clicking a button or dragging a volume
-indicator writes to Live, and changes made in Live follow back into the panel. An
-indicator controlled by automation or another mapping is disabled when Live says it
-cannot be edited directly. Folded-away tracks do not render mixer strips.
+The volume and pan fields use the same values Live displays. Drag vertically anywhere
+along the meter to change volume; drag the pan field horizontally to move left or right.
+Double-click either control to restore Live's default value. The numbered activator
+button lights when the track is enabled and is twice the height of the compact Solo and
+Arm rows; Arm is disabled on tracks Live says cannot be armed. Group tracks hide Arm
+entirely while retaining its space, so every strip stays aligned. The pinned scene
+overview column shows Master's meter, volume readout and pan. Selected Solo buttons are
+blue, matching Live.
+
+These are Live's controls, not a local preview: clicking a button or dragging volume or
+pan writes to Live, and changes made in Live follow back into the panel. A parameter
+controlled by automation or another mapping is disabled when Live says it cannot be
+edited directly. Folded-away tracks do not render mixer strips.
 
 The Live observers are installed only while the mixer is open. Drag the handle along the
 panel's top edge up or down to resize every strip together. When the handle has keyboard
