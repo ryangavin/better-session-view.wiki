@@ -50,11 +50,19 @@ if its color is unavailable, the header stays on the app's neutral surface.
 None is what you came for, so none is in the way until you want it.
 
 - **The song index** (left) opens from the list icon beside the logo. It shows each mapped
-  song once with its key, BPM and type; search matches all four fields, and clicking a
-  column heading sorts it in either direction without changing the set's running order.
-  A consistently colored song uses that color for its name; mixed and uncolored songs
-  stay neutral. Click a song name to jump to its first block in the grid and select its
-  first scene in Live, centering that scene in Live's Session View.
+  song once with its artist, key, BPM and type; clicking a column heading sorts it in
+  either direction without changing the set's running order. A consistently colored song
+  uses that color for its name; mixed and uncolored songs stay neutral. Click a song name
+  to jump to its first block in the grid and select its first scene in Live, centering
+  that scene in Live's Session View.
+
+  **The columns icon in its header turns each column off**, and the pane narrows by
+  exactly that column — which is how you get the left edge back without losing the
+  contents list. The song name can't be turned off, and hiding the column you sorted by
+  drops the sort, since an order nothing on screen explains is worse than no order.
+  Search still matches every field, including the ones you've hidden. What you choose is
+  remembered in this browser rather than in the set: it's about the screen you're on, not
+  about the `.als`.
 - **The rail** (right) opens the moment you pick something to work on — a clip, a scene
   name, or a song title. Its `×` closes it and gives the grid back its width. You can't
   get stranded: clicking any of those three opens it again.
@@ -139,16 +147,18 @@ numbers beneath it. The launcher space remains clear, while the BPM column stays
 
 ```
     ▸   124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
+            SUN & STEEL
    └───────── the scene column ───┘ └ one slice per scene, per track ┘
 ```
 
-The facts lead — bpm, then key, then the name, then the artist, then the song tag — and
-every slot keeps its width whether or not the song fills it, so the next song's name is
-where your eye already is. A song that states neither fact shows `---` and `--` rather than
-a gap: a dash means the set never named one, which is a thing to go and fix.
+The facts lead — bpm, then key, then the name, then the song tag — and every slot keeps
+its width whether or not the song fills it, so the next song's name is where your eye
+already is. A song that states neither fact shows `---` and `--` rather than a gap: a dash
+means the set never named one, which is a thing to go and fix.
 
-The artist is the one part that gives way: in a narrow scene column it truncates before the
-song name does. The name is what a column of these is read by, so it stays whole.
+**The artist goes on a second line, under the name**, and only when the set names one — so
+a header is one line tall until a song has an artist to show. The name and artist are the
+only part that stacks; the bpm, key and tag stay centered on the row beside them.
 
 The **bpm shown here comes from the scenes' own tempo** when the name doesn't state one —
 and only when *every* scene of the song agrees on it. Partial tempo automation across a
