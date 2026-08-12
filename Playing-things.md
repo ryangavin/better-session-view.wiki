@@ -16,6 +16,7 @@ songs, and nothing plays.
 | | plain — organizing | with ⌘ |
 |---|---|---|
 | **clip cell** | click selects · ⇧ extends a block · drag moves it · **▶ fires it** | ⌘-click **fires the clip** |
+| **empty slot** | click selects the cell · **■ stops the track** · **● records, when armed** | ⌘-click does the same as the button |
 | **scene name** | click selects the row · ⇧ extends · the number drags | ⌘-click **fires the scene** |
 | **song header** | click folds · the title selects · drag reorders | — |
 | **track header** | click a group to fold it | ⌘-click **stops that track** |
@@ -34,6 +35,9 @@ to take:
 - **The ▶ in a clip** fires that clip, exactly where Live puts it. Only the triangle
   fires: click anywhere else in the cell and it still selects the clip and opens the
   editor, same as before.
+- **The ■ or ● in an empty slot** — see [Stopping](#stopping-and-the-song) and
+  [Recording](#recording-into-an-empty-slot) below. Same idea: the button only ever fires
+  that one slot, so there's nothing for the modifier to protect.
 
 A ▶ only fires. It doesn't select the clip, move the active cell or open the editor, so
 pressing it and ⌘-clicking the cell are not quite the same gesture even though both
@@ -55,7 +59,12 @@ and fire scenes you can't see.
 
 ## Stopping, and the song
 
-A stop row starts pinned beneath the grid, like Live's Session View. The filled-square
+**Every empty slot is a stop button**, drawn as a small **■** at the left of the cell,
+exactly as in Live's Session View. Press one and that track's clips stop at the next
+launch point. Every empty slot down a track does the same thing, so the nearest one to
+where you're looking is the one to press.
+
+A stop row also starts pinned beneath the grid. The filled-square
 header toggle shows or hides the whole row. Every visible track column has a stop-clips
 button; a group column stops the group and its members. The slot under **Songs / Master**
 stops clips on every track. If the mixer is open, the stop row sits directly above it.
@@ -64,8 +73,32 @@ stops clips on every track. If the mixer is open, the stop row sits directly abo
 |---|---|
 | **Space** | start or stop the song |
 | **Master stop slot / Esc** | stop all clips, but keep the song rolling |
+| **■ in any empty slot** | stop clips on that track |
 | track stop slot | stop clips on that track |
 | ⌘-click a track header | stop that track |
+
+A pending stop shows on the **track's stop-row button and its header**, not on the ■ you
+pressed. Live reports a pending stop against the track rather than the slot, so the app
+can't tell which of a track's hundreds of squares you used — and lighting all of them
+would blink an entire column for one stop.
+
+## Recording into an empty slot
+
+**Arm a track in Live and its empty slots turn into record buttons** — red **●** instead
+of the grey ■. Press one and Live starts recording into that slot, quantized like any
+other launch. This is Live's own behaviour for firing an empty slot: unarmed it stops the
+track, armed it records.
+
+The button blinks while it waits for the launch point, then fills red once recording is
+running. The new clip appears in the grid when the app next re-reads that track — press
+**sync** in the header if you want it immediately.
+
+⌘-clicking an empty cell does the same thing as the button, so on an armed track ⌘-click
+records rather than stops. The glyph is there so you can always tell which you're about
+to get.
+
+Nothing in this app arms a track. Arm it in Live, or with the **Arm** button on the
+track's mixer strip — see [Reading the grid](Reading-the-grid#mixer).
 
 Esc sparing the song is the point of having both. Stopping clips while the transport
 keeps running is what you want mid-set; stopping everything is what Space is for.

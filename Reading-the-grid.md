@@ -98,12 +98,21 @@ would make the selected count a lie.
 Every cell holding a clip carries Live's **▶ launcher** at its left edge. Pressing it
 fires that clip and does nothing else: it doesn't select the clip, move the active cell
 or open the rail. Click anywhere else in the cell and it selects and opens the editor
-exactly as it always has. Empty slots have no launcher, the same as in Live — see
-[Playing things](Playing-things).
+exactly as it always has.
 
 The launcher is also where a clip reports itself: it goes **green while the clip is
 sounding** and **amber while it's queued** and waiting for the next launch point, the
 same colors the scene and group launchers use.
+
+**Empty slots have a button in that same place**, the way they do in Live, so one column
+of buttons runs down a track whether its slots hold clips or not:
+
+- **■** stops that track's clips.
+- **●** records into that slot — and it only appears once the track is **armed** in Live.
+
+Which one you see is Live's answer, not the app's: arm a track and its whole column of
+squares turns into red circles. That's the fastest way to see what's armed without
+opening the mixer. See [Playing things](Playing-things) for what pressing one does.
 
 ### The active cell
 
