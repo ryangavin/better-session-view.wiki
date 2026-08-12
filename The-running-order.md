@@ -19,9 +19,9 @@ this, so what's about to happen has to be readable while the mouse button is sti
 A log line afterwards is too late to be a decision.
 
 - **A drag moves one run, not one song.** A song can appear in several runs, each with
-  its own header — dragging `part 2 of 2` moves the part you grabbed. Gathering both runs
-  is something you can do by dragging one next to the other, but it won't happen as a side
-  effect of grabbing one header.
+  its own header — dragging the one marked `2/2` moves the part you grabbed. Gathering
+  both runs is something you can do by dragging one next to the other, but it won't happen
+  as a side effect of grabbing one header.
 - **Dropping a song back where it already is does nothing at all.** That's how most drags
   end, and the cheapest way to never delete a scene by accident is to not run.
 - **The drop clears your selection and your undo entry.** Every scene index just came to

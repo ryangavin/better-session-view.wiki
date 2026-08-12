@@ -40,7 +40,8 @@ puts holes in it.
 
 Two things follow:
 
-- **Roles color clips, never scene rows.** See [Roles](Roles).
+- **Roles color clips, never scene rows.** A role paints its own cell in the Master
+  column, and stops there. See [Roles](Roles).
 - **A half-painted song shows as a fault, not as a color.** Its header says
   `mixed color` rather than picking one of them. "Some scenes painted, some not" is
   drift, and the grid reports it instead of hiding it.

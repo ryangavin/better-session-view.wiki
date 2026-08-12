@@ -9,7 +9,8 @@ per scene, written into the scene's own name as a bracketed tag:
 
 A role says what a *scene* is. The [song tag](Naming#song-tags) — `{COVER}` at the tail of
 the same name — says what the whole song is. Two different questions, two different marks:
-the role is the solid chip, the tag is the outlined one.
+the role is a filled cell on the scene's own row, the tag an outlined pill on the song
+header.
 
 The set is the storage. That means a role travels with your `.als`, shows up in Live's
 own scene column, and survives anything — there's no sidecar file to lose or to fall out
@@ -19,10 +20,13 @@ of sync.
 
 Two ways in, and they write immediately.
 
-**From the grid.** Every scene row carries a role chip in the **Master** column, beside
-the scene's launcher — a real role, or a quieter `no role` pill. Click it and the role
-menu opens right there. That matters because tagging is a pass *down* the grid: the chip
-you're reading is the chip you press, with no trip to the rail and back.
+**From the grid.** Every scene's cell in the **Master** column is its role. The role's
+color fills the cell edge to edge, the way a clip's color fills its slot, with the scene's
+launcher recessed on top of it — so a tagged scene reads as a slot with something in it. A
+scene with no role is a dim cell reading **NONE**, like an empty clip slot, and a role that
+has no color assigned takes a dashed outline. Click the label and the role menu opens right
+there. That matters because tagging is a pass *down* the grid: the cell you're reading is
+the cell you press, with no trip to the rail and back.
 
 - **Scope is that scene** — unless it's already part of your scene selection, in which
   case it's the whole selection. The menu header says the count out loud either way, so
@@ -35,8 +39,8 @@ take a tag off. **Manage…** sits next to it.
 
 Either way, **clicking a role writes it straight away.** That only looks like it breaks
 the rule that naming needs a button. A role tag is *additive* — it goes on the front and
-leaves the rest of the name untouched — and the result is visible as a chip the moment
-it lands. There's nothing to preview. A title edit genuinely overwrites, which is why
+leaves the rest of the name untouched — and the cell paints itself the moment it
+lands. There's nothing to preview. A title edit genuinely overwrites, which is why
 that half keeps its preview and its button.
 
 To remove one, pick **take the role tag off** from the same menu.
@@ -68,10 +72,10 @@ anything from your set.
 With scenes selected, **Color clips** paints every clip in those scenes with **its own
 scene's role color**. One press works across a selection spanning several roles.
 
-Role color reaches **clips only**. It deliberately does not paint scene rows: scene rows
-carry the *song's* color, and painting them per role would stripe a song into as many
-colors as it has sections — which is exactly what stops a hundred-song set being
-navigable. See [Color](Color).
+Role color reaches **clips only**. Beyond its own cell in the Master column it
+deliberately does not paint scene rows: those carry the *song's* color, and painting them
+per role would stripe a song into as many colors as it has sections — which is exactly
+what stops a hundred-song set being navigable. See [Color](Color).
 
 Inside the band, role color reads as structure. That's the division of labour: the song
 is the block of color you find in Live's session view, and the roles are the shape
@@ -79,8 +83,8 @@ inside it.
 
 ## Where roles show up
 
-- **A chip on every scene row**, in the Master column beside the scene's launcher, so a
-  column of roles reads as a column.
+- **As the cell on every scene row**, in the Master column, painted its own color with the
+  scene's launcher on top of it — so a column of roles reads as a column of filled slots.
 - **On a folded song header**, as one slice per scene of the song, in order — so each
   track column is a miniature of that track's part in the song, and you can see where the
   pad enters rather than only that it's in the choruses. Color only, with the names and
@@ -88,7 +92,7 @@ inside it.
   contents into a wall of text.
 - **In Live**, as `[CHORUS]` at the front of the scene name.
 
-A role with no color assigned draws as a hollow slice rather than a dashed one, and an
+On a folded header, a role with no color assigned draws as a hollow slice, and an
 untagged scene's clips get a neutral grey slice rather than nothing — a set mid-mapping is
 mostly untagged, and a track used only there still has to read as used. An empty clip slot
 draws nothing at all: an absence answers faster than a faint presence.

@@ -6,10 +6,11 @@ to actually read it. Everything else in the app opens from it and closes again.
 ```
 ┌─ logo · BPM · metro · quantize · scale · bar.beat.16th · playback · views ─┐
 ├─ track headers, each in its own Live color, groups banded on top ──────────┤
-│ Songs · workflow icons │ MASTER   │                                        │
-│ ▾ NIGHTFALL · SUN & STEEL · 128 Bm · COVER · part 2 of 2 · mixed color     │  ← song header
-│   12   128 Bm          │ ▶ CHORUS │ ■  ■     ■                             │  ← scene row
-│   13   128 Bm          │ ▶ VERSE  │ ■     ■                                │
+│ Songs · workflow icons            │                                        │  ← one heading
+│   ▾    NIGHTFALL · SUN & STEEL    │                                        │  ← song header
+│        128 Bm  COVER  2/2         │                                        │
+│   12   128 Bm │ ▶ CHORUS          │ ■  ■     ■                             │  ← scene row
+│   13   128 Bm │ ▶ VERSE           │ ■     ■                                │
 ├─ the rail opens on the right when you pick something ──────────────────────┤
 └─ readiness · counts · debug console along the bottom edge ─────────────────┘
 ```
@@ -43,21 +44,28 @@ with no clip selected it becomes the setting for subsequently created clips. Thi
 Live's own Control Bar behavior.
 
 The first button group after the logo opens the song index and folds or unfolds every
-song. Both controls change only this app's display. The **metadata column** at the left
-edge starts with the larger **Songs** label. At the right, one action group contains
-running order, coloring all songs from a rule and Add, in that order. Hover an icon to see
-its action in words.
+song. Both controls change only this app's display. The left edge of the grid is the
+**Master section**, and one heading spans the whole of it: the larger **Songs** label, and
+at its right an action group holding running order, coloring all songs from a rule and Add,
+in that order. Hover an icon to see its action in words. That heading is filled with
+Master's color from Live, exactly as every track header is filled with its own track's.
 
-The metadata column holds the app's own facts about a scene and nothing else: its
-**number**, its **BPM** and its **key**. There is nothing in it to fire.
+The section is two columns, and they read as one region running the full height of the
+grid.
 
-Immediately right of it is the **Master column** — Live's Master track, at the head of a
-column of its own. Its header is filled with Master's color from Live, exactly as every
-track header is filled with its own track's. Each scene's cell in it is built like a clip
-cell: the **▶ scene launcher** at the left end, and the scene's **role chip** filling the
-rest the way a clip's name fills its slot. The launcher is here rather than beside the
-number because Live puts the scene launchers in the Master track, and firing a scene is
-Live's business rather than the app's.
+**The metadata column** holds the app's own facts about a scene and nothing else: its
+**number**, its **BPM** and its **key**. There is nothing in it to fire, and it keeps its
+width whatever the column-width setting says.
+
+**The Master column** beside it is Live's Master track, and a track column like any other:
+the same width as a track, and it moves with the width setting the way one does. Each
+scene's cell in it is built like a clip cell — the **▶ scene launcher** at the left end,
+and the scene's **role** painting the rest of the cell the way a clip's color paints its
+slot. The launcher is here rather than beside the number because Live puts the scene
+launchers in the Master track, and firing a scene is Live's business rather than the app's.
+**Stop All Clips** and Master's mixer strip sit at the foot of the same column. Nothing
+spells the word **Master** out anywhere: the launchers down the column and the strip at its
+foot are what tell you it's there.
 
 ## Three surfaces that start closed
 
@@ -146,10 +154,11 @@ The app reads your scene names and works out which song each scene belongs to. I
 this on every snapshot — nothing is stored on the side. See [Naming scenes](Naming) for
 the convention it reads.
 
-Each run of scenes belonging to one song gets a **full-width header row** above it. Open,
-it is one continuous bar across the whole grid, and its name, artist, facts, tag and any
-flags stay pinned to the left edge as you scroll right — so track 30 still says which song
-those clips belong to.
+Each run of scenes belonging to one song gets a **header row** above it, split where every
+other row is split: the song's identity across the metadata and Master columns, and the
+track region beside it. Open, that track region is one empty band separating the song from
+the one above. The identity stays pinned to the left edge as you scroll right — so track 30
+still says which song those clips belong to.
 
 - **Click a header** to fold that song down to just the header row.
 - **Click the song title** in a header to select every scene of that song — across all its
@@ -176,43 +185,50 @@ numbers beneath it, and the BPM column stays fixed.
 ### What a folded song tells you
 
 ```
-    ▸   124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
-            SUN & STEEL
-   └─ metadata and Master columns ┘ └ one slice per scene, per track ┘
+   ▸    GLASS TUNNEL · SUN & STEEL   │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
+        124 F#m  COVER               │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
+   └── metadata and Master columns ──┘ └ one slice per scene, per track ┘
 ```
 
-The facts lead — bpm, then key, then the name, then the song tag — and every slot keeps
-its width whether or not the song fills it, so the next song's name is where your eye
-already is. A song that states neither fact shows `---` and `--` rather than a gap: a dash
-means the set never named one, which is a thing to go and fix.
+**A header is laid out the same open or folded**, so a song doesn't change shape when you
+fold it. The identity takes the metadata and Master columns together, on two lines:
 
-**The artist goes on a second line, under the name**, and only when the set names one. The
-name and artist are the only part that stacks; the bpm, key and tag stay centered on the
-row beside them.
+- **The name leads**, with the **artist** beside it when the set names one. When both are
+  long the artist gives way first, because the name is what you're reading down the set
+  for.
+- Under them the **bpm** and the **key**, in the same fixed slots the scene rows use — so a
+  song's bpm sits directly above its scenes'. Then the **song tag**, and `2/2` if the song
+  appears in more than one run.
 
-Naming an artist doesn't make the header taller. **Every song header is the same height**,
-which is what keeps a fully collapsed set — a page of nothing but headers — as short as it
-can be and straight down the left edge.
+Every slot keeps its width whether or not the song fills it, so the next song's facts are
+where your eye already is. A song that states neither shows `---` and `--` rather than a
+gap: a dash means the set never named one, which is a thing to go and fix.
+
+Both lines fit inside the height a header already has, so **every song header is the same
+height** — which keeps a fully collapsed set, a page of nothing but headers, as short as it
+can be and straight down the left edge. Naming an artist doesn't make one taller. And
+because the name has both columns to run across, a folded song's name is readable rather
+than a strip left over after the facts.
 
 The **bpm shown here comes from the scenes' own tempo** when the name doesn't state one —
 and only when *every* scene of the song agrees on it. Partial tempo automation across a
 song is not a fact about the song, so it shows nothing rather than the first scene's
 answer. A name written the old way that still carries a bpm is used first.
 
-Out in the track columns, each track gets **one slice per scene of the song, in order** —
-so a folded song is a miniature of its own shape, and you can see that the sparkle pad
-enters at the second chorus rather than merely that it's in the choruses. A slice takes
-its scene's role color; an empty slot stays blank. Clips on scenes with no role get a
-neutral grey slice, so a track used only in untagged scenes still reads as used. Hover a
-cell for the section names and counts.
+Out in the track columns, a folded header gives each track **one slice per scene of the
+song, in order** — so a folded song is a miniature of its own shape, and you can see that
+the sparkle pad enters at the second chorus rather than merely that it's in the choruses. A
+slice takes its scene's role color; an empty slot stays blank. Clips on scenes with no role
+get a neutral grey slice, so a track used only in untagged scenes still reads as used.
+Hover a cell for the section names and counts.
 
 A few things you'll see on a header:
 
 | | |
 |---|---|
 | an outlined pill, e.g. `COVER` | the song's [tag](Naming#song-tags), drawn in the song's own color |
-| `part 2 of 2` (or `2/2` folded) | this song appears in more than one run — a reprise, or two songs sharing a name |
-| `mixed color` | some scenes of this song are colored and some aren't. A song is meant to be one color |
+| `2/2` | this song appears in more than one run — a reprise, or two songs sharing a name. Hover it for the same thing in words |
+| `mixed color`, out in the track region | some scenes of this song are colored and some aren't. A song is meant to be one color |
 | amber values | the scenes of this song **disagree** about a fact. Both values are shown rather than one being picked |
 
 None of those are errors. They're the grid telling you something to go and decide.
@@ -371,7 +387,7 @@ flight.
 
 **A write no longer re-reads the set.** Tagging four scenes with a role used to mean
 re-walking every clip in the set to be told what you'd just written; now the app updates
-what it's holding. That's the difference between a chip that changes instantly and one
+what it's holding. That's the difference between a cell that changes instantly and one
 that changes after a pause — but it does mean a write is no longer a free re-read of
 changes *you* made in Live. The two above cover that, and **sync** is the answer whenever
 the grid and Live disagree.

@@ -59,7 +59,7 @@ can't see.
 | **song title** | select every scene of that song | |
 | **group header** | fold or unfold the group | `⌘` **stop the whole group** |
 | **track name** | — | `⌘` **stop that track** |
-| **role chip** | open the role menu | |
+| **a scene's role**, in the Master column | open the role menu | |
 | **swatch** | writes immediately | |
 
 **⌥ does nothing.** It used to add to a selection, which is what `⇧` already does.

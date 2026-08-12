@@ -91,10 +91,10 @@ anything made of letters, numbers, spaces, `&`, `'` or `-` is a tag, and it's wr
 caps like the song.
 
 Unlike a role, which describes one scene, a tag describes the **song**, so every scene of
-a song is normally tagged the same. The grid draws it as an outlined pill in the song's
-own color — the role stays the solid marker, so the two never read as the same kind of
-thing. Where a song's scenes disagree about their tag, the header shows it in amber like
-any other clash rather than picking one.
+a song is normally tagged the same. The grid draws it as an outlined pill on the song
+header, in the song's own color, where a role fills a whole cell down in the scene rows —
+so the two never read as the same kind of thing. Where a song's scenes disagree about
+their tag, the header shows it in amber like any other clash rather than picking one.
 
 Tags are what the [running order](The-running-order) can sort on, which is where they earn
 their keep: `Tag ↑ → Key ↑` puts every cover together and orders them by key.
