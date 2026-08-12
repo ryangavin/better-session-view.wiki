@@ -237,7 +237,8 @@ near the top of the +6 dB range; the tick marks stay inside the narrow meter rai
 brighter, heavier line at 0 dB. Click the peak readout to reset its held value. Master's
 controls use the same alignment as an ordinary strip, centered together in the wider
 pinned column. A light vertical line separates neighboring track strips from top to
-bottom.
+bottom. The output rail stays compact in narrow columns and widens when a roomier track
+column has the space.
 
 The **sends icon** beside the meter icon adds Live-style send rows above every track
 fader. The rows are labelled **A**, **B**, **C** and so on in the same order as Live's
