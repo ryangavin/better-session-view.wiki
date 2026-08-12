@@ -235,6 +235,7 @@ pinned button under **Songs / Master** stops clips on every track while leaving 
 transport running—the same action as **Esc**. A pending stop lights its button from Live's
 own state. When the mixer is open, this row moves directly above it.
 With the mixer closed, it sits flush against the bottom status strip.
+Its track separators continue the grid gutters straight through the stop row and mixer.
 
 ## Mixer
 
