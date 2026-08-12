@@ -229,7 +229,9 @@ The **meter icon** in the header opens a mixer below the grid. Every visible tra
 gets a full-height output meter with 6 dB tick marks, a draggable volume indicator beside
 it, peak and volume readouts at the upper left, a compact pan field, Track Activator
 button, **S**olo and record Arm. The meter uses green below 0 dB, amber above it and red
-near the top of the +6 dB range. Click the peak readout to reset its held value.
+near the top of the +6 dB range; the tick marks stay inside the narrow meter rail. Click
+the peak readout to reset its held value. Master's controls use the same alignment as an
+ordinary strip, centered together in the wider pinned column.
 
 The volume and pan fields use the same values Live displays. Drag vertically anywhere
 along the meter to change volume; drag the pan field horizontally to move left or right.
