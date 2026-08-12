@@ -238,22 +238,30 @@ brighter, heavier line at 0 dB. Click the peak readout to reset its held value. 
 controls use the same alignment as an ordinary strip, centered together in the wider
 pinned column.
 
-The volume and pan fields use the same values Live displays. Drag vertically anywhere
+The **sends icon** beside the meter icon adds Live-style send rows above every track
+fader. The rows are labelled **A**, **B**, **C** and so on in the same order as Live's
+return tracks. Master has no sends, so its meter and fader keep the full panel height.
+Opening sends also opens the mixer if it was closed. With many returns, scroll within the
+send rows — the volume, pan and switch controls below keep their space.
+
+The volume, pan and send fields use the same values Live displays. Drag vertically anywhere
 along the meter to change volume; drag the pan field horizontally to move left or right.
-Double-click either control to restore Live's default value. The numbered activator
+Drag a send field horizontally to change its level. Double-click any of those controls to
+restore Live's default value. The numbered activator
 button lights when the track is enabled and is twice the height of the compact Solo and
 Arm rows; Arm is disabled on tracks Live says cannot be armed. Group tracks hide Arm
 entirely while retaining its space, so every strip stays aligned. The pinned scene
 overview column shows Master's meter, volume readout and pan. Selected Solo buttons are
 blue, matching Live.
 
-These are Live's controls, not a local preview: clicking a button or dragging volume or
-pan writes to Live, and changes made in Live follow back into the panel. A parameter
+These are Live's controls, not a local preview: clicking a button or dragging volume,
+pan or a send writes to Live, and changes made in Live follow back into the panel. A parameter
 controlled by automation or another mapping is disabled when Live says it cannot be
 edited directly. Folded-away tracks do not render mixer strips.
 
-The Live observers are installed only while the mixer is open. Drag the handle along the
-panel's top edge up or down to resize every strip together. When the handle has keyboard
+The Live observers are installed only while the mixer is open, and the additional send
+observers exist only while the sends button is on. Drag the handle along the panel's top
+edge up or down to resize every strip together. When the handle has keyboard
 focus, the arrow keys resize it in smaller steps and Page Up / Page Down use larger steps.
 
 ## Column widths
