@@ -144,8 +144,8 @@ projection to 848 scenes (×8.5, linear): ~8.8s end-to-end
 The counts along the bottom also show `LOM walk` and `Slot scan` times. Every phase is a
 linear scan, so the projection is honest.
 
-If it's the grid rather than the walk, try the **S** column width — fewer visible columns
-is less to render.
+If it's the grid rather than the walk, try the **Narrow** column width — fewer visible
+columns is less to render.
 
 ## Getting help
 

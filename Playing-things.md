@@ -17,7 +17,7 @@ songs, and nothing plays.
 |---|---|---|
 | **clip cell** | click selects · ⇧ extends a block · drag moves it · **▶ fires it** | ⌘-click **fires the clip** |
 | **empty slot** | click selects the cell · **■ stops the track** · **● records, when armed** | ⌘-click does the same as the button |
-| **scene name** | click selects the row · ⇧ extends · the number drags | ⌘-click **fires the scene** |
+| **scene cells** | click selects the row · ⇧ extends · the number drags | ⌘-click **fires the scene** |
 | **song header** | click folds · the title selects · drag reorders | — |
 | **track header** | click a group to fold it | ⌘-click **stops that track** |
 | **group header** | click folds the group | ⌘-click **stops the whole group** |
@@ -28,8 +28,8 @@ button's only job, so it gets to be visible rather than a modifier away. The rul
 there to keep firing away from *selecting*, and a button that can't select has nothing
 to take:
 
-- **The ▶ in the scene gutter** fires that scene. Launching a scene is the primary
-  gesture in a set.
+- **The ▶ in the Master column** fires that scene. Launching a scene is the primary
+  gesture in a set, and it sits where Live puts a scene launcher.
 - **The ▶ in a group's slot** fires the group — every clip it holds in that scene. A
   group slot has nothing to select, so there is no selection for the modifier to protect.
 - **The ▶ in a clip** fires that clip, exactly where Live puts it. Only the triangle
@@ -66,13 +66,14 @@ where you're looking is the one to press.
 
 A stop row also starts pinned beneath the grid. The filled-square
 header toggle shows or hides the whole row. Every visible track column has a stop-clips
-button; a group column stops the group and its members. The slot under **Songs / Master**
-stops clips on every track. If the mixer is open, the stop row sits directly above it.
+button; a group column stops the group and its members. **Stop All Clips**, in the Master
+column, stops clips on every track. If the mixer is open, the stop row sits directly above
+it.
 
 | | |
 |---|---|
 | **Space** | start or stop the song |
-| **Master stop slot / Esc** | stop all clips, but keep the song rolling |
+| **Stop All Clips / Esc** | stop all clips, but keep the song rolling |
 | **■ in any empty slot** | stop clips on that track |
 | track stop slot | stop clips on that track |
 | ⌘-click a track header | stop that track |
@@ -137,7 +138,7 @@ check the status pills in the header and see [Troubleshooting](Troubleshooting).
 The reason launching exists here at all is that naming a scene you can't hear is
 guesswork. The pass this is built for:
 
-1. Click a scene name — the row selects, the rail opens.
+1. Click a scene — the row selects, the rail opens.
 2. `⌘⏎` or ⌘-click to hear it.
 3. Name it, tag its role, color it.
 4. `⌘↓` to the next one.

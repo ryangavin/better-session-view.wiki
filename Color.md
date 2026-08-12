@@ -21,7 +21,7 @@ name overwrites something you can no longer see, which is why that side keeps a 
 The closed control says **Mixed or uncolored** when the selection has no single answer,
 rather than showing one of the colors as though it were the answer.
 
-The fast path this buys is the one the app exists for: **click a scene name, pick a
+The fast path this buys is the one the app exists for: **click a scene, pick a
 swatch** — the scene's whole row of clips, recolored.
 
 Writes that would change nothing are filtered out. Recoloring a scene where 22 of 30

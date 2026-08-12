@@ -19,10 +19,10 @@ of sync.
 
 Two ways in, and they write immediately.
 
-**From the grid.** Every scene row carries a role chip ahead of its name — a real role,
-or a quieter `no role` pill. Click it and the role menu opens right there. That matters
-because tagging is a pass *down* the grid: the chip you're reading is the chip you
-press, with no trip to the rail and back.
+**From the grid.** Every scene row carries a role chip in the **Master** column, beside
+the scene's launcher — a real role, or a quieter `no role` pill. Click it and the role
+menu opens right there. That matters because tagging is a pass *down* the grid: the chip
+you're reading is the chip you press, with no trip to the rail and back.
 
 - **Scope is that scene** — unless it's already part of your scene selection, in which
   case it's the whole selection. The menu header says the count out loud either way, so
@@ -79,8 +79,8 @@ inside it.
 
 ## Where roles show up
 
-- **A chip on every scene row**, ahead of the name, on its own vertical line so a column
-  of roles reads as a column.
+- **A chip on every scene row**, in the Master column beside the scene's launcher, so a
+  column of roles reads as a column.
 - **On a folded song header**, as one slice per scene of the song, in order — so each
   track column is a miniature of that track's part in the song, and you can see where the
   pad enters rather than only that it's in the choruses. Color only, with the names and

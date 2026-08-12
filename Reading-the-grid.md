@@ -6,12 +6,12 @@ to actually read it. Everything else in the app opens from it and closes again.
 ```
 ┌─ logo · BPM · metro · quantize · scale · bar.beat.16th · playback · views ─┐
 ├─ track headers, each in its own Live color, groups banded on top ──────────┤
-│ song workflow icons │                                                        │
-│    ▾     128 Bm NIGHTFALL ·········· COVER · mixed color · part 2 of 2     │  ← song header
-│  ▶ 12    128 Bm [CHORUS] ·········· COVER │ ■  ■     ■ │                │  ← scene row
-│  ▶ 13    128 Bm [VERSE]  ·········· COVER │ ■     ■    │                │
-├─ the rail opens on the right when you pick something ─────────────────────┤
-└─ readiness · counts · debug console along the bottom edge ───────────────┘
+│ Songs · workflow icons │ MASTER   │                                        │
+│ ▾ NIGHTFALL · SUN & STEEL · 128 Bm · COVER · part 2 of 2 · mixed color     │  ← song header
+│   12   128 Bm          │ ▶ CHORUS │ ■  ■     ■                             │  ← scene row
+│   13   128 Bm          │ ▶ VERSE  │ ■     ■                                │
+├─ the rail opens on the right when you pick something ──────────────────────┤
+└─ readiness · counts · debug console along the bottom edge ─────────────────┘
 ```
 
 The **bar.beat.sixteenth** readout left of the playback buttons is Live's Arrangement
@@ -43,14 +43,21 @@ with no clip selected it becomes the setting for subsequently created clips. Thi
 Live's own Control Bar behavior.
 
 The first button group after the logo opens the song index and folds or unfolds every
-song. Both controls change only this app's display. The scene-name column starts with the
-larger **Songs** label. At the right, one action group contains running order, coloring all
-songs from a rule and Add, in that order. Hover an icon to see its action in words.
+song. Both controls change only this app's display. The **metadata column** at the left
+edge starts with the larger **Songs** label. At the right, one action group contains
+running order, coloring all songs from a rule and Add, in that order. Hover an icon to see
+its action in words.
 
-The **Songs header uses the Master track's color from Live**, with dark or light text
-chosen to remain legible. Its transparent action buttons adapt their icons, outline and
-dividers to that same dark-or-light choice. Recolor Master in Live and the header follows;
-if its color is unavailable, the header stays on the app's neutral surface.
+The metadata column holds the app's own facts about a scene and nothing else: its
+**number**, its **BPM** and its **key**. There is nothing in it to fire.
+
+Immediately right of it is the **Master column** — Live's Master track, at the head of a
+column of its own. Its header is filled with Master's color from Live, exactly as every
+track header is filled with its own track's. Each scene's cell in it is built like a clip
+cell: the **▶ scene launcher** at the left end, and the scene's **role chip** filling the
+rest the way a clip's name fills its slot. The launcher is here rather than beside the
+number because Live puts the scene launchers in the Master track, and firing a scene is
+Live's business rather than the app's.
 
 ## Three surfaces that start closed
 
@@ -86,11 +93,12 @@ they're for glancing at after a snapshot or before an apply.
 Two kinds of selection, deliberately separate:
 
 - **Clips** — click a cell. ⇧-click extends a block.
-- **Scenes** — click a **scene name**. ⇧ extends over scenes. Selected scene rows get an
+- **Scenes** — click a **scene**, in either of its two left-hand cells. ⇧ extends over
+  scenes. Selected scene rows get an
   amber left edge.
 
-Clicking a scene name also selects every clip in that row, which is the fast path the app
-exists for: **click a scene name, pick a swatch** recolors the whole scene.
+Clicking a scene also selects every clip in that row, which is the fast path the app
+exists for: **click a scene, pick a swatch** recolors the whole scene.
 
 Scene selection is its own thing because a scene with no clips still needs to be taggable
 with a role. So "which scenes am I about to tag" is never a guess.
@@ -124,9 +132,9 @@ opening the mixer. See [Playing things](Playing-things) for what pressing one do
 ### The active cell
 
 Exactly one cell is *active* — the one the arrow keys move, and the one the name field
-will edit. It's separate from the selection. The scene name column counts as a cell, so
-the active cell can sit there; `←` from the first track lands on the scene name, and `→`
-takes you back.
+will edit. It's separate from the selection. The scene counts as a cell, so the active
+cell can sit there; `←` from the first track lands on the scene, and `→` takes you back.
+The outline is drawn on that scene's cell in the **Master column**.
 
 Arrow keys walk what's **on screen**. A collapsed track group or a folded song is
 invisible to the arrows as well as to your eye, which is what stops `⌘↓` descending into
@@ -138,7 +146,10 @@ The app reads your scene names and works out which song each scene belongs to. I
 this on every snapshot — nothing is stored on the side. See [Naming scenes](Naming) for
 the convention it reads.
 
-Each run of scenes belonging to one song gets a **full-width header row** above it.
+Each run of scenes belonging to one song gets a **full-width header row** above it. Open,
+it is one continuous bar across the whole grid, and its name, artist, facts, tag and any
+flags stay pinned to the left edge as you scroll right — so track 30 still says which song
+those clips belong to.
 
 - **Click a header** to fold that song down to just the header row.
 - **Click the song title** in a header to select every scene of that song — across all its
@@ -150,21 +161,24 @@ Each run of scenes belonging to one song gets a **full-width header row** above 
 
 Folding is a view state. It never writes to Live, and it survives a re-snapshot.
 
-Each open scene row shows that scene's own **BPM**, then its key, role, and song tag.
-These use fixed-width slots shared with the song header, so BPM, key, identity, and tag
-each form one vertical column. `---` means the scene has no tempo of its own and follows
-the Live Set tempo instead. A set still using the old scene-name spelling shows the BPM
-from that name until it is migrated onto the scene.
+Each open scene row shows its **number**, then that scene's own **BPM** and its key, and
+then the launcher and role in the Master column. The facts use fixed-width slots shared
+with the song header, so BPM and key each form one vertical column. `---` means the scene
+has no tempo of its own and follows the Live Set tempo instead. A set still using the old
+scene-name spelling shows the BPM from that name until it is migrated onto the scene.
+
+**The song tag is on the header only.** Every scene of a song carries the same one, so a
+column of identical pills down the rows would say nothing the header hasn't.
 
 The song header's collapse icon sits on the same vertical guide as the draggable scene
-numbers beneath it. The launcher space remains clear, while the BPM column stays fixed.
+numbers beneath it, and the BPM column stays fixed.
 
 ### What a folded song tells you
 
 ```
     ▸   124  F#m GLASS TUNNEL·· COVER  │ ▍▍▍  │      │ ▍▍▍▍▍│ ▍▍
             SUN & STEEL
-   └───────── the scene column ───┘ └ one slice per scene, per track ┘
+   └─ metadata and Master columns ┘ └ one slice per scene, per track ┘
 ```
 
 The facts lead — bpm, then key, then the name, then the song tag — and every slot keeps
@@ -248,9 +262,11 @@ what's on screen.
 A stop-clips row starts pinned beneath the visible tracks. Use the filled-square toggle in
 the header to show or hide the whole row. Press the button under one track
 to stop its clips; the button under a folded group stops the group and its members. The
-pinned button under **Songs / Master** stops clips on every track while leaving Live's
-transport running—the same action as **Esc**. A pending stop lights its button from Live's
-own state. When the mixer is open, this row moves directly above it.
+pinned **Stop All Clips** button in the Master column stops clips on every track while
+leaving Live's transport running—the same action as **Esc**. The metadata column holds
+nothing down here: everything in the footer belongs to a Live output, and it isn't one.
+A pending stop lights its button from Live's own state. When the mixer is open, this row
+moves directly above it.
 With the mixer closed, it sits flush against the bottom status strip.
 Its track separators continue the grid gutters straight through the stop row and mixer.
 
@@ -264,8 +280,8 @@ near the top of the +6 dB range; the tick marks stay inside the narrow meter rai
 brighter, heavier line at 0 dB. A track at unity puts its volume indicator exactly on that
 0 dB line — the rail is scaled around where Live itself puts unity, so the pointer and the
 marking are the same height. Click the peak readout to reset its held value. Master's
-fader uses the same rail and numerical-field sizing as an ordinary strip, centered
-together in the wider pinned column. Its unavailable track switches are invisible but
+strip sits in its own column and is the same size as every other strip in the row, with
+the same rail and numerical-field sizing. Its unavailable track switches are invisible but
 still retain their space, keeping Master's pan aligned with every track. The empty switch
 area is left unlabelled so nothing crosses the meter. A light
 vertical line separates neighboring track strips from top to
@@ -284,8 +300,8 @@ Drag a send field horizontally to change its level. Double-click any of those co
 restore Live's default value. The numbered activator
 button lights when the track is enabled and is twice the height of the compact Solo and
 Arm rows; Arm is disabled on tracks Live says cannot be armed. Group tracks hide Arm
-entirely while retaining its space, so every strip stays aligned. The pinned scene
-overview column shows Master's meter, volume readout and pan. Selected Solo buttons are
+entirely while retaining its space, so every strip stays aligned. Master's pinned column
+shows its meter, volume readout and pan. Selected Solo buttons are
 blue, matching Live.
 
 These are Live's controls, not a local preview: clicking a button or dragging volume,
@@ -306,8 +322,8 @@ tracks**:
 
 | | track column | fits in ~1100px |
 |---|---|---|
-| Narrow | 74px | ~14 tracks |
-| Wide | 116px | ~9 tracks |
+| Narrow | 74px | ~11 tracks |
+| Wide | 116px | ~7 tracks |
 | `auto` | at least 74px | shares the available width across all visible tracks |
 | `8` | adapts to the window | one 8-track clip-launcher bank |
 | `16` | adapts to the window | two 8-track clip-launcher banks |
@@ -316,17 +332,19 @@ tracks**:
 folds. If all tracks cannot fit at the Narrow width, the grid scrolls instead of squeezing
 them further.
 
-**8 and 16** always size the columns so exactly that many fit beside the scene column.
+**8 and 16** always size the columns so exactly that many *tracks* fit beside the metadata
+and Master columns — Master takes a track's worth of width without being one of the eight.
 Additional tracks continue off the right edge and scroll into view. These layouts mirror
 one or two common 8-track clip-launcher hardware banks, which makes the grid useful for
 previewing what those devices can address at once.
 
-The setting sizes the **track columns only**. The scene name column stays put, because the
-question the setting answers is *how many tracks fit on screen*, and a scene name is the
-same length whatever the answer is.
+The setting sizes the **track columns only** — Master included, since it is one. The
+metadata column stays put, because the question the setting answers is *how many tracks
+fit on screen*, and a scene's number, BPM and key are the same width whatever the answer
+is.
 
-The scene and song-name column stays pinned to the left while you scroll across the tracks,
-including its Master meter when meters are open.
+The metadata and Master columns both stay pinned to the left while you scroll across the
+tracks, including Master's meter when meters are open.
 
 Live tells us nothing here — the Live object model has no Session View column width, so
 these are ours to pick. Your choice is remembered on this machine.

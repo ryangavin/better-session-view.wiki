@@ -144,7 +144,7 @@ action, and the whole fill is one ordinary undoable rename.
 
 ## Renaming scenes
 
-Select some scenes — click a scene name, ⇧-click to extend, or click a **song title** to
+Select some scenes — click a scene, ⇧-click to extend, or click a **song title** to
 get every scene of that song. The rail opens with five fields: **song**, **artist**,
 **tag**, **bpm** and **key**.
 
