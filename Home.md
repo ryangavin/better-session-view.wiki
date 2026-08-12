@@ -52,8 +52,9 @@ operations that have no undo at all: reordering scenes, and moving clips.
 ## Where your work is kept
 
 Everything the app knows about your set is **in the set**. Song names, artists, keys, song
-tags and roles are written into scene names; colors are Live's own clip and scene colors; your role
-vocabulary and chosen palette live in the device, which Live saves into the `.als`.
+tags and roles are written into scene names; colors are Live's own clip and scene colors;
+the default artist, role definitions and chosen palette live in the device, which Live
+saves into the `.als`.
 
 There's no database and no sidecar file. Copy the `.als` to the gig laptop and it's all
 there — and it's all readable in Live's own Session View without this app running at all.

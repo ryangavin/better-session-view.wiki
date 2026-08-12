@@ -55,11 +55,11 @@ every timing line lands there. More in [Troubleshooting](Troubleshooting).
 **Nothing you make is stored in the device folder**, so replacing it on an update costs
 you nothing:
 
-- Your **role vocabulary** and your **chosen colors** are stored in the device itself, in
-  a hidden parameter — which means Live writes them into the `.als`. Save, Save As,
-  presets and moving the set to another machine all carry them, with no sidecar file to
-  lose. An older `bsv.json` or `roles.json` is imported once, the first time a device with
-  nothing in it loads.
+- Your **default artist**, **role definitions** and **chosen colors** are stored in the
+  device itself, in a hidden parameter — which means Live writes them into the `.als`.
+  Save, Save As, presets and moving the set to another machine all carry them, with no
+  sidecar file to lose. An older `bsv.json` or `roles.json` is imported once, the first
+  time a device with nothing in it loads.
 - The **color palette** is Live's own 70 colors, compiled into the app. Nothing to derive,
   nothing to cache.
 - Everything else — names, keys, tags, colors, roles — lives in the set itself. Roles and

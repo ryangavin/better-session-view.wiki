@@ -48,7 +48,9 @@ your `.als`. The vocabulary travels with the set — through Save As, through a 
 gig laptop — with no sidecar file to lose or to fall out of sync. An older `bsv.json` is
 imported once, the first time a device with nothing in it loads.
 
-Open it with **Manage…**, from the rail or from the bottom of the role menu.
+Open **Set configuration** with the gear in the main header, or use **Manage…** from the
+rail or the bottom of the role menu. They all open the same panel: the roles share their
+set-owned configuration with the [default artist](Naming#the-default-artist).
 
 The list you see is your configured vocabulary **unioned with every role actually tagged
 in the set**. So a role someone typed straight into Live shows up here uncolored, rather

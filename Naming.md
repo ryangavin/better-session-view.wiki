@@ -125,6 +125,23 @@ A bpm carried by an older name is still *read* — it shows in the grid and pref
 field — but a rename won't write it back into the name. To keep the tempo, use **Set
 tempo** and it moves onto the scene where it belongs.
 
+## The default artist
+
+Open **Set configuration** with the gear in the main header. **Default artist** is saved
+in the device with this Live Set, beside its role definitions and colors. It is a starting
+value, not a rule that overwrites every song:
+
+- **New song** starts with it in the Artist field.
+- Selecting scenes whose artist is blank offers it as a pending rename. Nothing changes
+  until you press **Rename**; clearing the field leaves that song artistless.
+- **Use default** beside the Artist field puts it into any deliberate scene selection.
+
+For an existing set, **Save & fill N songs** saves the configuration and fills every song
+that has no artist. It also completes the blank scenes of a song already using the
+default. A partially named song that uses another artist is listed and left alone, so the
+bulk fill cannot create a disagreement. Existing artists are never replaced by this
+action, and the whole fill is one ordinary undoable rename.
+
 ## Renaming scenes
 
 Select some scenes — click a scene name, ⇧-click to extend, or click a **song title** to
@@ -142,6 +159,8 @@ and "delete this part" once you've emptied it, so the app tracks which fields yo
 
 - Fields prefill from what the selection already agrees on. Where scenes disagree you get
   a **`mixed`** placeholder rather than one scene's answer spread over the rest.
+- When the selection agrees that Artist is blank, the set's default artist is offered as
+  a pending value. A named or mixed artist always wins.
 - **song, tag, bpm and key are validated as you type.** A bad tag or key blocks **Rename**,
   as does a song containing ` - `; a bad bpm blocks **Set tempo**. Each blocks only the
   button that would write it.

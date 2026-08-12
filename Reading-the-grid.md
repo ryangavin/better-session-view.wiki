@@ -156,9 +156,13 @@ its width whether or not the song fills it, so the next song's name is where you
 already is. A song that states neither fact shows `---` and `--` rather than a gap: a dash
 means the set never named one, which is a thing to go and fix.
 
-**The artist goes on a second line, under the name**, and only when the set names one — so
-a header is one line tall until a song has an artist to show. The name and artist are the
-only part that stacks; the bpm, key and tag stay centered on the row beside them.
+**The artist goes on a second line, under the name**, and only when the set names one. The
+name and artist are the only part that stacks; the bpm, key and tag stay centered on the
+row beside them.
+
+Naming an artist doesn't make the header taller. **Every song header is the same height**,
+which is what keeps a fully collapsed set — a page of nothing but headers — as short as it
+can be and straight down the left edge.
 
 The **bpm shown here comes from the scenes' own tempo** when the name doesn't state one —
 and only when *every* scene of the song agrees on it. Partial tempo automation across a
