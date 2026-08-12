@@ -82,6 +82,32 @@ pressed. Live reports a pending stop against the track rather than the slot, so 
 can't tell which of a track's hundreds of squares you used — and lighting all of them
 would blink an entire column for one stop.
 
+## What a track is doing
+
+Beside each track's stop-row button is **Live's Track Status Display**, the same one
+Live's own Session mixer draws:
+
+| | |
+|---|---|
+| a **pie** filling round | a looping clip, and how far through the loop it is |
+| **`0:25`** | a one-shot, and how long it has left |
+| a red **`3.2`** | Live is recording here, and the take is 3 bars and 2 beats long |
+| nothing | the track is silent |
+
+The pie is the one to watch on stage: it tells you where in the loop you are without
+looking at Live, so you can fire the next thing on the turn rather than guessing.
+
+The countdown is time **left**, not time played — the number you actually act on. It
+rounds up, so `0:00` means the clip is ending rather than that it ended a second ago.
+
+Two of the forms Live can show here are missing: the miniature Arrangement view, and the
+microphone or keyboard icon for a track monitoring input. Those tracks show nothing rather
+than a wrong reading.
+
+The whole cell is still the stop button — the status display sits on top of it and doesn't
+take clicks, so you can aim anywhere in it. The row only follows Live while it's on
+screen; hide it with the filled-square header toggle and the app stops asking.
+
 ## Recording into an empty slot
 
 **Arm a track in Live and its empty slots turn into record buttons** — red **●** instead
