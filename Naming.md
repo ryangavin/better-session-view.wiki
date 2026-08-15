@@ -187,7 +187,8 @@ and "delete this part" once you've emptied it, so the app tracks which fields yo
   a pending value. A named or mixed artist always wins.
 - **song, tag, bpm and key are validated as you type.** A bad tag, bpm or key blocks
   **Rename**, as does a song containing ` - ` — all four are written into the name, so any
-  of them being wrong would write a name the app couldn't read back.
+  of them being wrong would write a name the app couldn't read back. BPM is 20–999, Live's
+  own range, so a value it would refuse can't reach the tempo button either.
 - A preview line shows what you're about to write. Read it — it's what makes the
   leave-alone rule legible.
 
