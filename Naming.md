@@ -66,6 +66,11 @@ you put it on the song's **first scene only** — entering the song at the top s
 tempo, mixing into the middle of it doesn't. That's **Apply tempo to song start**, its own
 button, described in [Tempo is a separate button](#tempo-is-a-separate-button) below.
 
+If you always want that, the gear menu has **Song start tempo**. Turn it on and renaming a
+song projects its bpm at the same time, so you never press the button. It's off to begin
+with and it's saved with the Live Set, not with the browser — the point of it being a
+setting is that a rename changing how the set plays should be something you chose.
+
 Write the bpm alone, the key alone, or both:
 
 | the name says | means |
@@ -160,6 +165,21 @@ value, not a rule that overwrites every song:
   until you press **Rename**; clearing the field leaves that song artistless.
 - **Use default** beside the Artist field puts it into any deliberate scene selection.
 
+### Song start tempo
+
+The same dialog holds one switch that isn't a naming default, and it's kept in its own
+section because of that: **Song start tempo**.
+
+Off — how it arrives — a bpm in a scene name is a label and nothing else, and the only
+thing that ever touches Live's `Scene.tempo` is the **Apply tempo to song start** button.
+
+On, **Rename** does both: it writes the name *and* puts the song's bpm on its first scene,
+clearing it off the rest of the song. One press, one undo. The scene panel's hint says so
+while it's on, so you can tell from the panel whether renaming will move a tempo.
+
+It is saved with the Live Set, so a set you've set up this way stays that way on the gig
+laptop.
+
 For an existing set, **Save & fill N songs** saves the configuration and fills every song
 that has no artist. It also completes the blank scenes of a song already using the
 default. A partially named song that uses another artist is listed and left alone, so the
@@ -209,6 +229,11 @@ tempo, and mixing into its second chorus leaves whatever is running alone.
 scene is *called*. This changes what the set *does* — Live takes a scene's own tempo the
 moment that scene fires. Folding it into a rename would mean a naming pass quietly altered
 playback.
+
+Unless you ask for it, that is. **Song start tempo** in the gear menu joins the two back
+together for sets where you always want them together, and the panel's hint changes to say
+so while it's on. It's a set-level setting and off by default, so the joining is a thing
+you turned on rather than something that happened to you.
 
 A few things follow from it:
 
