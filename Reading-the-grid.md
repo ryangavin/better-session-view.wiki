@@ -170,11 +170,14 @@ still says which song those clips belong to.
 
 Folding is a view state. It never writes to Live, and it survives a re-snapshot.
 
-Each open scene row shows its **number**, then that scene's own **BPM** and its key, and
-then the launcher and role in the Master column. The facts use fixed-width slots shared
-with the song header, so BPM and key each form one vertical column. `---` means the scene
-has no tempo of its own and follows the Live Set tempo instead. A set still using the old
-scene-name spelling shows the BPM from that name until it is migrated onto the scene.
+Each open scene row shows its **number**, then the **BPM** and **key** its name states,
+and then the launcher and role in the Master column. The facts use fixed-width slots shared
+with the song header, so BPM and key each form one vertical column. `---` means the name
+doesn't say. A scene whose name states no bpm but which carries its own `Scene.tempo` shows
+that instead, until a rename moves it into the name.
+
+**The BPM here is a label.** It doesn't say the set will play at that tempo — see
+[bpm is a label, not a setting](Naming#bpm-is-a-label-not-a-setting).
 
 **The song tag is on the header only.** Every scene of a song carries the same one, so a
 column of identical pills down the rows would say nothing the header hasn't.
@@ -210,10 +213,11 @@ can be and straight down the left edge. Naming an artist doesn't make one taller
 because the name has both columns to run across, a folded song's name is readable rather
 than a strip left over after the facts.
 
-The **bpm shown here comes from the scenes' own tempo** when the name doesn't state one —
-and only when *every* scene of the song agrees on it. Partial tempo automation across a
-song is not a fact about the song, so it shows nothing rather than the first scene's
-answer. A name written the old way that still carries a bpm is used first.
+The **bpm shown here is what the scene names say.** Where they say nothing, the song's
+**first** scene supplies it from its own `Scene.tempo` — that's the one scene the app puts
+a tempo on, and it's what the song is entered at. A tempo further into the song is a change
+partway through rather than a fact about the song, so it never becomes the header's answer.
+Where the names disagree, both values show in amber rather than one of them being picked.
 
 Out in the track columns, a folded header gives each track **one slice per scene of the
 song, in order** — so a folded song is a miniature of its own shape, and you can see that

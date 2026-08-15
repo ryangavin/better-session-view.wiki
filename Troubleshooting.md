@@ -106,7 +106,8 @@ Most of these are the grid reporting something rather than failing:
 | values in **amber** | the song's scenes **disagree** about a fact. Both are shown rather than one being picked |
 | `part 2 of 2` | the song appears in more than one run. A reprise, or two songs sharing a name |
 | a song is missing entirely | its scene names don't match the convention — check [Naming](Naming). Unmapped scenes are counted along the bottom edge |
-| the bpm shows `---` but the scenes have tempos | the song's scenes don't all agree on one. Partial tempo automation isn't a fact about the song, so nothing is shown rather than the first scene's answer |
+| the bpm shows `---` but the scenes have tempos | no scene *name* states a bpm, and neither does the song's **first** scene. A tempo further into the song is a change partway through rather than a fact about it, so it isn't shown. Type the bpm and **Rename** |
+| firing a scene mid-song snaps the whole set's tempo | that scene carries its own `Scene.tempo`. Only a song's **first** scene should — select the song and press **Apply tempo to song start**, which clears the strays. The songs list flags songs that still have them |
 | a song tag shows in amber | its scenes carry different tags. A tag describes the song, so they're meant to match |
 
 ## A rename or recolor did nothing

@@ -185,9 +185,9 @@ and "delete this part" once you've emptied it, so the app tracks which fields yo
   a **`mixed`** placeholder rather than one scene's answer spread over the rest.
 - When the selection agrees that Artist is blank, the set's default artist is offered as
   a pending value. A named or mixed artist always wins.
-- **song, tag, bpm and key are validated as you type.** A bad tag or key blocks **Rename**,
-  as does a song containing ` - `; a bad bpm blocks **Set tempo**. Each blocks only the
-  button that would write it.
+- **song, tag, bpm and key are validated as you type.** A bad tag, bpm or key blocks
+  **Rename**, as does a song containing ` - ` — all four are written into the name, so any
+  of them being wrong would write a name the app couldn't read back.
 - A preview line shows what you're about to write. Read it — it's what makes the
   leave-alone rule legible.
 
@@ -198,15 +198,26 @@ doesn't disturb the roles you assigned them.
 
 ## Tempo is a separate button
 
-Under the fields is **Set tempo on N scenes** (or **Clear tempo on N scenes** when the bpm
-field is empty).
+Under the fields is **Apply tempo to song start**.
+
+It writes the bpm onto Live's own `Scene.tempo`, on the song's **first scene only**, and
+clears it off every other scene of that song. So entering the song at the top sets the
+tempo, and mixing into its second chorus leaves whatever is running alone.
 
 **This is deliberately not part of Rename.** Everything else in the panel changes what a
 scene is *called*. This changes what the set *does* — Live takes a scene's own tempo the
 moment that scene fires. Folding it into a rename would mean a naming pass quietly altered
 playback.
 
-Clearing the tempo is how you hand a scene back to the song tempo.
+A few things follow from it:
+
+- With more than one song selected it reads **Apply tempo to N song starts**, and each
+  song uses **its own** bpm unless you type one into the field.
+- **Emptying the bpm field turns it into Clear tempo on N scenes** — the way back out.
+  Every scene of the song then follows the Live Set tempo.
+- **This is also how you convert an old set.** If your scenes each carry their own tempo,
+  select everything and press it once: every song keeps its start tempo and gives up the
+  strays. The songs list flags the ones that still have them.
 
 Unlike scene color, tempo reverses cleanly — turning one on is fully undoable.
 
