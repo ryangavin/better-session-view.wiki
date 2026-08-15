@@ -76,8 +76,12 @@ because you have to select a clip to edit it, by watching the clip it's sitting 
 moving a clip, and renaming, recoloring or deleting one where it stands, all reach the
 grid on their own.
 
-On top of that it re-walks the whole set now and then, but only when what it holds has
-actually gone stale rather than every time you switch windows. A full walk costs Live
+All of that runs in the device rather than in the browser, so it keeps happening whether
+or not you have the page open — close every window and the device still knows your set,
+which is also how the Push encoder stays right with no browser at all.
+
+On top of that it re-reads the whole set now and then, but only when what it holds has
+actually gone stale rather than every time you switch windows. A full read costs Live
 about a second of its attention, and spending one on every alt-tab to be told nothing
 changed isn't a trade worth making.
 
@@ -128,6 +132,14 @@ Two known cases, both by design:
   [The running order](The-running-order). Save before you reorder.
 
 ## It's slow on a big set
+
+**Only the first load should cost anything.** The device reads your set once, when it
+loads, and keeps track of it from then on — so opening the page, refreshing it, or opening
+a second window is instant however big the set is. If a refresh makes you wait through a
+full read every time, that's a bug worth reporting rather than something to live with.
+
+The one thing that deliberately does read the whole set again is **sync**, because that
+button means "go and look".
 
 Every snapshot prints a phase breakdown to the browser console (⌥⌘I on macOS), plus a
 projection to a full-size set:
