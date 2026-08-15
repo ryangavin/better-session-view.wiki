@@ -5,26 +5,26 @@
 A scene name looks like this:
 
 ```
-[CHORUS] @Bm NIGHTFALL - THE AVIATORS {COVER}
- └ role ┘  │  └ song ┘   └ artist ┘    └ tag ┘
-           └ key
+[CHORUS] @128-Bm NIGHTFALL - THE AVIATORS {COVER}
+ └ role ┘  │   │  └ song ┘   └ artist ┘    └ tag ┘
+          bpm  └ key
 ```
 
-Everything but the song is optional. **Role first, key and name next, then who plays it,
+Everything but the song is optional. **Role first, facts and name next, then who plays it,
 song tag last** — so a column of scene names reads as structure rather than as a list of
 titles, and Live's own narrow scene column truncates the tag before it truncates anything
 you need on stage.
 
 This is the whole design, not a formatting preference: **the name *is* the mapping.**
 Scenes have no stable id in Live, so there's nothing to key a sidecar file to. Putting the
-song, the key and the role in the name means they survive a restart, travel with the
-`.als` to the gig laptop, and are visible in Live itself. Every time the app reads your
+song, the bpm, the key and the role in the name means they survive a restart, travel with
+the `.als` to the gig laptop, and are visible in Live itself. Every time the app reads your
 set it re-reads the names and works out which scene belongs to which song. Nothing is
 stored on the side, and there is nothing to lose.
 
 In the grid the parts are pulled out into their own presentation, so Live holds
-`[CHORUS] @Bm NIGHTFALL - THE AVIATORS {COVER}` and you read
-`@Bm NIGHTFALL · THE AVIATORS · COVER · CHORUS`.
+`[CHORUS] @128-Bm NIGHTFALL - THE AVIATORS {COVER}` and you read
+`128 · Bm · NIGHTFALL · THE AVIATORS · COVER · CHORUS`.
 
 ## Who plays it
 
@@ -51,19 +51,38 @@ which is what lets you add artists to a set a song at a time. If two scenes of o
 name *different* artists, the songs list shows both in amber, the same as any other
 disagreement.
 
-## bpm is not in the name
+## bpm is a label, not a setting
 
-**The tempo lives on the scene itself**, in Live's own `Scene.tempo`, and not in what the
-scene is called. It's the one fact here that Live already has a home for, and duplicating
-it into the name would mean two answers that could disagree.
+**The bpm in the name changes nothing about how the set plays.** It's a fact about the
+song, written and read exactly like the key.
 
-So the rail has a **bpm** field, and it writes `Scene.tempo` with its own button. See
-[Tempo is a separate button](#tempo-is-a-separate-button) below.
+That's a change from how this used to work, and the reason is mixing. Live has its own
+`Scene.tempo`, and it takes a scene's tempo the moment that scene fires — so when every
+scene of a 128 song carried it, that song could only ever be *entered* at 128. Dropping
+into its second chorus while the set was running at 124 snapped everything to 128.
+
+So the name states the bpm and nothing happens. When you *do* want Live to change tempo,
+you put it on the song's **first scene only** — entering the song at the top sets the
+tempo, mixing into the middle of it doesn't. That's **Apply tempo to song start**, its own
+button, described in [Tempo is a separate button](#tempo-is-a-separate-button) below.
+
+Write the bpm alone, the key alone, or both:
+
+| the name says | means |
+|---|---|
+| `@128-Bm NIGHTFALL` | 128 bpm, in B minor |
+| `@128 NIGHTFALL` | 128 bpm, key unstated |
+| `@Bm NIGHTFALL` | in B minor, bpm unstated |
+| `NIGHTFALL` | neither stated |
+
+The `-` only appears when both are there, so nothing is left dangling.
 
 ### Why those punctuation marks
 
-`@` is the only punctuation the key needs. It can't appear in a role and won't start a
-title, so `@Bm` is readable from the front with nothing closing it.
+`@` is the only punctuation the facts need. It can't appear in a role and won't start a
+title, so `@128-Bm` is readable from the front with nothing closing it. After an `@` a
+digit can only be a tempo and a letter can only be a key, which is why they need nothing
+between them but the hyphen that joins them.
 
 The song tag keeps **literal braces** because its vocabulary is open. `{COVER}` and
 `{LATE NIGHT}` both read, and neither has to be on a list for the app to find it again —
@@ -75,7 +94,8 @@ word would go silently missing the moment you renamed the role.
 
 Names are parsed from the front and never guessed at in the middle, so `Arp Jam 2` keeps
 its whole title rather than having the `2` read as a tempo, and `Em Dash` keeps its whole
-title rather than having `Em` read as a key.
+title rather than having `Em` read as a key. Both facts have to sit behind the `@` to
+count.
 
 The song is **written in caps and read case-insensitively** — `NIGHTFALL` and `Nightfall`
 are one song. The caps are presentation, not identity.
@@ -101,17 +121,20 @@ their keep: `Tag ↑ → Key ↑` puts every cover together and orders them by k
 
 ## If your set is named an older way
 
-The convention has changed twice, and the app reads all three forms, picking whichever
-gets more out of a given name:
+The convention has changed, and the app reads every form it has ever written, picking
+whichever gets more out of a given name:
 
 | | |
 |---|---|
-| `[CHORUS] @Bm NIGHTFALL - THE AVIATORS {COVER}` | current |
-| `[CHORUS] @128-Bm NIGHTFALL` | bpm was in the name |
+| `[CHORUS] @128-Bm NIGHTFALL - THE AVIATORS {COVER}` | current |
+| `[CHORUS] @Bm NIGHTFALL - THE AVIATORS {COVER}` | current, with no bpm stated |
 | `Nightfall 128 Bm [chorus]` | the facts were at the end |
 
 A name written the short-lived `{COVER} @Bm NIGHTFALL` way — the tag at the front — still
 reads too.
+
+**Nothing needs renaming for the bpm change.** A name with only a key is spelled exactly as
+it always was, so a set written the key-only way is already in the current convention.
 
 Only the current form reads an artist. A set still on an older one keeps the whole thing as
 the song name until you rename the scene, which is the same way every other change has
@@ -121,9 +144,10 @@ moved across.
 scene as you work through it, and a half-converted song still collects into one entry. You
 don't have to convert anything in one go.
 
-A bpm carried by an older name is still *read* — it shows in the grid and prefills the
-field — but a rename won't write it back into the name. To keep the tempo, use **Set
-tempo** and it moves onto the scene where it belongs.
+A bpm carried by an older name is now written back into the name when you rename, along
+with the key — the conversion no longer loses it. If the bpm is on the scene's tempo
+instead of in its name, the field is prefilled from there, so one rename moves it into the
+name where it belongs.
 
 ## The default artist
 
