@@ -317,7 +317,15 @@ The sends section grows the whole footer, so it never shortens the meters below.
 The volume, pan and send fields use the same values Live displays. Drag vertically anywhere
 along the meter to change volume; drag the pan field horizontally to move left or right.
 Drag a send field horizontally to change its level. Double-click any of those controls to
-restore Live's default value. The numbered activator
+restore Live's default value.
+
+They behave the way Live's own controls do. **A click grabs the control where it already
+is rather than jumping to where you clicked**, so a small field is still usable and a
+stray click can't throw a fader across its range. Hold **⌘** (Ctrl on Windows) while
+dragging for fine adjustment — press or release it mid-drag and the control slows or
+speeds from wherever it has got to, without moving. Click a field to focus it and the
+arrow keys nudge it one step at a time; see
+[Keyboard reference](Keyboard-reference#mixer-controls). The numbered activator
 button lights when the track is enabled and is twice the height of the compact Solo and
 Arm rows; Arm is disabled on tracks Live says cannot be armed. Group tracks hide Arm
 entirely while retaining its space, so every strip stays aligned. Master's pinned column

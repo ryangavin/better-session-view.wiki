@@ -61,8 +61,23 @@ can't see.
 | **track name** | — | `⌘` **stop that track** |
 | **a scene's role**, in the Master column | open the role menu | |
 | **swatch** | writes immediately | |
+| **volume, pan or a send** | **drag to change** — grabs, never jumps | `⌘` **fine** · double-click resets |
 
 **⌥ does nothing.** It used to add to a selection, which is what `⇧` already does.
+
+## Mixer controls
+
+Click a volume, pan or send field to focus it, then:
+
+| | |
+|---|---|
+| `↑ →` / `↓ ←` | one step up or down |
+| `⌘` + any arrow | a tenth of a step |
+| `Page Up` / `Page Down` | ten steps |
+| `Home` / `End` | the bottom or the top of the range |
+
+A focused control keeps these to itself, so the arrows move it rather than the active
+cell. Click anywhere in the grid to hand them back.
 
 ## The rule behind all of it
 
@@ -72,3 +87,7 @@ folding, moving. Add ⌘ and Live responds.
 The exceptions are the two **▶ buttons** — the Master column's and a group slot's, whose
 only job is firing — and the two ⌘ shortcuts that aren't grid gestures at all: **⌘Z** and
 **⌘A**, which mean what they mean everywhere else on the machine.
+
+The mixer is outside the rule rather than an exception to it. Nothing down there is a grid
+gesture, and its ⌘ is Live's own: hold it while dragging a control for fine adjustment,
+exactly as you would in Live itself.
