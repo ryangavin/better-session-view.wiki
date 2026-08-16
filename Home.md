@@ -25,6 +25,7 @@ through a Max for Live device — it never touches your `.als` file.
 | [Color](Color) | clips, songs, and coloring a whole set from a rule |
 | [The running order](The-running-order) | dragging songs and scenes into the order you want |
 | [Moving clips](Moving-clips) | dragging clips between slots |
+| [Push](Push) | one encoder that walks the running order by name, without the laptop |
 
 ## When it goes wrong
 

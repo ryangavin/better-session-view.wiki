@@ -8,6 +8,7 @@
 - [Color](Color)
 - [The running order](The-running-order)
 - [Moving clips](Moving-clips)
+- [Push](Push)
 - [Undo](Undo)
 - [Keyboard reference](Keyboard-reference)
 - [Troubleshooting](Troubleshooting)
