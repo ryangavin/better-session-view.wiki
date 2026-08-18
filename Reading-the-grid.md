@@ -88,6 +88,9 @@ None is what you came for, so none is in the way until you want it.
 - **The rail** (right) opens the moment you pick something to work on — a clip, a scene
   name, or a song title. Its `×` closes it and gives the grid back its width. You can't
   get stranded: clicking any of those three opens it again.
+- **The device chain** (bottom) opens when you click a track header, and shows that
+  track's devices — see [below](#the-device-chain). Its `×` closes it; clicking any track
+  header opens it again.
 - **The log** (bottom) starts closed after every refresh and opens only from the bug icon
   in the bottom status strip. Its open state is never remembered, and errors do not open
   it automatically. Every write still reports into it rather than throwing, so if a write
@@ -252,12 +255,20 @@ the group and everything in it, showing how far it reaches.
 ```
 
 **The ⊙ badge on the right of a header marks a group** — a circled chevron, the way Live
-draws it, and the fastest way to tell a group column from an ordinary track. Click
-anywhere on the header to fold the group: its tracks hide behind it and the chevron turns.
-Click again to unfold.
+draws it, and the fastest way to tell a group column from an ordinary track. **Click the
+chevron to fold the group:** its tracks hide behind it and the chevron turns. Click it
+again to unfold.
 
 **Folding writes to Live.** Fold a group here and it folds in Live's Session View too,
 which means it survives your next snapshot.
+
+**Clicking any track header — group or not — opens its device chain** along the bottom of
+the window, and underlines that header along its bottom edge. It also selects the track in
+Live, so Live's own device view is showing you the same thing.
+
+A group is a real track in Live, with its own devices on it, so its header opens a chain
+like every other one. That's why folding lives on the chevron rather than on the whole
+header: one click can only mean one thing, and Live puts the fold on the chevron too.
 
 ### A group's slots
 
@@ -342,6 +353,30 @@ observers exist only while the sends button is on. Every footer section uses the
 border. Drag the border directly above the meters up or down to resize every strip
 together; only the meter section changes height. When the divider has keyboard
 focus, the arrow keys resize it in smaller steps and Page Up / Page Down use larger steps.
+
+## The device chain
+
+**Click a track header and its devices appear along the bottom**, in the order Live has
+them. Each one shows its name and whether it's switched on; a rack additionally shows its
+chain list, and picking a chain shows the devices inside it — racks within racks included.
+
+**It's a view, not a control panel yet.** There are no knobs on the devices, and nothing
+here changes your set: switching a device on or off, or turning any of its parameters,
+still happens in Live. What this gives you is the shape of a track at a glance without
+leaving the grid — which track has the rack, how deep it goes, what's switched off.
+
+**Selecting a track here selects it in Live.** Live's device view follows along, so the
+device you're looking at in the app is the one under your hands in Live.
+
+**The chain follows Live as you change it.** Add, remove, rename or switch off a device
+in Live while the strip is open and it updates on its own — the refresh icon that used to
+be in the strip's header is gone, because there's nothing left for it to do.
+
+What it follows is **what's on screen**, which is the point: an open rack's selected chain
+is watched, and a rack you've folded shut, or the seven chains you haven't picked, are
+not. Open one and it starts following that instead. It's the difference between the app
+keeping an eye on a few devices and it keeping an eye on every device in the set, which
+would make Live itself slower.
 
 ## Column widths
 
