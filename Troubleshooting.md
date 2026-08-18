@@ -141,18 +141,38 @@ full read every time, that's a bug worth reporting rather than something to live
 The one thing that deliberately does read the whole set again is **sync**, because that
 button means "go and look".
 
+**Live stays usable while it reads.** The read is broken into small pieces with a pause
+between each one, so Live keeps drawing and the progress bar actually moves instead of
+sitting still until the whole thing is done. It used to run in one go, which is why a big
+set used to lock Live up for the length of it.
+
+That costs a little wall-clock — handing time back to Live means the read finishes later
+than it would if it hogged everything — and it's a trade worth making on any set big
+enough to notice.
+
+One consequence: **if you restructure the set while it's reading — add or delete a track
+or a scene — the read starts over.** Half a read of the old set and half of the new one
+would describe a set that never existed, so it goes back to the beginning rather than
+showing you something wrong. It'll try three times before giving up and asking you to try
+again once Live has settled.
+
 Every snapshot prints a phase breakdown to the browser console (⌥⌘I on macOS), plus a
 projection to a full-size set:
 
 ```
 ⏱ snapshot  243 clips · 100 scenes · 1041ms end-to-end
   lom: tracks / scenes / slot scan / clip reads
+  lom: yielded     given back to Live between chunks
   v8 → dict        JSON.stringify + Dict.parse
   node getDict     Max dict → JS object
   wire + parse     payload size
   react commit
 projection to 848 scenes (×8.5, linear): ~8.8s end-to-end
 ```
+
+`lom: yielded` is the time the read spent deliberately not running, so Live could get on
+with drawing. It counts toward what you waited but not toward what the read cost — if the
+header ever says the walk restarted, that's the case above.
 
 The counts along the bottom also show `LOM walk` and `Slot scan` times. Every phase is a
 linear scan, so the projection is honest.
