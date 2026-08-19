@@ -89,8 +89,8 @@ None is what you came for, so none is in the way until you want it.
   name, or a song title. Its `×` closes it and gives the grid back its width. You can't
   get stranded: clicking any of those three opens it again.
 - **The device chain** (bottom) opens when you click a track header, and shows that
-  track's devices — see [below](#the-device-chain). Its `×` closes it; clicking any track
-  header opens it again.
+  track's devices and the controls of the ones you have open — see
+  [below](#the-device-chain). Its `×` closes it; clicking any track header opens it again.
 - **The log** (bottom) starts closed after every refresh and opens only from the bug icon
   in the bottom status strip. Its open state is never remembered, and errors do not open
   it automatically. Every write still reports into it rather than throwing, so if a write
@@ -360,10 +360,23 @@ focus, the arrow keys resize it in smaller steps and Page Up / Page Down use lar
 them. Each one shows its name and whether it's switched on; a rack additionally shows its
 chain list, and picking a chain shows the devices inside it — racks within racks included.
 
-**It's a view, not a control panel yet.** There are no knobs on the devices, and nothing
-here changes your set: switching a device on or off, or turning any of its parameters,
-still happens in Live. What this gives you is the shape of a track at a glance without
-leaving the grid — which track has the rack, how deep it goes, what's switched off.
+**Open a device and you get its controls.** The triangle in a device's title bar folds it
+open and shut, exactly as it does in Live, and an open one shows its knobs, switches and
+menus. They work: turn one and it turns in Live, and a knob you move in Live moves here.
+So does the on/off button in the title bar.
+
+The EQ Eight is drawn the way Ableton draws it — eight bands, the analyzer plate on the
+left, output on the right. Every other device gets a plain plate: all of its controls, in
+Live's order, with Live's own names on them. That is less pretty and just as connected.
+
+A few controls on the EQ Eight are **greyed out on purpose**: Analyze, Block, Refresh and
+Avg, which Live keeps to itself and doesn't publish at all, and Mode and Edit, which it
+publishes in a way this app doesn't read yet. Hover one and it says which. Nothing here
+moves without moving Live too, so a control that can't is a control that doesn't pretend.
+
+**Folding a device isn't just tidying.** The app only follows the controls of devices you
+have open, so folding one shut is how you stop it costing anything. A long chain with
+everything open is more work for Live than a long chain with one device open.
 
 **Selecting a track here selects it in Live.** Live's device view follows along, so the
 device you're looking at in the app is the one under your hands in Live.

@@ -57,11 +57,15 @@ can't see.
 | **▶ in a group's slot** | **fires the group** — no modifier needed | |
 | **song header** | fold or unfold that song | drag to reorder |
 | **song title** | select every scene of that song | |
-| **group header** | fold or unfold the group | `⌘` **stop the whole group** |
-| **track name** | — | `⌘` **stop that track** |
+| **group header** | show the group's devices | `⌘` **stop the whole group** |
+| **a group's ⊙ chevron** | fold or unfold the group | `⌘` **stop the whole group** |
+| **track name** | show that track's devices | `⌘` **stop that track** |
 | **a scene's role**, in the Master column | open the role menu | |
 | **swatch** | writes immediately | |
 | **volume, pan or a send** | **drag to change** — grabs, never jumps | `⌘` **fine** · double-click resets |
+| **a device's ▾ triangle**, in the chain | fold it open or shut — open is what shows its controls | |
+| **a device's on button**, in the chain | switch the device on or off in Live | |
+| **a knob or value box on a device** | **drag to change** — grabs, never jumps | `⌘` **fine** · double-click resets |
 
 **⌥ does nothing.** It used to add to a selection, which is what `⇧` already does.
 
