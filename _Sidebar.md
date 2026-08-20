@@ -9,6 +9,7 @@
 - [The running order](The-running-order)
 - [Moving clips](Moving-clips)
 - [Push](Push)
+- [Visuals](Visuals)
 - [Undo](Undo)
 - [Keyboard reference](Keyboard-reference)
 - [Troubleshooting](Troubleshooting)
