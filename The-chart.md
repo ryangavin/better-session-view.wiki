@@ -37,16 +37,44 @@ and a phone that has gone dark by the second chorus.
 | | |
 |---|---|
 | **the song** | its name, as your scene names spell it |
-| **key and bpm** | large, right under the name — the two things you need to play along |
+| **the key** | large, right under the name |
 | **artist and tag** | smaller, underneath. What the song is filed under |
-| **now** | the section playing, in green |
-| **next** | the section you have fired, in amber, until it starts |
-| **the sections** | every scene of the song in order, current one lit |
+| **the tempo** | the big number in the middle, with a button either side |
+| **the sections** | every scene of the song down the right, current one lit, fired one pulsing amber |
+| **the loops** | a wheel per playing track along the bottom |
 
-The tempo in the **top corner** is what Live is actually running at, and it only shows up
-when that is not the bpm under the song name. So seeing it means one of two things: you are
-playing the song somewhere other than its label, or the song has no label to compare
-against.
+## The tempo, and the two buttons
+
+The big number is what **Live is actually running at** — not what the song's name says.
+The **−** and **+** either side move it by one BPM.
+
+They are big because they are meant to be hit mid-song without looking at them. Nothing is
+optimistic: the number changes when Live says it changed, so if you press and it does not
+move, it really did not move.
+
+If the song's name claims a different bpm from what you are playing, that claim shows up in
+amber underneath as **named 100**. Most of the time it will not be there, and that is the
+useful part — it appearing means you have drifted off the label, or you are deliberately
+playing the song somewhere else tonight.
+
+Anyone with the chart open can nudge the tempo. That is the point, but it is worth saying
+out loud to the band once.
+
+## The loop wheels
+
+One wheel per track that has a clip playing, in the same order as your tracks in Live, in
+that track's colour. The ring fills as the loop plays and the number in the middle is
+**which bar of how many** — `3 / 8` is bar three of an eight-bar loop, so five to go.
+
+That is the thing to glance at before a drop. A track on a one-bar loop comes round
+constantly; the one on sixteen is the one carrying the section, and its number tells you how
+long you have.
+
+Wheels only move while Live is playing. Stop the transport and they hold where they are.
+
+A clip that is not looping fills once and counts down in seconds instead. A clip being
+recorded into shows how long it is so far. Group tracks are left out, since they play
+whatever is inside them.
 
 The sections are your [roles](Roles). A scene named `[CHORUS] @128-Bm NIGHTFALL` shows up as
 CHORUS; a scene with no role shows the song name, and one you have never named shows its
@@ -71,14 +99,19 @@ That means a modulation you wrote into one scene name shows up on the bass playe
 without you telling anyone. It also means a *typo* in one scene's key does the same, which
 is usually how you find out about it.
 
-## Nothing on a phone can touch your set
+## What a phone can and cannot do
 
-The chart can only read. Firing clips, renaming, colouring and reordering all stay on the
-machine running Live — the page has no way to send any of them, so handing the address out
-is not handing anything else out.
+The **tempo buttons are the only thing** on the chart that changes your set, and they can
+only move it one BPM at a time. There is no way for the page to fire a clip, rename
+anything, recolour anything or reorder your songs — those never leave the machine running
+Live, so handing the address out is not handing any of that out.
 
-Worth knowing anyway: it has no password and answers anyone who can reach it. That is fine
-on a rehearsal room or venue wifi. On an open network, treat your set list as public.
+Worth knowing: it has no password and answers anyone who can reach it, so it belongs on a
+rehearsal room or venue wifi rather than an open one. The worst someone could do is nudge
+your tempo, and you would see it happening on every other phone in the room.
+
+If you would rather nobody could reach it at all, start it with
+`BSV_CHART_HOST=127.0.0.1 npm run dev:chart` and it stays on your own machine.
 
 ## If it says something other than the song
 
@@ -92,5 +125,6 @@ on a rehearsal room or venue wifi. On an open network, treat your set list as pu
 
 ## What it does not do yet
 
-Chord progressions, and how long the current section runs before you drop. Both are the
-point of this eventually — they are not built.
+Chord progressions — there is nowhere in a set to write them down yet. And the wheels tell
+you where each loop is, but nothing yet tells you when the long one comes round, which is
+really the question you are asking before a drop.
