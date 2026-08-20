@@ -10,6 +10,7 @@
 - [Moving clips](Moving-clips)
 - [Push](Push)
 - [Visuals](Visuals)
+- [The chart](The-chart)
 - [Undo](Undo)
 - [Keyboard reference](Keyboard-reference)
 - [Troubleshooting](Troubleshooting)
