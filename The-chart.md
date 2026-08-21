@@ -134,14 +134,50 @@ runs past the end is cut off there, the same as Live cuts it.
 
 **The keyboard is a bass's.** It starts at the low B of a five-string — the note Live calls
 B-1 — and covers two octaves up from there, which is where a bass part lives. It is always
-those two octaves, so the rows never move and the same riff looks the same every night. Only
-the Cs are labelled, the way a piano roll is.
+those two octaves, so the rows never move and the same riff looks the same every night.
+
+**Every white key is labelled**, so you can read a note off its row without counting up from
+the nearest C. The black keys are left blank — the pattern says which is which. The Cs carry
+their octave, since that is the only thing telling one from another. Notes wide enough to
+hold their own name carry it too; short ones are still the right colour in the right row.
 
 A note that goes above or below the keyboard is dropped an octave until it fits, and drawn
-faded with an outline round it so you can see it was moved. The note is still the right
-note; only its octave is not. In practice this should never fire — a bass part that leaves
-two octaves is unusual — and it exists so that one that does is still readable rather than
-missing.
+faded so you can see it was moved. The note is still the right note; only its octave is not.
+In practice this should never fire — a bass part that leaves two octaves is unusual — and it
+exists so that one that does is still readable rather than missing.
+
+## The colours
+
+**A note's colour says what it is doing in the key.** The letter on it says what to play; the
+colour says whether that is the root, the fifth, the flat seventh. Learn the twelve and you
+can read a song's shape off the roll without knowing what key it is in.
+
+The rule behind them is one sentence, so you can rebuild the table rather than memorise it:
+**a step of a fifth is a step round the colour wheel, starting at red.**
+
+| | | | |
+|---|---|---|---|
+| **1** red | **b2** azure | **2** yellow | **b3** violet |
+| **3** green | **4** pink | **b5** cyan | **5** orange |
+| **b6** blue | **6** lime | **b7** magenta | **7** spring green |
+
+Two things worth knowing about it:
+
+- **A flat and its natural are on opposite sides of the wheel.** A minor third is violet
+  where a major third is green; a flat seventh is magenta where a major seventh is spring
+  green. So you can see major or minor from across the stage without reading anything.
+- **The root has a ring round it.** Red and orange — the root and the fifth — are close
+  enough to confuse in a hurry, and those are the two you look for most, so the root does
+  not rely on its colour alone.
+
+The colours are the same in every key. The root of a song in Gm is the same red as the root
+of a song in D, which is the point: the pattern of colours *is* the song, and it looks the
+same whatever you transpose it to.
+
+**A song whose scenes do not say a key gets no colours** — the roll falls back to the
+track's colour in Live. That is on purpose: colouring against a guessed root would look
+just as deliberate as colouring against the right one. If a song is showing flat grey-blue
+blocks, the fix is to put the key in a scene name — see [Naming](Naming).
 
 The colour is the track's own colour in Live.
 
