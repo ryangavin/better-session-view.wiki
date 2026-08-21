@@ -41,6 +41,7 @@ and a phone that has gone dark by the second chorus.
 | **artist and tag** | smaller, underneath. What the song is filed under |
 | **the tempo** | the big number in the middle, with a button either side |
 | **the loops** | a wheel per playing track along the bottom |
+| **the chords** | the progression, read out of the MIDI, current bar lit |
 
 ## The tempo, and the two buttons
 
@@ -112,12 +113,45 @@ If you would rather nobody could reach it at all, start it with
 | **stopped** | Live is not playing |
 | **Nothing playing** | Live is rolling, but no clips are |
 
+## The chord chart
+
+The strip along the bottom is the chord progression of whatever is playing, with the cell
+you are in lit. It moves as the loop goes round, so the next chord is always the one to the
+right.
+
+**Nothing in your set writes the progression down, so this is worked out from the notes.**
+That makes it the one thing on the chart that can be wrong when nothing is broken — music
+is ambiguous, and a bar of melody with no chord under it genuinely has no chord in it. It is
+built to admit that: a bar it cannot name shows a dash, and a song it cannot read at all
+shows no strip rather than a row of dashes.
+
+What it reads:
+
+- **every playing MIDI track except drums.** Drum Racks and Impulse are left out — a kick
+  and a snare are C1 and D1, and merged in they turn `Am F C G` into `Am6 F6 C Gmaj7`
+- **all of them together.** Your bass part supplies the root and your keys supply the
+  quality; either alone is much harder to name, and the root is the only thing that
+  separates `Am7` from `C6`
+- **the longest loop** decides how long the progression is, since that is the one whose
+  period the changes actually have
+
+It spells to match the song's key, so a song in `Bb` gets `Bb` and not `A#`.
+
+Two things will leave it blank, both correctly: a song whose parts are **audio clips**, since
+audio has no notes to read, and a song where only drums are playing.
+
+One staleness worth knowing: the notes are read when clips are **launched**. Edit the MIDI of
+a clip that is already playing and the chart catches up the next time you fire it.
+
 ## What it does not do yet
 
 **The section list.** The chart used to show every section of the song down the side. It was
 too small to read and it was taking room the tempo and the wheels needed, so it is off for
 now — the key and the tempo still follow whatever section you are in.
 
-Chord progressions — there is nowhere in a set to write them down yet. And the wheels tell
-you where each loop is, but nothing yet tells you when the long one comes round, which is
-really the question you are asking before a drop.
+A progression your set actually **states**. The chart above is inferred, and inference is a
+fallback — if there were somewhere in a set to write the changes down, they could never be
+read wrong. There is not, yet.
+
+And the wheels tell you where each loop is, but nothing yet tells you when the long one
+comes round, which is really the question you are asking before a drop.
