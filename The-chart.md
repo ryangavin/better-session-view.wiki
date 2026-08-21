@@ -136,14 +136,27 @@ shows no strip rather than a row of dashes.
 
 What it reads:
 
-- **every playing MIDI track except drums.** Drum Racks and Impulse are left out — a kick
-  and a snare are C1 and D1, and merged in they turn `Am F C G` into `Am6 F6 C Gmaj7`
+- **every playing MIDI track except drums.** A kick and a snare are C1 and D1, and merged
+  in they turn `Am F C G` into `Am6 F6 C Gmaj7`. A Drum Rack or an Impulse says what it is;
+  anything else — a kit built inside an Instrument Rack, a third-party plugin — gets judged
+  on its notes instead: a lot of them, on only a few different pitches, spread across a wide
+  stretch of the keyboard, none of them held. All four at once, or it is treated as music
 - **all of them together.** Your bass part supplies the root and your keys supply the
   quality; either alone is much harder to name, and the root is the only thing that
   separates `Am7` from `C6`
-- **the longest loop** decides how long the progression is, since that is the one whose
-  period the changes actually have
+- **the longest loop** sets the outside edge, since that is the one whose period the
+  changes actually have
 - **the song's key** decides the spelling, so a song in `Bb` gets `Bb` rows and not `A#`
+
+**How long the roll is** follows the music. The longest playing loop sets the outside edge,
+and then the chart is trimmed to the shortest run of whole bars the chords repeat on — so a
+four-bar turnaround inside an eight-bar clip draws four bars, not the same four twice. In
+practice that lands on four, eight or sixteen, but it is not snapped to those: a six-bar
+bridge draws six.
+
+Four bars is as short as it will draw. A song sitting on one chord for its whole loop is a
+four-bar chart rather than a one-bar one, since a single cell tells you nothing about where
+you are. A clip that is genuinely shorter than four bars keeps its own length.
 
 Two things will leave it blank, both correctly: a song whose parts are **audio clips**, since
 audio has no notes to read, and a song where only drums are playing.
