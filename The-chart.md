@@ -1,7 +1,7 @@
 # The chart
 
-A page for everyone else in the band. It shows the song you are playing, what it is in, and
-its sections — with the one you are in lit up and the one you have fired outlined.
+A page for everyone else in the band. It shows the song you are playing, what key it is in,
+the tempo with a button either side to nudge it, and how far round every playing loop is.
 
 It is meant for a phone on a music stand. Nobody needs Better Session View open, or Live, or
 anything installed: they type an address once and add it to their home screen.
@@ -40,7 +40,6 @@ and a phone that has gone dark by the second chorus.
 | **the key** | large, right under the name |
 | **artist and tag** | smaller, underneath. What the song is filed under |
 | **the tempo** | the big number in the middle, with a button either side |
-| **the sections** | every scene of the song down the right, current one lit, fired one pulsing amber |
 | **the loops** | a wheel per playing track along the bottom |
 
 ## The tempo, and the two buttons
@@ -76,28 +75,18 @@ A clip that is not looping fills once and counts down in seconds instead. A clip
 recorded into shows how long it is so far. Group tracks are left out, since they play
 whatever is inside them.
 
-The sections are your [roles](Roles). A scene named `[CHORUS] @128-Bm NIGHTFALL` shows up as
-CHORUS; a scene with no role shows the song name, and one you have never named shows its
-position. So the more consistently a song is roled, the more useful this is — and roling a
-song is worth doing for [the grid](Reading-the-grid) anyway.
+## The key
 
-Section colours are your scene colours, so the band reads the same colour code you do.
+If every scene of a song says `Bm`, that is the key printed under the song name.
 
-## Where a key or a bpm appears
-
-**Facts appear once, as high up as they are true.**
-
-If every scene of a song says `Bm`, the key is printed under the song name and the sections
-say nothing about it. If the song **changes key partway through**, there is no single key to
-put under the title — so it moves, and every section states its own. The section that
-changes is then the one that looks different.
-
-bpm behaves exactly the same way. A song that speeds up shows its bpm per section rather
-than under the title.
+If the song **changes key partway through**, there is no single key to print — so the chart
+shows the key of **the section you are actually in**. Fire the bridge that goes to D and it
+says D.
 
 That means a modulation you wrote into one scene name shows up on the bass player's phone
 without you telling anyone. It also means a *typo* in one scene's key does the same, which
-is usually how you find out about it.
+is usually how you find out about it. If a song shows no key at all, none of its scene
+names say one — see [Naming](Naming).
 
 ## What a phone can and cannot do
 
@@ -124,6 +113,10 @@ If you would rather nobody could reach it at all, start it with
 | **Nothing playing** | Live is rolling, but no clips are |
 
 ## What it does not do yet
+
+**The section list.** The chart used to show every section of the song down the side. It was
+too small to read and it was taking room the tempo and the wheels needed, so it is off for
+now — the key and the tempo still follow whatever section you are in.
 
 Chord progressions — there is nowhere in a set to write them down yet. And the wheels tell
 you where each loop is, but nothing yet tells you when the long one comes round, which is
