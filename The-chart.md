@@ -133,7 +133,7 @@ so notes outside it never sound and are not drawn. A note that starts inside the
 runs past the end is cut off there, the same as Live cuts it.
 
 **The keyboard is a bass's.** It starts at the low B of a five-string — the note Live calls
-B-1 — and covers two octaves up from there, which is where a bass part lives. It is always
+B0 — and covers two octaves up from there, which is where a bass part lives. It is always
 those two octaves, so the rows never move and the same riff looks the same every night.
 
 **Every white key is labelled**, so you can read a note off its row without counting up from
@@ -142,9 +142,13 @@ their octave, since that is the only thing telling one from another. Notes wide 
 hold their own name carry it too; short ones are still the right colour in the right row.
 
 A note that goes above or below the keyboard is dropped an octave until it fits, and drawn
-faded so you can see it was moved. The note is still the right note; only its octave is not.
-In practice this should never fire — a bass part that leaves two octaves is unusual — and it
-exists so that one that does is still readable rather than missing.
+with diagonal stripes across it so you can see it was moved. The note is still the right
+note; only its octave is not. In practice this should rarely fire — a bass part that leaves
+two octaves is unusual — and it exists so that one that does is still readable rather than
+missing.
+
+**Nothing on the roll is drawn dimmer or brighter than anything else**, so if a note looks
+different it is not velocity. The roll does not show velocity at all.
 
 ## The colours
 
