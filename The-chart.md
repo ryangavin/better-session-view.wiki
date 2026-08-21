@@ -41,7 +41,7 @@ and a phone that has gone dark by the second chorus.
 | **artist and tag** | smaller, underneath. What the song is filed under |
 | **the tempo** | the big number in the middle, with a button either side |
 | **the loops** | a wheel per playing track along the bottom |
-| **the chords** | the progression as a piano roll, with the playhead running through it |
+| **the bass** | the bass part as a piano roll, with the playhead running through it |
 
 ## The tempo, and the two buttons
 
@@ -113,56 +113,38 @@ If you would rather nobody could reach it at all, start it with
 | **stopped** | Live is not playing |
 | **Nothing playing** | Live is rolling, but no clips are |
 
-## The chord chart
+## The bass roll
 
-The piano roll along the bottom is the chord progression of whatever is playing. Time runs
-left to right with the bar numbers underneath, notes run up the side against a keyboard, and
-a white line sweeps through as the loop goes round — so what is coming is always to the
-right of the line.
+The piano roll along the bottom is **your bass track's clip, copied**. Time runs left to
+right with the bar numbers underneath, pitch runs up a keyboard down the side, and a white
+line sweeps through as the loop goes round — so what is coming is always to the right of
+the line.
 
-**Two buttons: CHORDS and BASS.** Chords draws every note of each chord; bass draws just the
-root, with the same timing. Each phone remembers its own choice, so the bass player can sit
-in BASS and everyone else in CHORDS. The chord you are in right now is named in the corner.
+Every note is where you played it, for as long as you played it. Nothing is rounded, merged
+or worked out, so what the bass player reads is what is in the clip. If it looks wrong, open
+the clip in Live and the two will agree.
 
-The roll shows the twelve notes rather than the actual octaves anybody played — it is a
-chart to read, not a transcription, and keeping the rows in the same place is what lets you
-recognise a progression's shape at a glance.
+**It finds the track by name.** Any track with `bass` in its name counts — `Bass`, `Sub
+Bass 808`, `bass gtr`, capitalised however you like. If two tracks match, it reads the one
+further left. If none do, there is no roll, and the fix is a rename.
 
-**Nothing in your set writes the progression down, so this is worked out from the notes.**
-That makes it the one thing on the chart that can be wrong when nothing is broken — music
-is ambiguous, and a bar of melody with no chord under it genuinely has no chord in it. It is
-built to admit that: a bar it cannot name shows a dash, and a song it cannot read at all
-shows no strip rather than a row of dashes.
+**It draws the loop bracket, not the whole clip.** Live plays the bracket and nothing else,
+so notes outside it never sound and are not drawn. A note that starts inside the loop and
+runs past the end is cut off there, the same as Live cuts it.
 
-What it reads:
+**The keyboard is a bass's.** It starts at the low B of a five-string — the note Live calls
+B-1 — and covers two octaves up from there, which is where a bass part lives. The rows stay
+in the same place whatever is playing, so the same riff looks the same every night. If a
+part goes above or below that, the roll adds a whole octave rather than squeezing, so
+nothing is ever hidden. Only the Cs are labelled, the way a piano roll is.
 
-- **every playing MIDI track except drums.** A kick and a snare are C1 and D1, and merged
-  in they turn `Am F C G` into `Am6 F6 C Gmaj7`. A Drum Rack or an Impulse says what it is;
-  anything else — a kit built inside an Instrument Rack, a third-party plugin — gets judged
-  on its notes instead: a lot of them, on only a few different pitches, spread across a wide
-  stretch of the keyboard, none of them held. All four at once, or it is treated as music
-- **all of them together.** Your bass part supplies the root and your keys supply the
-  quality; either alone is much harder to name, and the root is the only thing that
-  separates `Am7` from `C6`
-- **the longest loop** sets the outside edge, since that is the one whose period the
-  changes actually have
-- **the song's key** decides the spelling, so a song in `Bb` gets `Bb` rows and not `A#`
+The colour is the track's own colour in Live.
 
-**How long the roll is** follows the music. The longest playing loop sets the outside edge,
-and then the chart is trimmed to the shortest run of whole bars the chords repeat on — so a
-four-bar turnaround inside an eight-bar clip draws four bars, not the same four twice. In
-practice that lands on four, eight or sixteen, but it is not snapped to those: a six-bar
-bridge draws six.
+One staleness worth knowing: the notes are read when clips are **launched**. Edit the MIDI
+of a clip that is already playing and the roll catches up the next time you fire it.
 
-Four bars is as short as it will draw. A song sitting on one chord for its whole loop is a
-four-bar chart rather than a one-bar one, since a single cell tells you nothing about where
-you are. A clip that is genuinely shorter than four bars keeps its own length.
-
-Two things will leave it blank, both correctly: a song whose parts are **audio clips**, since
-audio has no notes to read, and a song where only drums are playing.
-
-One staleness worth knowing: the notes are read when clips are **launched**. Edit the MIDI of
-a clip that is already playing and the chart catches up the next time you fire it.
+Two things will leave it blank, both correctly: no track with `bass` in its name playing
+anything, and a bass part that is an **audio clip**, since audio has no notes to read.
 
 ## What it does not do yet
 
