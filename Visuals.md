@@ -18,6 +18,7 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 | `e` | the console, over the picture |
 | `i` | the status panel |
 | `k` | line the projector up |
+| `1` | "here is the one" — re-phase the rotation, without changing the picture |
 
 It does **not** need Ableton to be running. That matters more than it sounds — see below.
 
@@ -97,6 +98,13 @@ plus a change whenever somebody launches a single clip out of band.
 
 That means a set it has never seen still gets a show. Open **set** to change how often it
 turns, or to narrow which looks and colourways it turns through.
+
+**Those bars are counted from "the one"**, and the rig has to be told where that is. Link's
+beat started whenever the first machine in the building opened, so left to itself an 8-bar
+wheel lands on some beat that has nothing to do with the music and stays there all night.
+Starting Live's transport sets the one, so a set that stops between songs re-phases itself
+for free; press `1` for a set that never stops. Neither changes what is on screen — only
+when the next change happens.
 
 Ten looks come with it, and they are deliberately unlike each other because the fastest way
 to learn the canvas is to take one apart. Since the wheel turns through everything by
