@@ -41,7 +41,7 @@ and a phone that has gone dark by the second chorus.
 | **artist and tag** | smaller, underneath. What the song is filed under |
 | **the tempo** | the big number in the middle, with a button either side |
 | **the loops** | a wheel per playing track along the bottom |
-| **the chords** | the progression, read out of the MIDI, current bar lit |
+| **the chords** | the progression as a piano roll, with the playhead running through it |
 
 ## The tempo, and the two buttons
 
@@ -115,9 +115,18 @@ If you would rather nobody could reach it at all, start it with
 
 ## The chord chart
 
-The strip along the bottom is the chord progression of whatever is playing, with the cell
-you are in lit. It moves as the loop goes round, so the next chord is always the one to the
-right.
+The piano roll along the bottom is the chord progression of whatever is playing. Time runs
+left to right with the bar numbers underneath, notes run up the side against a keyboard, and
+a white line sweeps through as the loop goes round — so what is coming is always to the
+right of the line.
+
+**Two buttons: CHORDS and BASS.** Chords draws every note of each chord; bass draws just the
+root, with the same timing. Each phone remembers its own choice, so the bass player can sit
+in BASS and everyone else in CHORDS. The chord you are in right now is named in the corner.
+
+The roll shows the twelve notes rather than the actual octaves anybody played — it is a
+chart to read, not a transcription, and keeping the rows in the same place is what lets you
+recognise a progression's shape at a glance.
 
 **Nothing in your set writes the progression down, so this is worked out from the notes.**
 That makes it the one thing on the chart that can be wrong when nothing is broken — music
@@ -134,8 +143,7 @@ What it reads:
   separates `Am7` from `C6`
 - **the longest loop** decides how long the progression is, since that is the one whose
   period the changes actually have
-
-It spells to match the song's key, so a song in `Bb` gets `Bb` and not `A#`.
+- **the song's key** decides the spelling, so a song in `Bb` gets `Bb` rows and not `A#`
 
 Two things will leave it blank, both correctly: a song whose parts are **audio clips**, since
 audio has no notes to read, and a song where only drums are playing.
