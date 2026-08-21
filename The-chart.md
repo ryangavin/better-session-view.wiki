@@ -133,10 +133,15 @@ so notes outside it never sound and are not drawn. A note that starts inside the
 runs past the end is cut off there, the same as Live cuts it.
 
 **The keyboard is a bass's.** It starts at the low B of a five-string — the note Live calls
-B-1 — and covers two octaves up from there, which is where a bass part lives. The rows stay
-in the same place whatever is playing, so the same riff looks the same every night. If a
-part goes above or below that, the roll adds a whole octave rather than squeezing, so
-nothing is ever hidden. Only the Cs are labelled, the way a piano roll is.
+B-1 — and covers two octaves up from there, which is where a bass part lives. It is always
+those two octaves, so the rows never move and the same riff looks the same every night. Only
+the Cs are labelled, the way a piano roll is.
+
+A note that goes above or below the keyboard is dropped an octave until it fits, and drawn
+faded with an outline round it so you can see it was moved. The note is still the right
+note; only its octave is not. In practice this should never fire — a bass part that leaves
+two octaves is unusual — and it exists so that one that does is still readable rather than
+missing.
 
 The colour is the track's own colour in Live.
 
