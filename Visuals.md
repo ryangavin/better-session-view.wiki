@@ -33,7 +33,7 @@ on the canvas:
 | **every playing track** | the Live set itself, drawn and mixed. Fire a scene and it changes |
 | **pictures** | plasma, rings, sparks, a tunnel — eleven of them |
 | **effects** | kaleido, ripple, bloom, edge — twelve of them |
-| **the room** | a track's meter, an energy envelope, the beat, the bar, the song's key and section |
+| **the room** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other looks** | any look you have made, whole, as one node |
 
 Press **+ look** and you get a working one to take apart.
@@ -42,7 +42,8 @@ Press **+ look** and you get a working one to take apart.
 lists a device with its presets. Click `source` and you get a source; press the `+11` beside
 it and you get the eleven pictures it can draw, each dropping one already set up. `track`
 and `look` are different: those name a track in your set and a look in your library, so they
-stay listed one by one.
+stay listed one by one — a `track` row drops a meter, and which of that track's numbers you
+actually want is a dropdown on the node.
 
 There is a search box over the lot, and it reaches inside — type "spark", "kaleido", "sine
 wave" or a track's name and drop what comes back.
