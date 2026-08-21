@@ -160,22 +160,27 @@ colour says whether that is the root, the fifth, the flat seventh. Learn the twe
 can read a song's shape off the roll without knowing what key it is in.
 
 The rule behind them is one sentence, so you can rebuild the table rather than memorise it:
-**a step of a fifth is a step round the colour wheel, starting at red.**
+**the seven notes of the scale are the rainbow, and anything in between is a blend of the two
+either side of it.**
 
 | | | | |
 |---|---|---|---|
-| **1** red | **b2** azure | **2** yellow | **b3** violet |
-| **3** green | **4** pink | **b5** cyan | **5** orange |
-| **b6** blue | **6** lime | **b7** magenta | **7** spring green |
+| **1** red | **2** orange | **3** yellow | **4** green |
+| **5** blue | **6** indigo | **7** violet | |
+
+So b3 is the amber between an orange 2 and a yellow 3, b5 is the teal between green and blue,
+b7 is the purple between indigo and violet. Seven colours and five blends is all twelve
+notes — there is nothing between 3 and 4, or between 7 and 1, because those are already
+next-door notes.
 
 Two things worth knowing about it:
 
-- **A flat and its natural are on opposite sides of the wheel.** A minor third is violet
-  where a major third is green; a flat seventh is magenta where a major seventh is spring
-  green. So you can see major or minor from across the stage without reading anything.
-- **The root has a ring round it.** Red and orange — the root and the fifth — are close
-  enough to confuse in a hurry, and those are the two you look for most, so the root does
-  not rely on its colour alone.
+- **The root has a ring round it.** Red and orange are close enough to confuse in a hurry,
+  and the root is what you look for first, so it does not rely on its colour alone.
+- **A flat sits right beside its natural** — a minor third is the amber next to the yellow
+  major third. That is on purpose: a song is in one or the other, and the key is printed at
+  the top of the chart. What the colours are for is telling a b3 from a 5 across a stage,
+  not telling a b3 from a 3.
 
 The colours are the same in every key. The root of a song in Gm is the same red as the root
 of a song in D, which is the point: the pattern of colours *is* the song, and it looks the
