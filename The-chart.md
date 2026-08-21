@@ -137,22 +137,25 @@ further left. If none do, there is no roll, and the fix is a rename.
 so notes outside it never sound and are not drawn. A note that starts inside the loop and
 runs past the end is cut off there, the same as Live cuts it.
 
-**The keyboard is one octave, starting at the low E.** Twelve rows, bottom row E — the note
-a four-string's bottom string is tuned to — and everything in the part is drawn inside it.
-Octaves are ignored: a note is the same note wherever it was played, and dropping the octave
-is what makes the roll short enough to read at a glance.
-
-It finds the right E on its own from the part, so it does not matter what octave your clips
-happen to be written at.
+**The keyboard is one octave, sitting on the part.** Twelve rows, and the bottom one is the
+lowest note in the loop — so a part that fits inside an octave is drawn exactly where you
+played it. A wider part has its top notes wrapped round to the bottom, which is what keeps
+the roll short enough to read at a glance.
 
 **Every white key is labelled**, so you can read a note off its row without counting up from
 the nearest C. The black keys are left blank — the pattern says which is which. There are no
 octave numbers, since the roll is one octave. Notes wide enough to hold their own name carry
 it too; short ones are still the right colour in the right row.
 
-**A note with a small dot under it was written below the low E** — it needs a five-string to
-play as written, and the roll is showing you the octave up, which is how you get away with it
-on a four. That is the only thing the dot means, and nothing else on the roll is marked.
+**A note with a small dot on it is below the open E of a four-string.** It needs a
+five-string to play as written, and what the roll draws is the octave up — how you get away
+with it on a four. That is the only thing the dot means, and nothing else on the roll is
+marked. A note that merely wrapped round the top carries nothing, because anybody can play it
+where it is drawn.
+
+That dot is the one thing here that depends on **how your bass is set up**, because nothing
+in a clip says what instrument plays it. If your rig moves an octave, the dots will be wrong
+while everything else stays right — say so and it is one number to change.
 
 **Nothing is drawn dimmer or brighter than anything else**, so if a note looks different it
 is not velocity. The roll does not show velocity at all.
