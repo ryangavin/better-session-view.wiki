@@ -72,6 +72,11 @@ long you have.
 
 Wheels only move while Live is playing. Stop the transport and they hold where they are.
 
+**The row of wheels is always the same height**, however many tracks are playing. They
+shrink to fit rather than pushing everything below them down, and go to two rows when there
+are enough of them that two rows is actually bigger. So the tempo and the roll stay where you
+last looked for them, even if the scene you just fired has three more tracks in it.
+
 A clip that is not looping fills once and counts down in seconds instead. A clip being
 recorded into shows how long it is so far. Group tracks are left out, since they play
 whatever is inside them.
@@ -132,23 +137,21 @@ further left. If none do, there is no roll, and the fix is a rename.
 so notes outside it never sound and are not drawn. A note that starts inside the loop and
 runs past the end is cut off there, the same as Live cuts it.
 
-**The keyboard is a bass's.** It starts at the low B of a five-string — the note Live calls
-B0 — and covers two octaves up from there, which is where a bass part lives. It is always
-those two octaves, so the rows never move and the same riff looks the same every night.
+**The keyboard is two octaves, and it sits on the part.** The lowest note in the loop is the
+bottom row, and two octaves stack on top of it — so the roll always fills, and it does not
+matter what octave the clip happens to be written at. It is always two octaves, so a row is
+the same height in every song and a riff you know looks the way you remember it.
 
 **Every white key is labelled**, so you can read a note off its row without counting up from
 the nearest C. The black keys are left blank — the pattern says which is which. The Cs carry
 their octave, since that is the only thing telling one from another. Notes wide enough to
 hold their own name carry it too; short ones are still the right colour in the right row.
 
-A note that goes above or below the keyboard is dropped an octave until it fits, and drawn
-with diagonal stripes across it so you can see it was moved. The note is still the right
-note; only its octave is not. In practice this should rarely fire — a bass part that leaves
-two octaves is unusual — and it exists so that one that does is still readable rather than
-missing.
-
-**Nothing on the roll is drawn dimmer or brighter than anything else**, so if a note looks
-different it is not velocity. The roll does not show velocity at all.
+A part that spans more than two octaves has its top notes dropped an octave to fit. Nothing
+on screen says so, on purpose: what you need off a chart is which note to play, and the name
+is still right. **Nothing on the roll is drawn dimmer or brighter than anything else**
+either — if a note looks different, it is not velocity. The roll does not show velocity at
+all.
 
 ## The colours
 
