@@ -21,43 +21,143 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 
 It does **not** need Ableton to be running. That matters more than it sounds — see below.
 
-## Looks are the unit
+## A look is a graph
 
-Everything you can put on screen is a **look**. Some draw their own picture (bars, rings,
-a tunnel); others work on whatever is underneath them (a kaleidoscope, a ripple). That is
-the only difference between them, and it is a property of the look rather than two
-separate kinds of thing.
-
-Stack looks and you get a **composition** — a base with things on top of it. That is what
-the renderer is showing at any moment, and it is what a song resolves to.
-
-## Design first, bind later
-
-The console opens on **design**, and that is the order the work goes in.
-
-Build a library of looks you like *with nothing playing*. The designer runs on its own
-clock — set a tempo, hit play, drive the meter by hand — so you can sit anywhere and make
-things. Only once you have a library worth binding do you point the set at it.
+Everything you can put on screen is a **look**, and a look is a canvas of nodes wired
+together. One output — the picture — and everything that feeds it is something you dropped
+on the canvas:
 
 | | |
 |---|---|
-| **design** | make looks, stack them, watch them move |
-| **coverage** | the whole set at once: what you have not decided about yet |
-| **bind** | one moment, with the change you are about to make shown next to what it replaces |
+| **every playing track** | the Live set itself, drawn and mixed. Fire a scene and it changes |
+| **pictures** | plasma, rings, sparks, a tunnel — eleven of them |
+| **effects** | kaleido, ripple, bloom, edge — twelve of them |
+| **the room** | a track's meter, an energy envelope, the beat, the bar, the song's key and section |
+| **other looks** | any look you have made, whole, as one node |
 
-A look that works on what is under it needs something under it to be visible at all, so
-the designer puts a base beneath one automatically. That stack in the corner is a real
-composition, drawn by the same renderer that will draw it on the wall.
+Press **+ look** and you get a working one to take apart.
 
-## Nothing lands until you have seen it
+**The browser down the left lists the nodes, with presets under them** — the way Ableton
+lists a device with its presets. Click `source` and you get a source; press the `+11` beside
+it and you get the eleven pictures it can draw, each dropping one already set up. `track`
+and `look` are different: those name a track in your set and a look in your library, so they
+stay listed one by one.
 
-In **bind**, an edit does not take effect when you make it. Two pictures sit side by side —
-what is on screen now, and what your change would make — running on one clock so the only
-difference between them is your edit. Land it or throw it away.
+There is a search box over the lot, and it reaches inside — type "spark", "kaleido", "sine
+wave" or a track's name and drop what comes back.
 
-The other half of that screen asks **how far the change should reach**: this clip only,
-this track everywhere, this section in every song, or this song. It tells you how many
-songs and clips you are about to touch, which is usually more than you expected.
+Wire something into **out** and it draws. Every unwired inlet has a sensible answer, so a
+half-finished graph shows you a picture rather than going black — which is the only way
+these actually get built: drop a node, look at what it did, wire the next one.
+
+**Unwired numbers are knobs on the node itself.** A `posterize` has a *levels* knob on its
+face; turn it and the picture changes. You only need a cord when the number should come from
+somewhere else — a meter, the beat, a knob you want in two places at once. Wire one in and
+the knob steps aside; unwire it and your number is still where you left it.
+
+The **knob** node in *numbers* is for that last case: one number, on as many inlets as you
+wire it to, so turning it moves all of them together.
+
+**Out is the one node you do not add and cannot delete.** Every look arrives with exactly
+one; move it wherever you like, but it is what leaves and a look without one is not a look.
+Until something reaches it, the canvas says so underneath — a look with nothing wired to
+out draws nothing, and that line is there so you can tell that apart from a look that is
+simply dark.
+
+**Changing a node's mode changes its knobs**, so any cord with nowhere to go is cut, and so
+is any number you had set on a knob the new mode does not have. A `ripple` has *waves*,
+*depth* and *speed* and a `posterize` has only *levels*; anything they have in common —
+`bloom` and `smear` both have a *reach* — keeps both its cord and its setting.
+
+**A look inside a look can be moved from outside.** Wire a point into it and the whole
+nested look is read there, exactly as a picture would be, so you can fold, zoom or tile
+something you already built without opening it.
+
+Every node face shows what *that node* made, so you can read the canvas along the chain.
+
+**The picture floats over the canvas.** It is the finished look, drawn by the same renderer
+that will put it on the wall. Drag it by its title bar, stretch it by its bottom-right
+corner, and park it wherever the graph is empty — it stays where you left it, on this
+machine, next time you open the console.
+
+**Click any node's little picture and it takes over the big one.** That is how you actually
+see what a node is doing without rewiring anything: click `plasma`, look at it full size,
+click **whole look** in the title bar to go back. The title bar names the node and turns
+amber while you are on one, so you can always tell a node from the finished look.
+
+Nodes that carry a *number* or a *point* have no picture of their own, so what you get is a
+drawing of the signal — a number as brightness, a point as a plasma read through it. The
+title bar says so when that is what you are looking at.
+
+## It plays itself
+
+You do not have to bind anything. The rig turns through every look and every colourway you
+have made, on musical time — by default a new look every 8 bars and a new palette every 16,
+plus a change whenever somebody launches a single clip out of band.
+
+That means a set it has never seen still gets a show. Open **set** to change how often it
+turns, or to narrow which looks and colourways it turns through.
+
+Four looks come with it, and they are deliberately unlike each other because the fastest way
+to learn the canvas is to take one apart:
+
+| | |
+|---|---|
+| **The set** | one node. Your Live set, drawn |
+| **Folded** | the set read through a swirl that sways once a bar, then kaleidoscoped |
+| **Deep** | a tunnel with the set screened into it, wobbling with how loud the room is |
+| **Weather** | no set at all — a glowing disc coloured by the angle around it, under a drifting grain |
+
+They are all built to move whether or not Ableton is running, so what you see at a desk is
+what you will see on the wall with the room quiet.
+
+## When a song should say otherwise
+
+On the **set** page, every song in the running order has two dropdowns: a colourway and a
+look. Both say *turning* until you change them.
+
+Pick a look and that song plays it instead of turning. Pick a colourway and it draws from
+that one. Most songs should say *turning* — an override is how you say "not this one", and
+every one you add is a thing that stops moving.
+
+## Build looks with nothing playing
+
+The console opens on **design**, and that is the order the work goes in.
+
+Along the top is **the room** — every condition a look reacts to, faked, so you can sit
+anywhere and make things with Ableton shut:
+
+| | |
+|---|---|
+| **playing / bpm / to the top** | a clock of your own, so anything wired to the beat is in time |
+| **energy** | how hard the room is going |
+| **section** | intro, chorus, jam — your set's own `[ROLE]` names when it is connected |
+| **colourway** | which palette the look draws from |
+| **key** | the song's musical key, for a look that moves with it |
+
+Turn the section to a chorus and the look behaves as it will in a chorus. Nothing has to be
+playing, and you do not have to wait for a rehearsal to reach one.
+
+With no set connected it also draws stand-in tracks, so a look built on *every playing track*
+still shows you something.
+
+**Follow the room** switches the lot off and draws the real show instead — its beat, its
+energy, its section, its colourway and its key — once there is a bridge to read one from.
+
+| | |
+|---|---|
+| **design** | make looks: a canvas, your library, and every node there is |
+| **set** | how often it turns, which looks it turns through, and the songs that say otherwise |
+
+## Rolling a show
+
+**roll** on the set page deals a fresh library from a seed: four new colourways and four
+freshly wired looks. Write the seed down and you can get that library back later; *undo roll*
+covers the one you just did.
+
+The three chips beside the button choose how much of it lands. Turn `colours` off and a roll
+keeps the palette you settled on and re-deals the looks. A look **you** built by hand is never
+touched — only the ones a previous roll wired get cleared.
 
 ## Where the settings live
 
@@ -71,7 +171,7 @@ the rig always draws something.
 whether the bridge is connected, and whether it has a clock.
 
 **It says "no bridge".** The Max device is not running, or Live is not open. The designer
-still works without it; the set-driven parts do not.
+still works without it — it draws stand-in tracks so you can keep building.
 
 **`npm run dev` quits immediately.** Something is already on one of its ports — usually a
 visuals server left running from earlier.
