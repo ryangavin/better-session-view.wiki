@@ -32,9 +32,14 @@ on the canvas:
 |---|---|
 | **every playing track** | the Live set itself, drawn and mixed. Fire a scene and it changes |
 | **pictures** | plasma, rings, sparks, a tunnel — eleven of them |
-| **effects** | kaleido, ripple, bloom, edge — twelve of them |
-| **the room** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
+| **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
+| **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
+| **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other looks** | any look you have made, whole, as one node |
+
+**A `lens` has two outlets, and which one you take is what it is.** Take the point and it is
+geometry — a zoom in front of a picture. Take the colour and it is an effect — the same
+picture, read through the zoom. That is why kaleidoscoping the Live set is one node.
 
 Press **+ look** and you get a working one to take apart.
 
