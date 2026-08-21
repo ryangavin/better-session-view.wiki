@@ -98,8 +98,9 @@ plus a change whenever somebody launches a single clip out of band.
 That means a set it has never seen still gets a show. Open **set** to change how often it
 turns, or to narrow which looks and colourways it turns through.
 
-Four looks come with it, and they are deliberately unlike each other because the fastest way
-to learn the canvas is to take one apart:
+Ten looks come with it, and they are deliberately unlike each other because the fastest way
+to learn the canvas is to take one apart. Since the wheel turns through everything by
+default, they are also the show you get before you have made anything:
 
 | | |
 |---|---|
@@ -107,6 +108,15 @@ to learn the canvas is to take one apart:
 | **Folded** | the set read through a swirl that sways once a bar, then kaleidoscoped |
 | **Deep** | a tunnel with the set screened into it, wobbling with how loud the room is |
 | **Weather** | no set at all — a glowing disc coloured by the angle around it, under a drifting grain |
+| **Water** | a surface that bends what you see through it, drifting on its own slow time |
+| **Vortex** | a spiral that punches inward on every beat |
+| **Gateway** | a corridor folded into wedges with rings coming up it, mirrored |
+| **Outline** | your set as a diagram — the outlines kept, the fill thrown away |
+| **Poster** | flat bands of colour, with the shade set by the key the song is in |
+| **Glitch** | rows thrown sideways, blocked, channel-split and inverted on the beat |
+
+Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
+**Gateway** opens. It is the thing this kind of rig reaches for most.
 
 They are all built to move whether or not Ableton is running, so what you see at a desk is
 what you will see on the wall with the room quiet.
