@@ -137,21 +137,25 @@ further left. If none do, there is no roll, and the fix is a rename.
 so notes outside it never sound and are not drawn. A note that starts inside the loop and
 runs past the end is cut off there, the same as Live cuts it.
 
-**The keyboard is two octaves, and it sits on the part.** The lowest note in the loop is the
-bottom row, and two octaves stack on top of it — so the roll always fills, and it does not
-matter what octave the clip happens to be written at. It is always two octaves, so a row is
-the same height in every song and a riff you know looks the way you remember it.
+**The keyboard is one octave, starting at the low E.** Twelve rows, bottom row E — the note
+a four-string's bottom string is tuned to — and everything in the part is drawn inside it.
+Octaves are ignored: a note is the same note wherever it was played, and dropping the octave
+is what makes the roll short enough to read at a glance.
+
+It finds the right E on its own from the part, so it does not matter what octave your clips
+happen to be written at.
 
 **Every white key is labelled**, so you can read a note off its row without counting up from
-the nearest C. The black keys are left blank — the pattern says which is which. The Cs carry
-their octave, since that is the only thing telling one from another. Notes wide enough to
-hold their own name carry it too; short ones are still the right colour in the right row.
+the nearest C. The black keys are left blank — the pattern says which is which. There are no
+octave numbers, since the roll is one octave. Notes wide enough to hold their own name carry
+it too; short ones are still the right colour in the right row.
 
-A part that spans more than two octaves has its top notes dropped an octave to fit. Nothing
-on screen says so, on purpose: what you need off a chart is which note to play, and the name
-is still right. **Nothing on the roll is drawn dimmer or brighter than anything else**
-either — if a note looks different, it is not velocity. The roll does not show velocity at
-all.
+**A note with a small dot under it was written below the low E** — it needs a five-string to
+play as written, and the roll is showing you the octave up, which is how you get away with it
+on a four. That is the only thing the dot means, and nothing else on the roll is marked.
+
+**Nothing is drawn dimmer or brighter than anything else**, so if a note looks different it
+is not velocity. The roll does not show velocity at all.
 
 ## The colours
 
