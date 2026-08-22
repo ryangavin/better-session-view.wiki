@@ -33,6 +33,7 @@ on the canvas:
 | **every playing track** | the Live set itself, drawn and mixed. Fire a scene and it changes |
 | **pictures** | plasma, rings, sparks, a tunnel — eleven of them |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
+| **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
 | **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other looks** | any look you have made, whole, as one node |
@@ -57,12 +58,12 @@ Wire something into **out** and it draws. Every unwired inlet has a sensible ans
 half-finished graph shows you a picture rather than going black — which is the only way
 these actually get built: drop a node, look at what it did, wire the next one.
 
-**Unwired numbers are knobs on the node itself.** A `posterize` has a *levels* knob on its
-face; turn it and the picture changes. You only need a cord when the number should come from
-somewhere else — a meter, the beat, a knob you want in two places at once. Wire one in and
-the knob steps aside; unwire it and your number is still where you left it.
+**Unwired numbers sit on the node itself.** A `posterize` has a *steps* control on its face;
+turn it and the picture changes. You only need a cord when the number should come from
+somewhere else — a meter, the beat, one number you want in two places at once. Wire one in
+and the control steps aside; unwire it and your number is still where you left it.
 
-The **knob** node in *numbers* is for that last case: one number, on as many inlets as you
+The **value** node in *numbers* is for that last case: one number, on as many inlets as you
 wire it to, so turning it moves all of them together.
 
 **Out is the one node you do not add and cannot delete.** Every look arrives with exactly
@@ -71,10 +72,17 @@ Until something reaches it, the canvas says so underneath — a look with nothin
 out draws nothing, and that line is there so you can tell that apart from a look that is
 simply dark.
 
-**Changing a node's mode changes its knobs**, so any cord with nowhere to go is cut, and so
-is any number you had set on a knob the new mode does not have. A `ripple` has *waves*,
-*depth* and *speed* and a `posterize` has only *levels*; anything they have in common —
+**Changing a node's mode changes its numbers**, so any cord with nowhere to go is cut, and
+so is any number you had set on one the new mode does not have. A `ripple` has *waves*,
+*depth* and *speed* and a `posterize` has only *steps*; anything they have in common —
 `bloom` and `smear` both have a *reach* — keeps both its cord and its setting.
+
+**A `place` builds a point out of two numbers**, which is the other direction from what the
+rest of geometry does: 0 to 1 across the frame in each, a half in each for the middle. Wire
+two waves or two track meters into one and you have a spot that moves with the music. It is
+the *same* spot everywhere in the frame, though, so a picture read at a place comes out as
+one flat colour — which is exactly what you want when you are after a colour rather than a
+picture, and never what you want on its own.
 
 **A look inside a look can be moved from outside.** Wire a point into it and the whole
 nested look is read there, exactly as a picture would be, so you can fold, zoom or tile
