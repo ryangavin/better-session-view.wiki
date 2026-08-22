@@ -49,7 +49,13 @@ lists a device with its presets. Click `source` and you get a source; press the 
 it and you get the eleven pictures it can draw, each dropping one already set up. `track`
 and `look` are different: those name a track in your set and a look in your library, so they
 stay listed one by one — a `track` row drops a meter, and which of that track's numbers you
-actually want is a dropdown on the node.
+actually want is the title on the node.
+
+Every node has the same face: its picture above the frame, its mode in the title, its
+outlets at the top right, one chooser band and one line per inlet. Press the swap arrows in
+the title and the browser narrows to that kind's modes; choosing one changes the node you
+already have rather than dropping another. The chooser band is for the other question a
+mode cannot answer — which track to read, which look to draw, or what to call a value.
 
 There is a search box over the lot, and it reaches inside — type "spark", "kaleido", "sine
 wave" or a track's name and drop what comes back.
@@ -61,7 +67,12 @@ these actually get built: drop a node, look at what it did, wire the next one.
 **Unwired numbers sit on the node itself.** A `posterize` has a *steps* control on its face;
 turn it and the picture changes. You only need a cord when the number should come from
 somewhere else — a meter, the beat, one number you want in two places at once. Wire one in
-and the control steps aside; unwire it and your number is still where you left it.
+and the same row disables itself and names what is driving it; unwire it and your number is
+still where you left it. Its fill and reading keep moving with the number that arrives, at a
+display rate that does not make the whole graph redraw every frame. The room's *energy* and
+a wave's live *phase* are meters instead, because they are moving answers with nothing for
+you to drag. A `polar` radius or angle is different at every pixel, so a row driven by one
+names that outlet but shows no made-up number or fill.
 
 The **value** node in *numbers* is for that last case: one number, on as many inlets as you
 wire it to, so turning it moves all of them together.
@@ -89,6 +100,18 @@ nested look is read there, exactly as a picture would be, so you can fold, zoom 
 something you already built without opening it.
 
 Every node face shows what *that node* made, so you can read the canvas along the chain.
+
+`lens` and `polar` make two things each. Their outlet names are buttons as well as cord
+labels; the amber one is what the little picture shows, and clicking the other changes both
+that picture and what you get when you promote it. Nodes with one outlet have no extra
+choice to make.
+
+Only the pictures worth seeing are live: visible faces draw, up to ten at once, with the
+promoted node and **out** first. A face over the budget, or every face while zoomed far out,
+holds its last frame and says **paused** rather than quietly burning the GPU. The
+**live pictures** switch beside the node browser pauses them all, and the count underneath
+says how many are live out of how many are visible. That switch stays on this machine; it
+does not change the scheme or follow the file to the projector.
 
 **The picture floats over the canvas.** It is the finished look, drawn by the same renderer
 that will put it on the wall. Drag it by its title bar, stretch it by its bottom-right
