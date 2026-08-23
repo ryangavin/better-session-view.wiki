@@ -116,15 +116,15 @@ left and its presets open underneath — click `source`'s and its thirteen light
 appear; click `field`'s for the three bounded procedural ones. Each preset drops its node
 already set up.
 
-**On the right of every row is what it takes and what it gives**: `p n c → p n c`, with the
-ones that node has not got greyed out. The colours are the same blue, amber and purple the
+**Every row wears its ports the way a node does**: what it takes on the left of its name,
+what it gives at the row's right edge, with the ones that node has not got greyed out. The colours are the same blue, amber and purple the
 ports and cords wear on the canvas, so you can match a colour rather than learn a letter —
 `p` is a point, `n` a number, `c` a colour. That is the thing worth knowing before you drop
 a node: whether the cord in your hand can reach it.
 
-**You can filter by them.** The six switches under the search box wear the same three
-colours — *takes* on the left edge, *gives* on the right, the way signals enter and leave
-a node. Press the `p` under *takes* and the list narrows to nodes that
+**You can filter by them.** The six switches under the search box are the same six
+positions in the same three colours — *takes* on the left edge, *gives* on the right, the
+way the rows below wear them and the way signals enter and leave a node. Press the `p` under *takes* and the list narrows to nodes that
 accept a point; press `c` under *gives* as well and it narrows to nodes that do both. `×`
 clears it. The search box asks *what is it called*; this asks *what will connect*.
 
