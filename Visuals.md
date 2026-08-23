@@ -55,7 +55,8 @@ on the canvas:
 | | |
 |---|---|
 | **every playing track** | the Live set itself, drawn and mixed. Fire a scene and it changes |
-| **pictures** | plasma, rings, sparks, a tunnel — eleven of them |
+| **pictures** | plasma, rings, sparks, a tunnel, checker and rays — thirteen lightweight sources |
+| **field** | three bounded procedural algorithms: cells, clouds and metaballs |
 | **fractal** | one bounded iterative picture, with Mandelbrot and Julia modes |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
@@ -80,6 +81,13 @@ fiction. A flow may blend two fractals directly, but the editor refuses to put o
 every one of their sample points. Fractals are also absent from the per-track picture chooser,
 so eight playing tracks can never turn one iterative picture into eight by accident.
 
+**`field` is the same safety rule for standard procedural algorithms.** `cells` is a
+nine-neighbour cellular-distance field, `clouds` is four fixed octaves of gradient noise,
+and `metaballs` sums four finite Gaussian fields. Each mode declares that exact work to the
+compiler. A few direct samples fit; a bloom that would multiply one past the graph budget is
+refused. Fields are not per-track pictures, so their hidden loops never multiply by the number
+of playing tracks.
+
 ## The browser: flows on top, nodes below
 
 The column down the left is **two shelves under one search box**, and the split is the
@@ -93,12 +101,20 @@ things:
 - **click the name** to open it and edit it
 - **click `⤵`** to drop it *into* the flow you already have open, as a single node
 
-Press **＋** for a new one, **fork** for a copy to take apart, **×** to delete. `⤵` is
-simply missing on any flow that would end up containing itself.
+Press **new** for a fresh one, **fork** for a copy of the open one to take apart. To
+delete a flow, hover its row and press **×** — the button turns to *sure?* and a second
+press commits, right where you clicked; the tooltip warns if the flow is placed inside
+others or pinned by songs. `⤵` is simply missing on any flow that would end up containing
+itself, and the last flow cannot be deleted.
+
+The whole column scrolls as one list; the **flows** and **nodes** headings hold at the top
+as their rows pass under. If a search or the port filter empties it, press **show
+everything** to clear both at once — Escape clears just the search box.
 
 **Nodes are below**, one per row. Click the name and you get one. Click the **▸** on the
-left and its presets open underneath — click `source`'s and the eleven pictures it can draw
-appear, each dropping one already set up.
+left and its presets open underneath — click `source`'s and its thirteen lightweight pictures
+appear; click `field`'s for the three bounded procedural ones. Each preset drops its node
+already set up.
 
 **On the right of every row is what it takes and what it gives**: `p n c → p n c`, with the
 ones that node has not got greyed out. The colours are the same blue, amber and purple the
