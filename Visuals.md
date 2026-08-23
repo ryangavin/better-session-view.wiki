@@ -56,6 +56,7 @@ on the canvas:
 |---|---|
 | **every playing track** | the Live set itself, drawn and mixed. Fire a scene and it changes |
 | **pictures** | plasma, rings, sparks, a tunnel — eleven of them |
+| **fractal** | one bounded iterative picture, with Mandelbrot and Julia modes |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
@@ -65,6 +66,19 @@ on the canvas:
 **A `lens` has two outlets, and which one you take is what it is.** Take the point and it is
 geometry — a zoom in front of a picture. Take the colour and it is an effect — the same
 picture, read through the zoom. That is why kaleidoscoping the Live set is one node.
+
+**`fractal` is one node with two modes: `mandelbrot` and `julia`.** Both take a point and
+energy and give back a colour. Turn *zoom* to move down a bounded logarithmic range, *turn*
+to rotate the plane and *detail* to choose between 8 and 32 orbit steps. Julia adds *shape*,
+which moves through its family of connected forms. The beat moves the colour rather than
+adding calculations, so the picture remains musical at the same rendering cost.
+
+The limits are part of the node rather than suggested settings: there is no supersampling,
+the orbit cannot exceed 32 steps and zoom stops before WebGL floating-point precision becomes
+fiction. A flow may blend two fractals directly, but the editor refuses to put one underneath
+`bloom`, `smear`, `edge` or `shift`, because those effects would evaluate the whole orbit at
+every one of their sample points. Fractals are also absent from the per-track picture chooser,
+so eight playing tracks can never turn one iterative picture into eight by accident.
 
 ## The browser: flows on top, nodes below
 
