@@ -164,8 +164,8 @@ Starting Live's transport sets the one, so a set that stops between songs re-pha
 for free; press `1` for a set that never stops. Neither changes what is on screen — only
 when the next change happens.
 
-Ten looks come with it, and they are deliberately unlike each other because the fastest way
-to learn the canvas is to take one apart. Since the wheel turns through everything by
+Thirteen looks come with it, and they are deliberately unlike each other because the fastest
+way to learn the canvas is to take one apart. Since the wheel turns through everything by
 default, they are also the show you get before you have made anything:
 
 | | |
@@ -180,9 +180,17 @@ default, they are also the show you get before you have made anything:
 | **Outline** | your set as a diagram — the outlines kept, the fill thrown away |
 | **Poster** | flat bands of colour, with the shade set by the key the song is in |
 | **Glitch** | rows thrown sideways, blocked, channel-split and inverted on the beat |
+| **Lava** | slow blobs drifting and merging in a lamp, on nobody's clock — the room only fattens them |
+| **Storm** | a dark sky that cracks: forked light on a strike that is never the same size twice |
+| **The lot** | three of the others at once — **Water** as the wash, **Vortex** folded into a window over it, and your set's outlines on top |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
+
+**The lot** is the one to open if you want to know what the canvas can do: the three looks in
+it are three nodes, wired like any other picture. Anything you make can go inside another
+look the same way. It is also the heaviest thing here — if a machine struggles anywhere, it
+will struggle there first.
 
 They are all built to move whether or not Ableton is running, so what you see at a desk is
 what you will see on the wall with the room quiet.
