@@ -1,6 +1,6 @@
 # User manual
 
-Better Session View is a session manager for large Ableton Live sets. It gives you a
+open[flow] is a session manager for large Ableton Live sets. It gives you a
 real UI for the work Live's own grid makes slow: naming and coloring clips and scenes
 across a hundred-song set, tagging what each scene is *for*, and pushing the running
 order around before you commit to it.

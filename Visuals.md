@@ -1,6 +1,6 @@
 # visual[flow]
 
-A VJ rig that reads your set. It runs beside Better Session View rather than inside it —
+A VJ rig that reads your set. It runs beside open[flow] rather than inside it —
 its own window, its own machine if you want one — and draws generated visuals that follow
 the song, the section and the tracks you are playing.
 

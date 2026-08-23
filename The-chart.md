@@ -3,7 +3,7 @@
 A page for everyone else in the band. It shows the song you are playing, what key it is in,
 the tempo with a button either side to nudge it, and how far round every playing loop is.
 
-It is meant for a phone on a music stand. Nobody needs Better Session View open, or Live, or
+It is meant for a phone on a music stand. Nobody needs open[flow] open, or Live, or
 anything installed: they type an address once and add it to their home screen.
 
 The problem it solves is the one that shows up when you drop a new song into a jam. You know
@@ -106,7 +106,7 @@ rehearsal room or venue wifi rather than an open one. The worst someone could do
 your tempo, and you would see it happening on every other phone in the room.
 
 If you would rather nobody could reach it at all, start it with
-`BSV_CHART_HOST=127.0.0.1 npm run dev:chart` and it stays on your own machine.
+`OPENFLOW_CHART_HOST=127.0.0.1 npm run dev:chart` and it stays on your own machine.
 
 ## If it says something other than the song
 
