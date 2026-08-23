@@ -1,8 +1,10 @@
-# Visuals
+# visual[flow]
 
 A VJ rig that reads your set. It runs beside Better Session View rather than inside it —
 its own window, its own machine if you want one — and draws generated visuals that follow
 the song, the section and the tracks you are playing.
+
+It is the visuals half of **open[flow]**, the name for this whole set of tools.
 
 There is no second transport and no second launcher. **A Live track is a layer and a Live
 scene is a column**, so firing a scene fires a column of visuals because it *is* firing one.
@@ -19,7 +21,7 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 | `e` | the console, over the picture |
 | `i` | the status panel |
 | `k` | line the projector up |
-| `l` | turn to the next look without changing the colourway |
+| `l` | turn to the next flow without changing the colourway |
 | `1` | "here is the one" — re-phase the rotation, without changing the picture |
 
 It does **not** need Ableton to be running. That matters more than it sounds — see below.
@@ -44,9 +46,9 @@ handles are in this window and the grid is on the projector, so you line it up l
 thing you are lining up. Brightness is on the same bar. Both stay on this machine, because
 they describe this projector in this room and would be wrong anywhere else.
 
-## A look is a graph
+## A flow is a graph
 
-Everything you can put on screen is a **look**, and a look is a canvas of nodes wired
+Everything you can put on screen is a **flow**, and a flow is a canvas of nodes wired
 together. One output — the picture — and everything that feeds it is something you dropped
 on the canvas:
 
@@ -58,29 +60,52 @@ on the canvas:
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
 | **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
-| **other looks** | any look you have made, whole, as one node |
+| **other flows** | any flow you have made, whole, as one node |
 
 **A `lens` has two outlets, and which one you take is what it is.** Take the point and it is
 geometry — a zoom in front of a picture. Take the colour and it is an effect — the same
 picture, read through the zoom. That is why kaleidoscoping the Live set is one node.
 
-Press **+ look** and you get a working one to take apart.
+## The browser: flows on top, nodes below
 
-**The browser down the left lists the nodes, with presets under them** — the way Ableton
-lists a device with its presets. Click `source` and you get a source; press the `+11` beside
-it and you get the eleven pictures it can draw, each dropping one already set up. `track`
-and `look` are different: those name a track in your set and a look in your library, so they
-stay listed one by one — a `track` row drops a meter, and which of that track's numbers you
+The column down the left is **two shelves under one search box**, and the split is the
+difference between the two things you can drop.
+
+**Flows are on top**, one row each, marked `◈` and saying what is inside them — *9 nodes ·
+reads the set*. That count is the whole point: a `source` has no answer to "how many nodes",
+so a row saying `9 nodes` can never be mistaken for a plain picture. Each row does two
+things:
+
+- **click the name** to open it and edit it
+- **click `⤵`** to drop it *into* the flow you already have open, as a single node
+
+Press **＋** for a new one, **fork** for a copy to take apart, **×** to delete. `⤵` is
+simply missing on any flow that would end up containing itself.
+
+**Nodes are below**, one per row, with what each takes and gives on the right — `p → c`,
+`n → n`, `→ p`. That is the thing worth knowing before you drop one: whether the cord in
+your hand can reach it. Click `source` and you get a source; press the `+11` beside it and
+the eleven pictures it can draw open underneath, each dropping one already set up. A
+`track` row is listed one per track in your set, because a name in your set is the one thing
+in this list nobody could guess; it drops a meter, and which of that track's numbers you
 actually want is the title on the node.
+
+**Flows are not in the node list**, and that is deliberate. They used to be — every flow
+appeared down there too, in the same chip as `source` and `paint` — so a graph of sixteen
+nodes and a single shipped picture looked like the same kind of thing, and the only way to
+find out which you had was to drop it.
 
 Every node has the same face: its picture above the frame, its mode in the title, its
 outlets at the top right, one chooser band and one line per inlet. Press the swap arrows in
 the title and the browser narrows to that kind's modes; choosing one changes the node you
 already have rather than dropping another. The chooser band is for the other question a
-mode cannot answer — which track to read, which look to draw, or what to call a value.
+mode cannot answer — which track to read, which flow to draw, or what to call a value.
 
-There is a search box over the lot, and it reaches inside — type "spark", "kaleido", "sine
-wave" or a track's name and drop what comes back.
+**A flow node wears `◈` in its title**, the same mark its row has in the browser, so you can
+always tell "a whole flow, in here" from an ordinary node at a glance.
+
+**The search box reaches both shelves and reaches inside them** — type "spark", "kaleido",
+"sine wave", a track's name or a flow's name, and drop what comes back.
 
 Wire something into **out** and it draws. Every unwired inlet has a sensible answer, so a
 half-finished graph shows you a picture rather than going black — which is the only way
@@ -99,10 +124,10 @@ names that outlet but shows no made-up number or fill.
 The **value** node in *numbers* is for that last case: one number, on as many inlets as you
 wire it to, so turning it moves all of them together.
 
-**Out is the one node you do not add and cannot delete.** Every look arrives with exactly
-one; move it wherever you like, but it is what leaves and a look without one is not a look.
-Until something reaches it, the canvas says so underneath — a look with nothing wired to
-out draws nothing, and that line is there so you can tell that apart from a look that is
+**Out is the one node you do not add and cannot delete.** Every flow arrives with exactly
+one; move it wherever you like, but it is what leaves and a flow without one is not a flow.
+Until something reaches it, the canvas says so underneath — a flow with nothing wired to
+out draws nothing, and that line is there so you can tell that apart from a flow that is
 simply dark.
 
 **Changing a node's mode changes its numbers**, so any cord with nowhere to go is cut, and
@@ -117,8 +142,12 @@ the *same* spot everywhere in the frame, though, so a picture read at a place co
 one flat colour — which is exactly what you want when you are after a colour rather than a
 picture, and never what you want on its own.
 
-**A look inside a look can be moved from outside.** Wire a point into it and the whole
-nested look is read there, exactly as a picture would be, so you can fold, zoom or tile
+**Press `⤢` on a flow node to open it.** The flow it draws opens on the canvas and a trail
+across the top shows how you got there — click back along it to come up again. Until now the
+only way in was to find the flow's name again in the sidebar.
+
+**A flow inside a flow can be moved from outside.** Wire a point into it and the whole
+nested flow is read there, exactly as a picture would be, so you can fold, zoom or tile
 something you already built without opening it.
 
 Every node face shows what *that node* made, so you can read the canvas along the chain.
@@ -135,15 +164,15 @@ holds its last frame and says **paused** rather than quietly burning the GPU. Th
 says how many are live out of how many are visible. That switch stays on this machine; it
 does not change the scheme or follow the file to the projector.
 
-**The picture floats over the canvas.** It is the finished look, drawn by the same renderer
+**The picture floats over the canvas.** It is the finished flow, drawn by the same renderer
 that will put it on the wall. Drag it by its title bar, stretch it by its bottom-right
 corner, and park it wherever the graph is empty — it stays where you left it, on this
 machine, next time you open the console.
 
 **Click any node's little picture and it takes over the big one.** That is how you actually
 see what a node is doing without rewiring anything: click `plasma`, look at it full size,
-click **whole look** in the title bar to go back. The title bar names the node and turns
-amber while you are on one, so you can always tell a node from the finished look.
+click **whole flow** in the title bar to go back. The title bar names the node and turns
+amber while you are on one, so you can always tell a node from the finished flow.
 
 Nodes that carry a *number* or a *point* have no picture of their own, so what you get is a
 drawing of the signal — a number as brightness, a point as a plasma read through it. The
@@ -151,13 +180,13 @@ title bar says so when that is what you are looking at.
 
 ## It plays itself
 
-You do not have to bind anything. The rig turns through every look and every colourway you
-have made, on musical time — by default a new look every 8 bars and a new palette every 16,
+You do not have to bind anything. The rig turns through every flow and every colourway you
+have made, on musical time — by default a new flow every 8 bars and a new palette every 16,
 plus a change whenever somebody launches a single clip out of band.
 
 That means a set it has never seen still gets a show. Open **set** to change how often it
-turns, or to narrow which looks and colourways it turns through. Press `l` at any time to
-turn the look once by hand; the projector and console move together, and the colourway stays
+turns, or to narrow which flows and colourways it turns through. Press `l` at any time to
+turn the flow once by hand; the projector and console move together, and the colourway stays
 where it is.
 
 **Those bars are counted from "the one"**, and the rig has to be told where that is. Link's
@@ -167,7 +196,7 @@ Starting Live's transport sets the one, so a set that stops between songs re-pha
 for free; press `1` for a set that never stops. Neither changes what is on screen — only
 when the next change happens.
 
-Twelve looks come with it, and they are deliberately unlike each other because the fastest
+Twelve flows come with it, and they are deliberately unlike each other because the fastest
 way to learn the canvas is to take one apart. Since the wheel turns through everything by
 default, they are also the show you get before you have made anything:
 
@@ -189,9 +218,9 @@ default, they are also the show you get before you have made anything:
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The lot** is the one to open if you want to know what the canvas can do: the three looks in
+**The lot** is the one to open if you want to know what the canvas can do: the three flows in
 it are three nodes, wired like any other picture. Anything you make can go inside another
-look the same way. It is also the heaviest thing here — if a machine struggles anywhere, it
+flow the same way. It is also the heaviest thing here — if a machine struggles anywhere, it
 will struggle there first.
 
 They are all built to move whether or not Ableton is running, so what you see at a desk is
@@ -199,23 +228,23 @@ what you will see on the wall with the room quiet.
 
 **And they keep going when nothing is playing.** Between songs, with only a click running,
 every one of them still has a picture and still moves in time: the motion comes off the beat
-and the meters only add to it, and the looks that draw your set have a picture of their own
+and the meters only add to it, and the flows that draw your set have a picture of their own
 underneath for when no clip is up. There are no exceptions.
 
 ## When a song should say otherwise
 
 On the **set** page, every song in the running order has two dropdowns: a colourway and a
-look. Both say *turning* until you change them.
+flow. Both say *turning* until you change them.
 
-Pick a look and that song plays it instead of turning. Pick a colourway and it draws from
+Pick a flow and that song plays it instead of turning. Pick a colourway and it draws from
 that one. Most songs should say *turning* — an override is how you say "not this one", and
 every one you add is a thing that stops moving.
 
-## Build looks with nothing playing
+## Build flows with nothing playing
 
 The console opens on **design**, and that is the order the work goes in.
 
-Along the top is **the room** — every condition a look reacts to, faked, so you can sit
+Along the top is **the room** — every condition a flow reacts to, faked, so you can sit
 anywhere and make things with Ableton shut:
 
 | | |
@@ -223,13 +252,13 @@ anywhere and make things with Ableton shut:
 | **playing / bpm / to the top** | a clock of your own, so anything wired to the beat is in time |
 | **energy** | how hard the room is going |
 | **section** | intro, chorus, jam — your set's own `[ROLE]` names when it is connected |
-| **colourway** | which palette the look draws from |
-| **key** | the song's musical key, for a look that moves with it |
+| **colourway** | which palette the flow draws from |
+| **key** | the song's musical key, for a flow that moves with it |
 
-Turn the section to a chorus and the look behaves as it will in a chorus. Nothing has to be
+Turn the section to a chorus and the flow behaves as it will in a chorus. Nothing has to be
 playing, and you do not have to wait for a rehearsal to reach one.
 
-With no set connected it also draws stand-in tracks, so a look built on *every playing track*
+With no set connected it also draws stand-in tracks, so a flow built on *every playing track*
 still shows you something.
 
 **Follow the room** switches the lot off and draws the real show instead — its beat, its
@@ -237,13 +266,13 @@ energy, its section, its colourway and its key — once there is a bridge to rea
 
 | | |
 |---|---|
-| **design** | make looks: a canvas, your library, and every node there is |
-| **set** | how often it turns, which looks it turns through, and the songs that say otherwise |
+| **design** | make flows: a canvas, your library, and every node there is |
+| **set** | how often it turns, which flows it turns through, and the songs that say otherwise |
 
 ## Rolling a show
 
 **roll** on the set page deals a fresh library from a seed: four new colourways and four
-freshly wired looks. Write the seed down and you can get that library back later; *undo roll*
+freshly wired flows. Write the seed down and you can get that library back later; *undo roll*
 covers the one you just did.
 
 Every rolled colourway is **five colours in one harmony**: two of them loud, one a light tint
@@ -253,7 +282,7 @@ the same setting are not the same brightness and it is always the blues that van
 cheap lamp.
 
 The three chips beside the button choose how much of it lands. Turn `colours` off and a roll
-keeps the palette you settled on and re-deals the looks. A look **you** built by hand is never
+keeps the palette you settled on and re-deals the flows. A flow **you** built by hand is never
 touched — only the ones a previous roll wired get cleared.
 
 ## Where the settings live
