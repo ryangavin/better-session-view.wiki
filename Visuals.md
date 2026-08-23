@@ -58,6 +58,7 @@ on the canvas:
 | **pictures** | plasma, rings, sparks, a tunnel, checker and rays — thirteen lightweight sources |
 | **field** | three bounded procedural algorithms: cells, clouds and metaballs |
 | **fractal** | one bounded iterative picture, with Mandelbrot and Julia modes |
+| **light** | four 2D lights: a lamp, a spotlight beam, sun shafts and water caustics |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
@@ -80,6 +81,18 @@ fiction. A flow may blend two fractals directly, but the editor refuses to put o
 `bloom`, `smear`, `edge` or `shift`, because those effects would evaluate the whole orbit at
 every one of their sample points. Fractals are also absent from the per-track picture chooser,
 so eight playing tracks can never turn one iterative picture into eight by accident.
+
+**`light` hangs a light in the frame.** `lamp` is a soft point of light — a hot core over
+a halo that dies away square, with *carry* for how far it throws and *soft* for how much is
+core. `beam` is a stage spotlight: *aim* swings it about straight down, *spread* opens the
+cone, and dust drifts through it. `shafts` fans crepuscular rays down from a hanging point,
+with *blades* for how many streaks and *haze* for how far they carry. `caustics` is sunlight
+through water — *weave* tightens the pattern, *glint* sharpens the flashes where its two
+drifting layers cross. The lamp, beam and shafts hang where their `from` inlet says, so a
+`place` node moves the light around the frame; energy drives only brightness, and the drift
+is deliberately in seconds rather than beats — haze and water do not dance in tempo. Like
+fields and fractals, each mode's fixed cost is declared to the compiler and lights are never
+offered as per-track pictures.
 
 **`field` is the same safety rule for standard procedural algorithms.** `cells` is a
 nine-neighbour cellular-distance field, `clouds` is four fixed octaves of gradient noise,
