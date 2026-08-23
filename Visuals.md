@@ -164,13 +164,12 @@ Starting Live's transport sets the one, so a set that stops between songs re-pha
 for free; press `1` for a set that never stops. Neither changes what is on screen — only
 when the next change happens.
 
-Thirteen looks come with it, and they are deliberately unlike each other because the fastest
+Twelve looks come with it, and they are deliberately unlike each other because the fastest
 way to learn the canvas is to take one apart. Since the wheel turns through everything by
 default, they are also the show you get before you have made anything:
 
 | | |
 |---|---|
-| **The set** | one node. Your Live set, drawn |
 | **Folded** | the set and a ring of its own, read through a swirl that sways once a bar, then kaleidoscoped |
 | **Deep** | a tunnel with the set screened into it, wobbling with how loud the room is |
 | **Weather** | no set at all — a glowing disc coloured by the angle around it, under a drifting grain |
@@ -198,8 +197,7 @@ what you will see on the wall with the room quiet.
 **And they keep going when nothing is playing.** Between songs, with only a click running,
 every one of them still has a picture and still moves in time: the motion comes off the beat
 and the meters only add to it, and the looks that draw your set have a picture of their own
-underneath for when no clip is up. The one exception is **The set**, which is a single node
-and draws exactly what is playing — nothing, when nothing is.
+underneath for when no clip is up. There are no exceptions.
 
 ## When a song should say otherwise
 
