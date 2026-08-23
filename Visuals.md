@@ -83,10 +83,11 @@ so eight playing tracks can never turn one iterative picture into eight by accid
 
 **`field` is the same safety rule for standard procedural algorithms.** `cells` is a
 nine-neighbour cellular-distance field, `clouds` is four fixed octaves of gradient noise,
-and `metaballs` sums four finite Gaussian fields. Each mode declares that exact work to the
-compiler. A few direct samples fit; a bloom that would multiply one past the graph budget is
-refused. Fields are not per-track pictures, so their hidden loops never multiply by the number
-of playing tracks.
+and `metaballs` sums between two and seven finite Gaussian fields. Turn `balls` for the colony
+size and `apart` to move their differently sized and directed orbits from one fused shape into
+separate blobs. Each mode declares its maximum work to the compiler: all seven metaballs under
+a nine-tap bloom cost 63 of the graph's 64 units and still fit. Fields are not per-track
+pictures, so their hidden loops never multiply by the number of playing tracks.
 
 ## The browser: flows on top, nodes below
 
