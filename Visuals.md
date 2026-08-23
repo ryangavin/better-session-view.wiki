@@ -122,8 +122,9 @@ ports and cords wear on the canvas, so you can match a colour rather than learn 
 `p` is a point, `n` a number, `c` a colour. That is the thing worth knowing before you drop
 a node: whether the cord in your hand can reach it.
 
-**You can filter by them.** The six switches under the search box are the same six positions
-in the same three colours. Press the `p` under *takes* and the list narrows to nodes that
+**You can filter by them.** The six switches under the search box wear the same three
+colours — *takes* on the left edge, *gives* on the right, the way signals enter and leave
+a node. Press the `p` under *takes* and the list narrows to nodes that
 accept a point; press `c` under *gives* as well and it narrows to nodes that do both. `×`
 clears it. The search box asks *what is it called*; this asks *what will connect*.
 
