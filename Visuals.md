@@ -171,14 +171,14 @@ default, they are also the show you get before you have made anything:
 | | |
 |---|---|
 | **The set** | one node. Your Live set, drawn |
-| **Folded** | the set read through a swirl that sways once a bar, then kaleidoscoped |
+| **Folded** | the set and a ring of its own, read through a swirl that sways once a bar, then kaleidoscoped |
 | **Deep** | a tunnel with the set screened into it, wobbling with how loud the room is |
 | **Weather** | no set at all — a glowing disc coloured by the angle around it, under a drifting grain |
 | **Water** | a surface that bends what you see through it, drifting on its own slow time |
 | **Vortex** | a spiral that punches inward on every beat |
 | **Gateway** | a corridor folded into wedges with rings coming up it, mirrored |
-| **Outline** | your set as a diagram — the outlines kept, the fill thrown away |
-| **Poster** | flat bands of colour, with the shade set by the key the song is in |
+| **Outline** | your set as a diagram — the outlines kept, the fill thrown away, over a grid that always has edges |
+| **Poster** | flat bands of colour over a slow wash, with the shade set by the key the song is in |
 | **Glitch** | rows thrown sideways, blocked, channel-split and inverted on the beat |
 | **Lava** | slow blobs drifting and merging in a lamp, on nobody's clock — the room only fattens them |
 | **Storm** | a dark sky that cracks: forked light on a strike that is never the same size twice |
@@ -194,6 +194,12 @@ will struggle there first.
 
 They are all built to move whether or not Ableton is running, so what you see at a desk is
 what you will see on the wall with the room quiet.
+
+**And they keep going when nothing is playing.** Between songs, with only a click running,
+every one of them still has a picture and still moves in time: the motion comes off the beat
+and the meters only add to it, and the looks that draw your set have a picture of their own
+underneath for when no clip is up. The one exception is **The set**, which is a single node
+and draws exactly what is playing — nothing, when nothing is.
 
 ## When a song should say otherwise
 
@@ -238,6 +244,12 @@ energy, its section, its colourway and its key — once there is a bridge to rea
 **roll** on the set page deals a fresh library from a seed: four new colourways and four
 freshly wired looks. Write the seed down and you can get that library back later; *undo roll*
 covers the one you just did.
+
+Every rolled colourway is **five colours in one harmony**: two of them loud, one a light tint
+to read edges against, and always something across the wheel from the base so a wall is never
+one colour with a gel on it. Lightness is evened out by hue, because a blue and a yellow at
+the same setting are not the same brightness and it is always the blues that vanish on a
+cheap lamp.
 
 The three chips beside the button choose how much of it lands. Turn `colours` off and a roll
 keeps the palette you settled on and re-deals the looks. A look **you** built by hand is never
