@@ -13,14 +13,35 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 
 | | |
 |---|---|
-| `http://localhost:17900` | the renderer — this is what goes to the projector |
-| `f` | fullscreen it |
+| `http://localhost:17900` | the rig — the picture, and everything you use to build one |
+| `w` | send the picture to the projector |
+| `f` | fullscreen this window |
 | `e` | the console, over the picture |
 | `i` | the status panel |
 | `k` | line the projector up |
 | `1` | "here is the one" — re-phase the rotation, without changing the picture |
 
 It does **not** need Ableton to be running. That matters more than it sounds — see below.
+
+## Getting it on the projector
+
+Press **`w`**. A window with no tabs and no address bar opens on the projector, fullscreen,
+and you never touch it again — the browser you were working in stays exactly as it was, with
+the panel, the console and the picture still in it.
+
+The first `w` after installing Chrome asks permission to see your displays, and that press is
+spent on the question; press it again and the window opens. After that it is one press, and it
+goes back to the display you used last. The status panel (`i`) shows which one, with a **close**
+beside it.
+
+Plug the projector in after starting the rig and it appears in the panel on its own. If you
+have only one screen, or you say no to the permission, `w` still opens the window — you just
+place it yourself.
+
+Then press **`k`** and drag the four corners until the grid is square **on the wall**. The
+handles are in this window and the grid is on the projector, so you line it up looking at the
+thing you are lining up. Brightness is on the same bar. Both stay on this machine, because
+they describe this projector in this room and would be wrong anywhere else.
 
 ## A look is a graph
 
@@ -224,6 +245,10 @@ the rig always draws something.
 
 **Nothing on screen.** Check the status panel with `i`. It says whether the server is up,
 whether the bridge is connected, and whether it has a clock.
+
+**Nothing on the projector.** Check the status panel with `i` — if `wall` offers a **send**
+button, the window is not open. If the browser blocked it, allow pop-ups for the page and press
+`w` again. A window that opened but did not fill the screen fills it when you click on it.
 
 **It says "no bridge".** The Max device is not running, or Live is not open. The designer
 still works without it — it draws stand-in tracks so you can keep building.
