@@ -96,13 +96,26 @@ things:
 Press **＋** for a new one, **fork** for a copy to take apart, **×** to delete. `⤵` is
 simply missing on any flow that would end up containing itself.
 
-**Nodes are below**, one per row, with what each takes and gives on the right — `p → c`,
-`n → n`, `→ p`. That is the thing worth knowing before you drop one: whether the cord in
-your hand can reach it. Click `source` and you get a source; press the `+11` beside it and
-the eleven pictures it can draw open underneath, each dropping one already set up. A
-`track` row is listed one per track in your set, because a name in your set is the one thing
-in this list nobody could guess; it drops a meter, and which of that track's numbers you
-actually want is the title on the node.
+**Nodes are below**, one per row. Click the name and you get one. Click the **▸** on the
+left and its presets open underneath — click `source`'s and the eleven pictures it can draw
+appear, each dropping one already set up.
+
+**On the right of every row is what it takes and what it gives**: `p n c → p n c`, with the
+ones that node has not got greyed out. The colours are the same blue, amber and purple the
+ports and cords wear on the canvas, so you can match a colour rather than learn a letter —
+`p` is a point, `n` a number, `c` a colour. That is the thing worth knowing before you drop
+a node: whether the cord in your hand can reach it.
+
+**You can filter by them.** The six switches under the search box are the same six positions
+in the same three colours. Press the `p` under *takes* and the list narrows to nodes that
+accept a point; press `c` under *gives* as well and it narrows to nodes that do both. `×`
+clears it. The search box asks *what is it called*; this asks *what will connect*.
+
+**There is one `track` row**, and you choose which track on the node itself. Its list puts
+your **groups first**, then individual tracks. A group is usually what you want — if you
+have five kick tracks inside a `DRUMS` group, the group's meter is the one number worth
+driving a picture from — but every track is there too, so you can take the one snare if
+that is what you meant.
 
 **Flows are not in the node list**, and that is deliberate. They used to be — every flow
 appeared down there too, in the same chip as `source` and `paint` — so a graph of sixteen
