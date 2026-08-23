@@ -264,6 +264,30 @@ still shows you something.
 **Follow the room** switches the lot off and draws the real show instead — its beat, its
 energy, its section, its colourway and its key — once there is a bridge to read one from.
 
+### Let an agent build a flow
+
+visual[flow] includes a local MCP server for an agent that can speak Model Context Protocol.
+From the main repository folder, run:
+
+```sh
+npm --prefix visuals run mcp
+```
+
+Point the agent's MCP configuration at that command. The server lets it read every real node,
+mode, inlet and outlet; inspect existing flows; validate a complete draft; and save one flow to
+`visuals/scheme.json`. The running visuals app follows that file, so an agent-authored flow
+appears in the design library like one made on the canvas.
+
+The save tool requires the revision returned when the agent read the library. If you change a
+flow in the app while the agent is working, its stale write is refused rather than overwriting
+your edit. It also refuses unknown ports, mismatched cord types, graph loops, recursive flows,
+missing output nodes and graphs beyond the renderer's limits.
+
+The same server can review a proposal for a **new node**, including every port and mode
+description and whether it belongs as a mode of something already there. A node is program code,
+not scheme data, so that review returns the implementation and test work; it does not silently
+install a node into a running show.
+
 | | |
 |---|---|
 | **design** | make flows: a canvas, your library, and every node there is |
