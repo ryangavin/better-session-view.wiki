@@ -19,6 +19,7 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 | `e` | the console, over the picture |
 | `i` | the status panel |
 | `k` | line the projector up |
+| `l` | turn to the next look without changing the colourway |
 | `1` | "here is the one" — re-phase the rotation, without changing the picture |
 
 It does **not** need Ableton to be running. That matters more than it sounds — see below.
@@ -155,7 +156,9 @@ have made, on musical time — by default a new look every 8 bars and a new pale
 plus a change whenever somebody launches a single clip out of band.
 
 That means a set it has never seen still gets a show. Open **set** to change how often it
-turns, or to narrow which looks and colourways it turns through.
+turns, or to narrow which looks and colourways it turns through. Press `l` at any time to
+turn the look once by hand; the projector and console move together, and the colourway stays
+where it is.
 
 **Those bars are counted from "the one"**, and the rig has to be told where that is. Link's
 beat started whenever the first machine in the building opened, so left to itself an 8-bar
