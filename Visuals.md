@@ -374,6 +374,7 @@ install a node into a running show.
 |---|---|
 | **design** | make flows: a canvas, your library, and every node there is |
 | **set** | how often it turns, which flows it turns through, and the songs that say otherwise |
+| **review** | judge generated flows one at a time, and keep the judgments |
 
 ## Rolling a show
 
@@ -390,6 +391,46 @@ cheap lamp.
 The three chips beside the button choose how much of it lands. Turn `colours` off and a roll
 keeps the palette you settled on and re-deals the flows. A flow **you** built by hand is never
 touched — only the ones a previous roll wired get cleared.
+
+## Judging what gets dealt
+
+The console's third view, **review**, shows you one freshly dealt flow at a time and asks
+what you think of it. It is how the rig learns your taste without you configuring anything:
+every judgment is kept, and over time they become the evidence for making the dealer better.
+
+The candidate plays big, through the same renderer the wall uses, under an invented room —
+its own tempo, energy, section, key and palette, dealt with the candidate so the same one can
+be staged again later. Ableton does not need to be running. Give it time to move; restart it
+from the top of the bar with `↺`; change the room's dials, or press **another room**, before
+you decide — whatever room is actually on screen is what the judgment records.
+
+A review is a score with an account of itself:
+
+| score | it means |
+|---|---|
+| 1 | no useful idea here |
+| 2 | an idea, but not a flow to keep |
+| 3 | interesting enough to develop |
+| 4 | belongs in the library |
+| 5 | exceptional; preserve this |
+
+Then say why, in tags: what kind of thing it is (character, motion, how it sits against the
+set), how the frame reads, where it would be useful, and the reasons behind the score — each
+reason marked as having helped (`+`) or hurt (`−`). The submit button stays quiet until the
+review can explain itself: every review needs at least two descriptive tags, a 4 or 5 needs a
+reason that helped and an intended use, a 1 or 2 needs a reason it failed. A note is always
+optional.
+
+**Skip** means "I did not judge this" — it is never recorded as a low score, and the next
+candidate follows either way.
+
+**Promote to library** copies the candidate into your open scheme, exactly like a flow you
+built: the scheme goes dirty and the ordinary save writes it. The judgment stays behind in
+the lab either way.
+
+The judgments live in `~/.openflow/visuals/lab.sqlite3`, beside your schemes and apart from
+them — reviews survive restarts, scheme switches and everything else. Nothing is generated
+in the background: candidates are dealt only while the review view is open and asking.
 
 ## Where the settings live
 
