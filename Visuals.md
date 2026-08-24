@@ -382,6 +382,13 @@ install a node into a running show.
 freshly wired flows. Write the seed down and you can get that library back later; *undo roll*
 covers the one you just did.
 
+A dealt flow is one of **five shapes**, so a library stops rhyming with itself: a classic
+chain (a picture, moved about, then worked on), a fractal or procedural field carrying the
+frame, a light hung at a spot that wanders with the music, a bloom-or-smear finish over a
+simpler chain, and a flow whose colour turns with the key of the song that is playing. The
+deal never wires what a machine might not have — no video files, no nested flows — and it
+budgets itself, so a dealt flow always draws.
+
 Every rolled colourway is **five colours in one harmony**: two of them loud, one a light tint
 to read edges against, and always something across the wheel from the base so a wall is never
 one colour with a gel on it. Lightness is evened out by hue, because a blue and a yellow at
