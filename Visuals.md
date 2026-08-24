@@ -333,7 +333,7 @@ npm --prefix visuals run mcp
 
 Point the agent's MCP configuration at that command. The server lets it read every real node,
 mode, inlet and outlet; inspect existing flows; validate a complete draft; and save one flow to
-`visuals/scheme.json`. The running visuals app follows that file, so an agent-authored flow
+`~/.openflow/visuals/scheme.json`. The running visuals app follows that file, so an agent-authored flow
 appears in the design library like one made on the canvas.
 
 The save tool requires the revision returned when the agent read the library. If you change a
@@ -369,9 +369,11 @@ touched — only the ones a previous roll wired get cleared.
 
 ## Where the settings live
 
-In `visuals/scheme.json`, next to the app. It is plain text, so a night of tuning is
-something you can read back, diff and keep. Delete it and the built-in show takes over —
-the rig always draws something.
+In `~/.openflow/visuals/scheme.json`, in your home directory. It is plain text, so a night
+of tuning is something you can read back, diff and keep. Delete it and the built-in show
+takes over — the rig always draws something. An older install that kept the file at
+`visuals/scheme.json` inside the repository is picked up automatically: the first start
+copies it into place, and the old file is left where it was.
 
 ## When it goes wrong
 
