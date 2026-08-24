@@ -59,6 +59,7 @@ on the canvas:
 | **field** | three bounded procedural algorithms: cells, clouds and metaballs |
 | **fractal** | one bounded iterative picture, with Mandelbrot and Julia modes |
 | **light** | four 2D lights: a lamp, a spotlight beam, sun shafts and water caustics |
+| **image** | a still from the rig's media folder, framed to cover or contain |
 | **video** | a muted file from the rig's media folder, looping or playing once |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
@@ -104,6 +105,20 @@ maximum work to the compiler: all seven metaballs under a nine-tap bloom cost 63
 64 units and still fit. Fields are not per-track pictures, so their hidden loops never multiply
 by the number of playing tracks.
 
+**`image` keeps a still on the GPU without uploading it every frame.** Put `.png`, `.jpg`,
+`.jpeg`, `.webp`, or `.avif` files under `~/.openflow/visuals/media/`; set
+`OPENFLOW_VISUALS_MEDIA` before starting the visuals server to use another folder. Drop an
+image node and choose `cover` to fill the frame with an aspect-correct crop, or `contain` to
+show the complete image with transparent space around it. That transparency means contain
+composes cleanly over another picture.
+
+Only images that reach `out` reserve textures, and one flattened flow may reach at most four.
+A selected still is fetched, decoded, and uploaded once, then held until the flow or selection
+changes. Images larger than the GPU budget are resized before upload to a longest edge of 4096
+pixels or the GPU's lower limit. Parked nodes cost nothing. The tiny node-face preview leaves
+images transparent so its one shared WebGL context does not swap textures among every face;
+click the face and the large bench renders the real image.
+
 **`video` plays a file from disk without putting decoding in the render loop.** Put `.mp4`,
 `.m4v`, `.mov`, `.webm`, `.ogv`, or `.ogg` files under
 `~/.openflow/visuals/media/`; set `OPENFLOW_VISUALS_MEDIA` before starting the visuals server
@@ -113,7 +128,9 @@ the middle to double speed, and can be driven by any number node. Embedded audio
 muted.
 
 The saved scheme carries only the file's relative path, so copy the same media folder to a
-second visuals machine. Files never load from arbitrary absolute paths or through symlinks.
+second visuals machine. Image and video selectors only show their own supported formats. GIF
+and SVG are deliberately absent: an animated GIF is not a still, and SVG can name external
+resources. Files never load from arbitrary absolute paths or through symlinks.
 Only video nodes that actually reach `out` start decoders, and one flattened flow may reach
 at most two; parked video nodes cost nothing. A missing or unsupported file draws transparent
 and puts the decoder error in the status panel instead of taking the flow down.
@@ -174,7 +191,7 @@ Every node has the same face: its picture above the frame, its mode in the title
 outlets at the top right, one chooser band and one line per inlet. Press the swap arrows in
 the title and the browser narrows to that kind's modes; choosing one changes the node you
 already have rather than dropping another. The chooser band is for the other question a
-mode cannot answer — which track to read, which flow to draw, which video file to play, or
+mode cannot answer — which track to read, which flow to draw, which media file to use, or
 what to call a value.
 
 **A flow node wears `◈` in its title**, the same mark its row has in the browser, so you can
