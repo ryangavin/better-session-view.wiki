@@ -59,6 +59,7 @@ on the canvas:
 | **field** | three bounded procedural algorithms: cells, clouds and metaballs |
 | **fractal** | one bounded iterative picture, with Mandelbrot and Julia modes |
 | **light** | four 2D lights: a lamp, a spotlight beam, sun shafts and water caustics |
+| **video** | a muted file from the rig's media folder, looping or playing once |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
@@ -102,6 +103,22 @@ ring at the far end; all seven bodies are visibly separate at maximum. Each mode
 maximum work to the compiler: all seven metaballs under a nine-tap bloom cost 63 of the graph's
 64 units and still fit. Fields are not per-track pictures, so their hidden loops never multiply
 by the number of playing tracks.
+
+**`video` plays a file from disk without putting decoding in the render loop.** Put `.mp4`,
+`.m4v`, `.mov`, `.webm`, `.ogv`, or `.ogg` files under
+`~/.openflow/visuals/media/`; set `OPENFLOW_VISUALS_MEDIA` before starting the visuals server
+to use another folder. Drop a video node, pick the file on its face, and choose `loop` or
+`once`. Once holds the final frame. The *pace* inlet runs from half speed through normal at
+the middle to double speed, and can be driven by any number node. Embedded audio is always
+muted.
+
+The saved scheme carries only the file's relative path, so copy the same media folder to a
+second visuals machine. Files never load from arbitrary absolute paths or through symlinks.
+Only video nodes that actually reach `out` start decoders, and one flattened flow may reach
+at most two; parked video nodes cost nothing. A missing or unsupported file draws transparent
+and puts the decoder error in the status panel instead of taking the flow down.
+The tiny picture on a node face leaves video transparent so ten live thumbnails cannot start
+ten decoders; click it and the large bench plays the real frame.
 
 ## The browser: flows on top, nodes below
 
@@ -157,7 +174,8 @@ Every node has the same face: its picture above the frame, its mode in the title
 outlets at the top right, one chooser band and one line per inlet. Press the swap arrows in
 the title and the browser narrows to that kind's modes; choosing one changes the node you
 already have rather than dropping another. The chooser band is for the other question a
-mode cannot answer — which track to read, which flow to draw, or what to call a value.
+mode cannot answer — which track to read, which flow to draw, which video file to play, or
+what to call a value.
 
 **A flow node wears `◈` in its title**, the same mark its row has in the browser, so you can
 always tell "a whole flow, in here" from an ordinary node at a glance.
