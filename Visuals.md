@@ -304,9 +304,8 @@ The console opens on **design**, and that is the order the work goes in. It has 
 the view and open scheme, the flow's path and editable name, then its preview clock. There are
 no library counts competing with the things you can act on.
 
-The header's **desk** control holds every condition a flow reacts to, faked, so you can sit
-anywhere and make things with Ableton shut. Play, restart and tempo stay beside it because
-you use them while wiring; open **desk** for the rest:
+The header lays out every condition a flow reacts to, faked, so you can sit anywhere and make
+things with Ableton shut. They are one compact group rather than another toolbar or a menu:
 
 | | |
 |---|---|
@@ -322,9 +321,10 @@ playing, and you do not have to wait for a rehearsal to reach one.
 With no set connected it also draws stand-in tracks, so a flow built on *every playing track*
 still shows you something.
 
-Choose **room** in that same control to draw the real show instead — its beat, its energy, its
-section, its colourway and its key. Room is unavailable until there is a bridge to read one
-from; desk remains the complete standalone path.
+Choose **room** at the end of that group to draw the real show instead — its beat, its energy,
+its section, its colourway and its key. The fields show those real values while following.
+Room is unavailable until there is a bridge to read one from; desk remains the complete
+standalone path.
 
 ### Let an agent build a flow
 
