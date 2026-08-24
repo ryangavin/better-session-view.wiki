@@ -332,9 +332,11 @@ npm --prefix visuals run mcp
 ```
 
 Point the agent's MCP configuration at that command. The server lets it read every real node,
-mode, inlet and outlet; inspect existing flows; validate a complete draft; and save one flow to
-`~/.openflow/visuals/scheme.json`. The running visuals app follows that file, so an agent-authored flow
-appears in the design library like one made on the canvas.
+mode, inlet and outlet; inspect existing flows; validate a complete draft; and save one flow
+into the open scheme, at `~/.openflow/visuals/schemes/`. The running visuals app follows that
+file, so an agent-authored flow appears in the design library like one made on the canvas —
+unless you have unsaved edits on screen, in which case the app keeps yours, says the file
+changed, and leaves the choice to you: save overwrites the agent's flow, load takes it.
 
 The save tool requires the revision returned when the agent read the library. If you change a
 flow in the app while the agent is working, its stale write is refused rather than overwriting
@@ -369,11 +371,22 @@ touched — only the ones a previous roll wired get cleared.
 
 ## Where the settings live
 
-In `~/.openflow/visuals/scheme.json`, in your home directory. It is plain text, so a night
-of tuning is something you can read back, diff and keep. Delete it and the built-in show
-takes over — the rig always draws something. An older install that kept the file at
-`visuals/scheme.json` inside the repository is picked up automatically: the first start
-copies it into place, and the old file is left where it was.
+In `~/.openflow/visuals/schemes/`, one plain-text file per scheme, so a night of tuning is
+something you can read back, diff and keep. The console's header names the scheme that is
+open and holds the shelf: **save** writes it, the field below saves it under a new name, and
+clicking another name loads it. `⌘S` saves from anywhere. A restart reopens the scheme you
+were in.
+
+**Editing does not save.** Every change shows on every screen immediately, but the file only
+changes when you press save — an amber dot on the scheme's name means the screen and the
+file disagree. That makes it safe to experiment mid-show: load the scheme again and you are
+back where you last saved. Anything that would drop unsaved edits asks first — the button
+turns into the question, and a second press answers it. It also means edits you never saved
+end with the server, so save the ones you meant.
+
+Delete every saved scheme and the built-in show takes over — the rig always draws something.
+An older install that kept a single `scheme.json` is picked up automatically: the first
+start copies it into the library as `main`, and the old file is left where it was.
 
 ## When it goes wrong
 
