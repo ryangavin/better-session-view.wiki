@@ -63,9 +63,22 @@ on the canvas:
 | **video** | a muted file from the rig's media folder, looping or playing once |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
+| **lfo** | a repeating number, synced to straight note divisions or running freely in hertz |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
 | **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other flows** | any flow you have made, whole, as one node |
+
+**`lfo` makes a repeating control signal.** Choose `sine`, `triangle`, `saw`, `square`, or
+`sample-hold`; changing the shape keeps every cord in place. *Sync* is a switch on the node
+and a number inlet you can drive. On, *rate* steps through straight periods from `4/1` to
+`1/32`, including `1/8`; off, it runs exponentially from 0.05 to 20 Hz. The face prints the
+selected note period or Hz rather than an unexplained percent.
+
+*Phase* is also an inlet. It offsets the signal from 0 through one complete cycle and reads
+in degrees on the face, so two otherwise identical LFOs can move apart or a cord can shift
+their relationship live. Sample-and-hold chooses one deterministic value per cycle and gives
+different LFO nodes different sequences. The timing is evaluated the same way for shader
+controls and CPU-owned controls such as video pace.
 
 **A `lens` has two outlets, and which one you take is what it is.** Take the point and it is
 geometry — a zoom in front of a picture. Take the colour and it is an effect — the same
