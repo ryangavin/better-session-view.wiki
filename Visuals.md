@@ -11,7 +11,17 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 
 ## Getting it running
 
-`npm run dev` starts it alongside everything else. Then open:
+**On a show night, `npm run show`.** It builds the renderer, starts the visuals server on
+its own, and puts it back if it ever stops. Then open `http://localhost:17900`.
+
+`npm run dev` is for working on the code, and it is the wrong thing to be running at a gig:
+it starts ten processes together and **any one of them stopping takes all of the others with
+it**, so a watcher falling over ends the show for a reason that has nothing to do with the
+wall. It also serves the renderer a second time on `:5473` with hot reloading attached —
+which is exactly what you want while building, and exactly what you do not want on a
+projector, because saving a file reloads the wall.
+
+**So on stage: `npm run show`, and `http://localhost:17900`. Never `:5473`.**
 
 | | |
 |---|---|
@@ -502,3 +512,27 @@ still works without it — it draws stand-in tracks so you can keep building.
 
 **`npm run dev` quits immediately.** Something is already on one of its ports — usually a
 visuals server left running from earlier.
+
+**The picture is missing something you just changed.** The wall runs the *built* renderer,
+so a change reaches it when you build. `npm run show` does that first, every time; if you
+started the server another way, its first lines say so — `the renderer in dist/ is N minutes
+older than its source`. `npm run build:visuals` fixes it.
+
+**The wall went black and nothing else changed.** Almost always the graphics driver
+resetting — a laptop switching between graphics chips, a display waking up. The rig notices
+and rebuilds itself, and the panel says `the graphics context was lost` while it waits. If
+it sits there, reload the wall window.
+
+**The panel shows a red line about the scheme.** The rig refused something in the scheme
+file and **kept drawing the last one that worked**. The message names the key, and the
+usual cause is a hand edit: a colourway that is a word rather than a list of colours, a
+song's `flows` written as one name rather than a list, a node kind that does not exist. Fix
+it in the file and it reloads on its own.
+
+**The console vanished but the picture is still there.** That is the rig doing its job: a
+bug in the editor is not allowed to take the wall with it. Press `e` to open it again, and
+`try again` on the message if it is still up.
+
+**One flow draws nothing and the panel names it.** That flow could not be built — usually a
+node kind from a hand edit or a generated graph. Everything else keeps turning; the rig
+tries again the next time the scheme changes.
