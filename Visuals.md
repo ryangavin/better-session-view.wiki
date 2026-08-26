@@ -11,21 +11,9 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 
 ## Getting it running
 
-**On a show night, `npm run visuals`.** It builds the renderer, starts the visuals server on
-its own, puts it back if it ever stops, and **opens the rig in its own Chrome** — a browser
-that belongs to the show and to nothing else.
-
-That last part matters more than it sounds. It is a separate instance rather than a window
-in the browser you read your mail in: no extensions, no forty other tabs competing for the
-same GPU, and its own permissions, so the display permission `w` needs is granted once and
-never asked for again. It also tells Chrome not to slow down a window nobody is looking at,
-which is what stops the projector stuttering when you bring the console to the front.
-
-Add `--no-browse` if you would rather open it yourself:
-
-```
-npm run visuals -- --no-browse
-```
+**On a show night, `npm run visuals`.** It is an app: it builds the renderer, starts the
+server it needs, puts that back if it ever stops, and opens the rig in a window of its own.
+Nothing to type into a browser, and nothing else running alongside it that can take it down.
 
 `npm run dev` is for working on the code, and it is the wrong thing to be running at a gig:
 it starts ten processes together and **any one of them stopping takes all of the others with
@@ -34,11 +22,14 @@ wall. It also serves the renderer a second time on `:5473` with hot reloading at
 which is exactly what you want while building, and exactly what you do not want on a
 projector, because saving a file reloads the wall.
 
-**So on stage: `npm run visuals`, and `http://localhost:17900`. Never `:5473`.**
+**So on stage: `npm run visuals`. Never `:5473`.**
+
+If you would rather run it in a browser — on a second machine, say, or if the app ever
+misbehaves — `npm run visuals:browser` starts the same rig in a Chrome that belongs to the
+show, and `http://localhost:17900` is where it lands.
 
 | | |
 |---|---|
-| `http://localhost:17900` | the rig — the picture, and everything you use to build one |
 | `w` | send the picture to the projector |
 | `f` | fullscreen this window |
 | `e` | the console, over the picture |
@@ -55,19 +46,16 @@ Press **`w`**. A window with no tabs and no address bar opens on the projector, 
 and you never touch it again — the browser you were working in stays exactly as it was, with
 the panel, the console and the picture still in it.
 
-The very first `w` asks permission to see your displays, and that press is spent on the
-question; press it again and the window opens. After that it is one press, and it goes back
-to the display you used last. The status panel (`i`) shows which one, with a **close** beside
-it.
+One press, and it goes to the display you used last. The status panel (`i`) shows which
+one, with a **close** beside it.
 
-**Answer that question once, on the show browser.** The permission belongs to the browser
-profile, and `npm run visuals` uses a profile of its own — so granting it there is granting it
-for every show from then on, and it is never asked again in front of anyone. Answering it in
-your everyday Chrome does not carry over.
+**The app never asks permission to see your displays** — it asks the machine directly. In a
+browser this is a prompt, and the first `w` of that browser's life is spent answering it
+rather than opening anything; if you are running `npm run visuals:browser`, answer it once
+there and it is granted for every show after.
 
 Plug the projector in after starting the rig and it appears in the panel on its own. If you
-have only one screen, or you say no to the permission, `w` still opens the window — you just
-place it yourself.
+have only one screen, `w` still opens the window — you just place it yourself.
 
 Then press **`k`** and drag the four corners until the grid is square **on the wall**. The
 handles are in this window and the grid is on the projector, so you line it up looking at the
@@ -535,6 +523,10 @@ visuals server left running from earlier.
 so a change reaches it when you build. `npm run visuals` does that first, every time; if you
 started the server another way, its first lines say so — `the renderer in dist/ is N minutes
 older than its source`. `npm run build:visuals` fixes it.
+
+**It says the port is already in use and quits.** Another copy of the rig is running —
+usually one you left going. The message names the port and how to find what is on it. The
+app does not retry, because nothing frees a port by waiting.
 
 **The wall went black and nothing else changed.** Almost always the graphics driver
 resetting — a laptop switching between graphics chips, a display waking up. The rig notices
