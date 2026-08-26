@@ -24,8 +24,8 @@ Move the folder, not the `.amxd`.
 1. Drag `SessionBridge.amxd` onto any track. It's an audio effect with a straight
    passthrough, so it's inert on the signal path — the Master track is a fine home.
 2. Wait for the device's Status to read **No connections**.
-3. Click **Open Session Manager**. Your browser opens `http://127.0.0.1:17800`, and the
-   Status goes to **1 connection**.
+3. Open **set[flow]**, the session manager. It finds the device by itself, and the
+   device's Status goes to **1 connection**.
 
 The set loads by itself — you don't have to ask for it. The snapshot starts as soon as
 the device reports it's ready to talk to Live.
@@ -35,17 +35,19 @@ the device reports it's ready to talk to Live.
 Once it's running, **Status** counts how many windows are connected to the device.
 That's the number to look at: if the grid has gone quiet, the device will tell you
 whether it still has anyone on the other end. Two or three connections means you left
-old tabs open, and they're all reading and writing the same set.
+old windows open, and they're all reading and writing the same set.
 
 | it says | it means |
 |---|---|
 | `Starting…` | the patcher loaded, Node hasn't booted yet |
 | `Waiting for Live` | the server is listening, but Live isn't answering yet |
 | `No connections` | running and waiting for you — the resting state |
-| `1 connection` | a Session Manager window is attached |
-| `3 connections` | three of them are, all on the same set |
+| `1 connection` | set[flow] is attached |
+| `3 connections` | three windows are, all on the same set |
 
-Below the address, **GitHub** opens the project page in your browser.
+**GitHub** opens the project page in your browser. There is nothing else on the face,
+and that is the whole of what the device does: it bridges Live, and the windows that
+show you a set are apps of their own.
 
 Stuck on either of the first two? **Options ▸ Max ▸ Open Max Window.** Every error and
 every timing line lands there. More in [Troubleshooting](Troubleshooting).

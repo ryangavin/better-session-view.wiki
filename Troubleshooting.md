@@ -7,7 +7,7 @@ rather than making you combine two separate states.
 
 | | means | do |
 |---|---|---|
-| `waiting for device` | the browser can't reach the device | check the device is still on a track in Live and the status line reads `connected to Live` |
+| `waiting for device` | the app can't reach the device | check the device is still on a track in Live and the status line reads `connected to Live` |
 | `waiting for lom` | the server is up, but Live isn't answering | give it a moment after loading the device; if it stays, see below |
 | `ready` | the device and Live are both answering | nothing — the app is ready to work |
 
@@ -24,18 +24,18 @@ picked up without reloading the page.
 | `1 connection` / `3 connections` | that many windows are talking to it |
 
 **Stuck on either of the first two? Options ▸ Max ▸ Open Max Window.** Every error and
-every timing line lands there. That's the first place to look for anything the browser
+every timing line lands there. That's the first place to look for anything the app
 can't tell you.
 
-A count that stays at `No connections` after you've clicked **Open Session Manager**
-means the browser never reached the device — not that the device is broken. A count
-higher than the number of windows you *think* you have open is worth chasing too: an
-old tab left on another desktop is still connected, and still writing.
+A count that stays at `No connections` after you've opened set[flow] means the app
+never reached the device — not that the device is broken. A count higher than the number
+of windows you *think* you have open is worth chasing too: one left on another desktop is
+still connected, and still writing.
 
 Common causes:
 
 - **Two copies of the device.** Only one can run — they'd fight over port 17800. A second
-  instance posts a warning rather than crashing, but it won't serve anything.
+  instance posts a warning rather than crashing, but nothing will connect to it.
 - **The three files got separated.** `SessionBridge.amxd` loads `bridge.js` and `lom.js`
   from beside itself. If you moved only the `.amxd`, it will never get past `Starting…`.
 - **The device was loaded before Live finished opening the set.** Delete it from the
