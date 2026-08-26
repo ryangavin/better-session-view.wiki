@@ -11,7 +11,7 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 
 ## Getting it running
 
-**On a show night, `npm run show`.** It builds the renderer, starts the visuals server on
+**On a show night, `npm run visuals`.** It builds the renderer, starts the visuals server on
 its own, puts it back if it ever stops, and **opens the rig in its own Chrome** — a browser
 that belongs to the show and to nothing else.
 
@@ -24,7 +24,7 @@ which is what stops the projector stuttering when you bring the console to the f
 Add `--no-browse` if you would rather open it yourself:
 
 ```
-npm run show -- --no-browse
+npm run visuals -- --no-browse
 ```
 
 `npm run dev` is for working on the code, and it is the wrong thing to be running at a gig:
@@ -34,7 +34,7 @@ wall. It also serves the renderer a second time on `:5473` with hot reloading at
 which is exactly what you want while building, and exactly what you do not want on a
 projector, because saving a file reloads the wall.
 
-**So on stage: `npm run show`, and `http://localhost:17900`. Never `:5473`.**
+**So on stage: `npm run visuals`, and `http://localhost:17900`. Never `:5473`.**
 
 | | |
 |---|---|
@@ -61,7 +61,7 @@ to the display you used last. The status panel (`i`) shows which one, with a **c
 it.
 
 **Answer that question once, on the show browser.** The permission belongs to the browser
-profile, and `npm run show` uses a profile of its own — so granting it there is granting it
+profile, and `npm run visuals` uses a profile of its own — so granting it there is granting it
 for every show from then on, and it is never asked again in front of anyone. Answering it in
 your everyday Chrome does not carry over.
 
@@ -532,7 +532,7 @@ still works without it — it draws stand-in tracks so you can keep building.
 visuals server left running from earlier.
 
 **The picture is missing something you just changed.** The wall runs the *built* renderer,
-so a change reaches it when you build. `npm run show` does that first, every time; if you
+so a change reaches it when you build. `npm run visuals` does that first, every time; if you
 started the server another way, its first lines say so — `the renderer in dist/ is N minutes
 older than its source`. `npm run build:visuals` fixes it.
 
