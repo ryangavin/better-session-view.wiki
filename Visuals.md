@@ -12,7 +12,20 @@ scene is a column**, so firing a scene fires a column of visuals because it *is*
 ## Getting it running
 
 **On a show night, `npm run show`.** It builds the renderer, starts the visuals server on
-its own, and puts it back if it ever stops. Then open `http://localhost:17900`.
+its own, puts it back if it ever stops, and **opens the rig in its own Chrome** — a browser
+that belongs to the show and to nothing else.
+
+That last part matters more than it sounds. It is a separate instance rather than a window
+in the browser you read your mail in: no extensions, no forty other tabs competing for the
+same GPU, and its own permissions, so the display permission `w` needs is granted once and
+never asked for again. It also tells Chrome not to slow down a window nobody is looking at,
+which is what stops the projector stuttering when you bring the console to the front.
+
+Add `--no-browse` if you would rather open it yourself:
+
+```
+npm run show -- --no-browse
+```
 
 `npm run dev` is for working on the code, and it is the wrong thing to be running at a gig:
 it starts ten processes together and **any one of them stopping takes all of the others with
@@ -42,10 +55,15 @@ Press **`w`**. A window with no tabs and no address bar opens on the projector, 
 and you never touch it again — the browser you were working in stays exactly as it was, with
 the panel, the console and the picture still in it.
 
-The first `w` after installing Chrome asks permission to see your displays, and that press is
-spent on the question; press it again and the window opens. After that it is one press, and it
-goes back to the display you used last. The status panel (`i`) shows which one, with a **close**
-beside it.
+The very first `w` asks permission to see your displays, and that press is spent on the
+question; press it again and the window opens. After that it is one press, and it goes back
+to the display you used last. The status panel (`i`) shows which one, with a **close** beside
+it.
+
+**Answer that question once, on the show browser.** The permission belongs to the browser
+profile, and `npm run show` uses a profile of its own — so granting it there is granting it
+for every show from then on, and it is never asked again in front of anyone. Answering it in
+your everyday Chrome does not carry over.
 
 Plug the projector in after starting the rig and it appears in the panel on its own. If you
 have only one screen, or you say no to the permission, `w` still opens the window — you just
