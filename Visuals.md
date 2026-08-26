@@ -529,9 +529,10 @@ usual cause is a hand edit: a colourway that is a word rather than a list of col
 song's `flows` written as one name rather than a list, a node kind that does not exist. Fix
 it in the file and it reloads on its own.
 
-**The console vanished but the picture is still there.** That is the rig doing its job: a
-bug in the editor is not allowed to take the wall with it. Press `e` to open it again, and
-`try again` on the message if it is still up.
+**The console says something stopped.** A bug in the editor is not allowed to take the wall
+with it, so it stops there and the picture keeps drawing underneath. Press `e` or `Escape`
+to close the console and get the picture back, or **try again** to reopen what threw. The
+projector never sees any of this — the wall is its own window and has no console in it.
 
 **One flow draws nothing and the panel names it.** That flow could not be built — usually a
 node kind from a hand edit or a generated graph. Everything else keeps turning; the rig
