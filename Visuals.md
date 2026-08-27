@@ -435,7 +435,8 @@ install a node into a running show.
 |---|---|
 | **design** | make flows: a canvas, your library, and every node there is |
 | **set** | how often it turns, which flows it turns through, and the songs that say otherwise |
-| **review** | judge generated flows one at a time, and keep the judgments |
+| **train** | judge generated flows one at a time, and keep the judgments |
+| **review** | browse past judgments and recover their frozen flows |
 
 ## Rolling a show
 
@@ -462,9 +463,9 @@ touched — only the ones a previous roll wired get cleared.
 
 ## Judging what gets dealt
 
-The console's third view, **review**, shows you one freshly dealt flow at a time and asks
-what you think of it. It is how the rig learns your taste without you configuring anything:
-every judgment is kept, and over time they become the evidence for making the dealer better.
+The console's **train** view shows you one freshly dealt flow at a time and asks what you
+think of it. It is how the rig learns your taste without you configuring anything: every
+judgment is kept, and over time they become the evidence for making the dealer better.
 
 The candidate plays big, through the same renderer the wall uses, under an invented room —
 its own tempo, energy, section, key and palette, dealt with the candidate so the same one can
@@ -492,9 +493,15 @@ optional.
 **Skip** means "I did not judge this" — it is never recorded as a low score, and the next
 candidate follows either way.
 
-**Promote to library** copies the candidate into your open scheme, exactly like a flow you
+**Copy to scheme** copies the candidate into your open scheme, exactly like a flow you
 built: the scheme goes dirty and the ordinary save writes it. The judgment stays behind in
 the lab either way.
+
+The **review** view is the durable half: select any past judgment to stage its frozen flow
+again, revise its score, tags or note, or press **copy to scheme** to recover that exact flow
+and all the flows nested inside it. A copied candidate reads **copied ✓** while that frozen
+version is still in the open scheme. If you develop the copy into something visually
+different, the original becomes available to copy again.
 
 The judgments live in `~/.openflow/visuals/lab.sqlite3`, beside your schemes and apart from
 them — reviews survive restarts, scheme switches and everything else. Nothing is generated
