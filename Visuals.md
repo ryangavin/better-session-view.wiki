@@ -318,7 +318,7 @@ Starting Live's transport sets the one, so a set that stops between songs re-pha
 for free; press `1` for a set that never stops. Neither changes what is on screen — only
 when the next change happens.
 
-Twelve flows come with it, and they are deliberately unlike each other because the fastest
+Seventeen flows come with it, and they are deliberately unlike each other because the fastest
 way to learn the canvas is to take one apart. Since the wheel turns through everything by
 default, they are also the show you get before you have made anything:
 
@@ -335,6 +335,11 @@ default, they are also the show you get before you have made anything:
 | **Glitch** | rows thrown sideways, blocked, channel-split and inverted on the beat |
 | **Lava** | slow blobs drifting and merging in a lamp, on nobody's clock — the room only fattens them |
 | **Storm** | a dark sky that cracks: forked light on a strike that is never the same size twice |
+| **Counterweight** | two lamps crossing in counter-motion over a radial armature, with the set as quiet bars |
+| **Glasshouse** | mirrored haze and long shafts of light breathing through an architectural frame |
+| **Tidal glass** | water caustics and orbiting soft bodies under one slow refraction |
+| **Star loom** | a bounded Julia set folded into a radial rosette, turning over long musical divisions |
+| **Switchyard** | cellular machinery and checker structure resolved into dark posterised linework |
 | **The lot** | three of the others at once — **Water** as the wash, **Vortex** folded into a window over it, and your set's outlines on top |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
