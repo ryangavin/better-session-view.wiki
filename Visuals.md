@@ -433,10 +433,10 @@ install a node into a running show.
 
 | | |
 |---|---|
-| **design** | make flows: a canvas, your library, and every node there is |
+| **build** | make flows: a canvas, your library, and every node there is |
 | **set** | how often it turns, which flows it turns through, and the songs that say otherwise |
-| **train** | judge generated flows one at a time, and keep the judgments |
-| **review** | browse past judgments and recover their frozen flows |
+| **train** | steer generated lineages with fast up/down decisions |
+| **review** | browse detailed past judgments and recover their frozen flows |
 
 ## Rolling a show
 
@@ -463,49 +463,47 @@ touched — only the ones a previous roll wired get cleared.
 
 ## Judging what gets dealt
 
-The console's **train** view shows you one freshly dealt flow at a time and asks what you
-think of it. It is how the rig learns your taste without you configuring anything: every
-judgment is kept, and over time they become the evidence for making the dealer better.
+The console's **train** view is a fast evolutionary loop. It starts with small, randomly
+wired graphs that compile, shows one at a time, and asks only whether search should continue
+near it:
 
-The candidate plays big, through the same renderer the wall uses, under an invented room —
-its own tempo, energy, section, key and palette, dealt with the candidate so the same one can
-be staged again later. Ableton does not need to be running. Give it time to move; restart it
-from the top of the bar with `↺`; change the room's dials, or press **another room**, before
-you decide — whatever room is actually on screen is what the judgment records.
+- **More like this** (`→` or `+`) keeps the candidate and breeds six direct descendants.
+  Every descendant gets one atomic graph change: one mode or value change, one rewire, one
+  removal, or at most one added node.
+- **Not for me** (`←` or `−`) rejects it and spends no more search directly beneath it.
+- **Skip** (`S`) means “I did not judge this.” It is neither a rejection nor a low score.
 
-A review is a score with an account of itself:
+If you like a descendant, it becomes a new frontier and can breed another six changes. When
+all rewarded branches have been explored, Train returns to a new random starting graph. The
+lineage, generation and exact mutation are stored with every candidate, so later versions
+can learn which structures and changes survive.
 
-| score | it means |
-|---|---|
-| 1 | no useful idea here |
-| 2 | an idea, but not a flow to keep |
-| 3 | interesting enough to develop |
-| 4 | belongs in the library |
-| 5 | exceptional; preserve this |
+The candidate plays big through the same renderer the wall uses, under an invented room —
+tempo, energy, section, key and palette — and Ableton does not need to be running. A parent
+and every descendant in its lineage keep the same room so the graph mutation is the changed
+variable. The room is shown but cannot be edited or replaced in Train. Give the picture time
+to move, or restart it from the top of the bar with `↺` (`R`), before deciding.
 
-Then say why, in tags: what kind of thing it is (character, motion, how it sits against the
-set), how the frame reads, where it would be useful, and the reasons behind the score — each
-reason marked as having helped (`+`) or hurt (`−`). The submit button stays quiet until the
-review can explain itself: every review needs at least two descriptive tags, a 4 or 5 needs a
-reason that helped and an intended use, a 1 or 2 needs a reason it failed. A note is always
-optional.
-
-**Skip** means "I did not judge this" — it is never recorded as a low score, and the next
-candidate follows either way.
+Fresh graphs currently start at seven nodes or fewer and mutation additions stop at eight.
+Those are early curriculum limits, not a claim that a good flow must be small. The generator
+uses the typed node vocabulary rather than a short list of visual recipes, so modulation,
+layering, feedback, fields and procedural sources can emerge without deciding in advance
+which “personality” ought to win.
 
 **Copy to scheme** copies the candidate into your open scheme, exactly like a flow you
-built: the scheme goes dirty and the ordinary save writes it. The judgment stays behind in
+built: the scheme goes dirty and the ordinary save writes it. The selection stays behind in
 the lab either way.
 
-The **review** view is the durable half: select any past judgment to stage its frozen flow
-again, revise its score, tags or note, or press **copy to scheme** to recover that exact flow
-and all the flows nested inside it. A copied candidate reads **copied ✓** while that frozen
-version is still in the open scheme. If you develop the copy into something visually
-different, the original becomes available to copy again.
+The earlier detailed labeling system is preserved in **review**. Select any past detailed
+judgment to stage its frozen flow again, revise its 1–5 score, tags or note, or press
+**copy to scheme** to recover that exact flow and all the flows nested inside it. Binary
+Train selections do not pretend to be scores and do not manufacture tags. A copied candidate
+reads **copied ✓** while that frozen version is still in the open scheme. If you develop the
+copy into something visually different, the original becomes available to copy again.
 
 The judgments live in `~/.openflow/visuals/lab.sqlite3`, beside your schemes and apart from
-them — reviews survive restarts, scheme switches and everything else. Nothing is generated
-in the background: candidates are dealt only while the review view is open and asking.
+them — selections and reviews survive restarts, scheme switches and everything else. Nothing
+is generated in the background: candidates are dealt only while Train is open and asking.
 
 ## Where the settings live
 
