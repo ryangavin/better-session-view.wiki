@@ -328,9 +328,9 @@ Starting Live's transport sets the one, so a set that stops between songs re-pha
 for free; press `1` for a set that never stops. Neither changes what is on screen — only
 when the next change happens.
 
-Seventeen flows come with it, and they are deliberately unlike each other because the fastest
-way to learn the canvas is to take one apart. Since the wheel turns through everything by
-default, they are also the show you get before you have made anything:
+The read-only **Examples** scheme holds seventeen flows, deliberately unlike each other
+because the fastest way to learn the canvas is to take one apart. A new install gets an
+ordinary editable `main` copied from Examples, so they are also the show you start with:
 
 | | |
 |---|---|
@@ -513,6 +513,11 @@ open and holds the shelf: **save** writes it, the field below saves it under a n
 clicking another name loads it. `⌘S` saves from anywhere. A restart reopens the scheme you
 were in.
 
+**Examples** is the one system scheme on the shelf. It always shows the flows and
+colourways shipped by this version and cannot be overwritten; use **save as** to turn it
+into a user scheme. New examples therefore appear in Examples, never unexpectedly inside a
+show you already own.
+
 **Editing does not save.** Every change shows on every screen immediately, but the file only
 changes when you press save — an amber dot on the scheme's name means the screen and the
 file disagree. That makes it safe to experiment mid-show: load the scheme again and you are
@@ -520,9 +525,10 @@ back where you last saved. Anything that would drop unsaved edits asks first —
 turns into the question, and a second press answers it. It also means edits you never saved
 end with the server, so save the ones you meant.
 
-Delete every saved scheme and the built-in show takes over — the rig always draws something.
-An older install that kept a single `scheme.json` is picked up automatically: the first
-start copies it into the library as `main`, and the old file is left where it was.
+Every user scheme owns its complete flow and colourway lists. Deleting one stays deleted,
+including after saving and restarting; Examples is not merged back into it. An older install
+that kept a single `scheme.json` is picked up automatically: the first start copies it into
+the library as `main`, and the old file is left where it was.
 
 ## When it goes wrong
 
