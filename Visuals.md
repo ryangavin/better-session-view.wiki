@@ -236,12 +236,22 @@ these actually get built: drop a node, look at what it did, wire the next one.
 **Unwired numbers sit on the node itself.** A `posterize` has a *steps* control on its face;
 turn it and the picture changes. You only need a cord when the number should come from
 somewhere else — a meter, the beat, one number you want in two places at once. Wire one in
-and the same row disables itself and names what is driving it; unwire it and your number is
-still where you left it. Its fill and reading keep moving with the number that arrives, at a
-display rate that does not make the whole graph redraw every frame. The room's *energy* and
-a wave's live *phase* are meters instead, because they are moving answers with nothing for
-you to drag. A `polar` radius or angle is different at every pixel, so a row driven by one
-names that outlet but shows no made-up number or fill.
+and the row stays usable: drag to set its starting value, or shift-drag to set how far and in
+which direction the incoming number may move it. Unwire it and both settings are still where
+you left them. Its reading keeps moving with the combined number, at a display rate that does
+not make the whole graph redraw every frame. The room's *energy* and a wave's live *phase* are
+live answers until you set or wire them, so they need no extra meter node. A `polar` radius or
+angle is different at every pixel, so a row driven by one names that outlet but shows no
+made-up number or fill.
+
+**A control's travel is tuned to what it does, not assumed to be linear.** Rotation keeps
+stopped in the middle; kaleidoscope spin spends extra room close to stopped so a slow turn is
+easy to find, while its ends still reach a fast one. Sources, fields, fractals, lights,
+feedback and LFO rates have individually judged travel too: a square response gives a broad
+low end where an effect gets extreme quickly, while a root response opens an effect sooner
+when its useful detail was crowded at the top. The response is applied after a wired signal
+and its range are combined, so the same fine control applies to a knob, an LFO, or a meter
+driving it.
 
 The **value** node in *numbers* is for that last case: one number, on as many inlets as you
 wire it to, so turning it moves all of them together.
