@@ -19,31 +19,65 @@ lom.js                the half that talks to Live
 **Keep all three together.** The device loads the other two by name from beside itself.
 Move the folder, not the `.amxd`.
 
+## Get the apps
+
+The device bridges Live and nothing else. Every interface is an app of its own, and each
+one is a separate `.dmg` on the same release:
+
+| | |
+|---|---|
+| **set[flow]** | the session manager — the grid, naming, roles, color and the running order |
+| **visual[flow]** | the VJ rig — an Ableton Link peer that renders the set from a node graph |
+
+Open the `.dmg` and drag the app to Applications. Both are signed with a Developer ID and
+notarised by Apple, so they open with a double-click — no right-click, and nothing to
+approve in System Settings. If macOS says an app is damaged, you have a build from
+somewhere other than a release; delete it and take the one from
+[Releases](https://github.com/ryangavin/better-session-view/releases).
+
+**Apple silicon only.** There is no Intel build.
+
+**chart[flow]**, the page the band reads off a phone, has no app yet — it runs from a
+clone of the repository.
+
 ## Load it
 
 1. Drag `SessionBridge.amxd` onto any track. It's an audio effect with a straight
    passthrough, so it's inert on the signal path — the Master track is a fine home.
-2. Wait for the device's Status to read **No connections**.
+2. Wait for the device's Status to read **Connected to Live**.
 3. Open **set[flow]**, the session manager. It finds the device by itself, and the
-   device's Status goes to **1 connection**.
+   **set[flow]** dot on the device lights up.
 
 The set loads by itself — you don't have to ask for it. The snapshot starts as soon as
 the device reports it's ready to talk to Live.
 
-## The status
+## The face
 
-Once it's running, **Status** counts how many windows are connected to the device.
-That's the number to look at: if the grid has gone quiet, the device will tell you
-whether it still has anyone on the other end. Two or three connections means you left
-old windows open, and they're all reading and writing the same set.
+**Status** is about Live, and it settles within a moment of the device loading.
 
 | it says | it means |
 |---|---|
 | `Starting…` | the patcher loaded, Node hasn't booted yet |
 | `Waiting for Live` | the server is listening, but Live isn't answering yet |
-| `No connections` | running and waiting for you — the resting state |
-| `1 connection` | set[flow] is attached |
-| `3 connections` | three windows are, all on the same set |
+| `Connected to Live` | running — the resting state, whether or not an app is attached |
+
+Under it, one row for each app in the suite, each with a dot in that app's own colour.
+The dot is lit while that app is connected and a dead grey while it isn't — so if the
+grid has gone quiet, the device tells you at a glance whether the app is still on the
+other end.
+
+| row | lights when |
+|---|---|
+| **set[flow]** | the session manager is attached |
+| **visual[flow]** | the VJ rig is attached |
+| **chart[flow]** | the chart server is attached — one dot however many phones are reading it |
+
+The rows never move, so you're reading a colour rather than a list.
+
+**`plus 1 more`** appears under them when something else is on the socket: a second
+set[flow] window, or a browser you left pointed at the device. It's worth chasing — an
+old window on another desktop is still connected, and still reading and writing the same
+set.
 
 **GitHub** opens the project page in your browser. There is nothing else on the face,
 and that is the whole of what the device does: it bridges Live, and the windows that
