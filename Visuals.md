@@ -505,18 +505,26 @@ Search answers *where should this evolve?*, not *should I ever lose this finishe
 Those are separate gestures. Press **☆ keep** on either side whenever the work itself is
 special; it becomes **★ kept** without choosing a winner or advancing the pair.
 
-Train's **Archive** stage recovers that missing judgment for everything already seen. It
-replays every candidate that ever appeared on either side of Search—winners, losers and
-neither answers alike—oldest first, in the exact room where it first appeared. Press
-**★ keep this work** (`↑` or `K`) to protect it, or **pass** (`↓` or `X`) to leave it in the
-corpus without protecting it. This is an absolute one-work judgment, not another comparison
-and not a mutation vote. You can stop as soon as the works you remember have been recovered;
-the progress survives restarts.
+Train's **Archive** stage recovers that missing judgment for everything already seen. Its
+zoomable lineage forest draws one horizontal island per root family, every parent-to-child
+branch intact. Every candidate that appeared on either side of Search remains a dot—winners,
+losers and neither answers alike—while repeated winners, past nominees and keepers become
+larger landmarks. Search dims matches instead of deleting anything; **next likely peak**
+uses the evidence to prioritize promising unreviewed work, and **next undecided** remains the
+complete chronological fallback.
+
+Click any dot to replay that candidate in the exact room where it first appeared. Press
+**★ keep work** (`↑` or `K`) to protect the finished piece, or **pass** (`↓` or `X`) to leave
+it in the corpus without protection. **◇ make lineage finalist** chooses the current
+representative for that whole family; choosing a different descendant moves the diamond
+rather than keeping a crowd of near-duplicates. This is how you nominate the true finalist
+without reviewing the lineage serially. All three decisions survive restarts.
 
 ### Turning the search into a show
 
 Train's **Finals** stage freezes a diverse field from the search and turns it into a
-controlled playoff. Archive keepers enter first, even when several came from one lineage;
+controlled playoff. Explicit lineage finalists enter first, then Archive keepers, even when
+several came from one lineage;
 remaining seats are filled from historical Search winners by balancing confidence with
 graph novelty. The normal field is 24, but explicit keepers are never silently removed to
 meet that size. Search and Archive can continue afterward, but this Finals field does not
