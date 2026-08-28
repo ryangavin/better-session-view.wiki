@@ -436,7 +436,7 @@ install a node into a running show.
 |---|---|
 | **build** | make flows: a canvas, your library, and every node there is |
 | **set** | how often it turns, which flows it turns through, and the songs that say otherwise |
-| **train** | steer generated lineages with fast up/down decisions |
+| **train** | choose which generated visual directions deserve a future |
 | **review** | browse detailed past judgments and recover their frozen flows |
 
 ## Rolling a show
@@ -464,47 +464,51 @@ touched — only the ones a previous roll wired get cleared.
 
 ## Judging what gets dealt
 
-The console's **train** view is a fast evolutionary loop. It starts with small, randomly
-wired graphs that compile, shows one at a time, and asks only whether search should continue
-near it:
+The console's **train** view is a fast evolutionary loop. It shows two generated flows at
+once and asks one explicit question. There are two kinds of turn:
 
-- **More like this** (`→` or `+`) keeps the candidate and breeds six direct descendants.
-  Every descendant gets one atomic graph change: one mode or value change, one rewire, one
-  removal, or at most one added node.
-- **Not for me** (`←` or `−`) rejects it and spends no more search directly beneath it.
-- **Skip** (`S`) means “I did not judge this.” It is neither a rejection nor a low score.
+- **Explore** compares genuinely different directions. The first pair comes from unrelated
+  small random graphs; later Explore turns are two visible leaps from the same successful
+  parent.
+- **Refine** compares the current parent with one atomic change: one mode, value, modulation
+  depth, connection, removal, or at most one added node.
 
-If you like a descendant, it becomes a new frontier and can breed another six changes. When
-all rewarded branches have been explored, Train returns to a new random starting graph. The
-lineage, generation and exact mutation are stored with every candidate, so later versions
-can learn which structures and changes survive.
+Choose **left** (`←` or `A`), **right** (`→` or `D`), **both** (`↑` or `W`), or **neither**
+(`↓` or `X`). Both keeps two branches; neither means no direction survives and no winner is
+manufactured. **Skip this pair** (`S`) means you could not form the comparison and records
+no preference.
 
-The candidate plays big through the same renderer the wall uses, under an invented room —
-tempo, energy, section, key and palette — and Ableton does not need to be running. A parent
-and every descendant in its lineage keep the same room so the graph mutation is the changed
-variable. The room is shown but cannot be edited or replaced in Train. Give the picture time
-to move, or restart it from the top of the bar with `↺` (`R`), before deciding.
+Explore and Refine recur at every accepted depth. A new exploratory leap gets a one-change
+Refine turn; a new atomic refinement gets a wider Explore turn. Train keeps a small frontier
+that mixes your choices with structural novelty, so one attractive family cannot occupy the
+whole search, and it injects a new unrelated pair every five settled comparisons. This is
+also how unplanned “personalities” can emerge: modulation-heavy, layered or feedback-driven
+families have room to survive without being hard-coded as genres first.
 
-Fresh graphs currently start at seven nodes or fewer and mutation additions stop at eight.
-Those are early curriculum limits, not a claim that a good flow must be small. The generator
-uses the typed node vocabulary rather than a short list of visual recipes, so modulation,
-layering, feedback, fields and procedural sources can emerge without deciding in advance
-which “personality” ought to win.
+Both pictures run through the same renderer the wall uses, on one clock and under exactly
+the same invented room — tempo, energy, section, key and palette. They also receive the same
+synthetic song seed. Play, hold and `↺` (`R`) control both together, and Ableton does not need
+to be running. The room is shown but cannot be edited or replaced, so the graph remains the
+changed variable.
 
-**Copy to scheme** copies the candidate into your open scheme, exactly like a flow you
-built: the scheme goes dirty and the ordinary save writes it. The selection stays behind in
-the lab either way.
+Fresh graphs start at seven nodes or fewer. The ceiling then rises gradually from eight to
+eighteen as a lineage deepens. These are curriculum and performance bounds, not a claim that
+a good flow must be small. Every generated result is compiled before it appears, and every
+lineage step and exact mutation is stored for later learning.
+
+Each side has **copy**, which puts that frozen candidate and every nested flow it uses into
+the open scheme as an ordinary unsaved edit. Pressing **train** beside a flow name on the
+Build page puts a distinct flow you made at the front as a Refine question; it can then
+become a search parent like anything generated.
 
 The earlier detailed labeling system is preserved in **review**. Select any past detailed
 judgment to stage its frozen flow again, revise its 1–5 score, tags or note, or press
-**copy to scheme** to recover that exact flow and all the flows nested inside it. Binary
-Train selections do not pretend to be scores and do not manufacture tags. A copied candidate
-reads **copied ✓** while that frozen version is still in the open scheme. If you develop the
-copy into something visually different, the original becomes available to copy again.
+**copy to scheme**. Train's left/right/both/neither answer is stored as one comparison; it
+does not pretend to be two votes, a score or a set of labels.
 
-The judgments live in `~/.openflow/visuals/lab.sqlite3`, beside your schemes and apart from
-them — selections and reviews survive restarts, scheme switches and everything else. Nothing
-is generated in the background: candidates are dealt only while Train is open and asking.
+The evidence lives in `~/.openflow/visuals/lab.sqlite3`, beside your schemes and apart from
+them, and survives restarts and scheme switches. Nothing is generated in the background:
+one new pair is dealt only while Train is open and asking.
 
 ## Where the settings live
 
