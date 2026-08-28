@@ -501,6 +501,31 @@ the open scheme as an ordinary unsaved edit. Pressing **train** beside a flow na
 Build page puts a distinct flow you made at the front as a Refine question; it can then
 become a search parent like anything generated.
 
+### Turning the search into a show
+
+Train's **Finals** stage freezes a diverse field from the search and turns it into a
+controlled playoff. It takes the strongest accepted candidate from each lineage family,
+then balances search confidence with graph novelty to choose an even field of at most 24.
+One family gets one seat, so a deep run of close cousins cannot fill the collection. Search
+can continue afterward, but this Finals field does not change; returning to Finals resumes
+the same run.
+
+Every nominee appears once in four increasingly energetic rooms: **hush**, **pulse**,
+**lift**, and **arrival**. The first room deliberately crosses structurally distant work;
+later rooms compare candidates with similar current standings. With 24 nominees, that is 48
+matches. The two pictures still share one clock, room, palette, and synthetic song seed.
+
+Choose left, right, both, or neither as usual. Before choosing, mark either side
+**show-ready** (`J` for left, `L` for right) if you would actually use it now. That mark is
+independent of the winner: two works can both be ready even when one is stronger in this
+room, and a beautiful experiment can win without being practical for tomorrow's show. Skip
+deals another match and records no preference.
+
+After all four rooms, Finals shows the top ten derived from preference and show-readiness.
+Press **copy** beside one, or **copy all 10**, to add the frozen works and any nested flows
+they need to the open scheme as ordinary unsaved edits. The ranking is rebuilt from the raw
+matches rather than stored as a mutable leaderboard.
+
 The earlier detailed labeling system is preserved in **review**. Select any past detailed
 judgment to stage its frozen flow again, revise its 1–5 score, tags or note, or press
 **copy to scheme**. Train's left/right/both/neither answer is stored as one comparison; it
