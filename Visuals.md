@@ -501,14 +501,26 @@ the open scheme as an ordinary unsaved edit. Pressing **train** beside a flow na
 Build page puts a distinct flow you made at the front as a Refine question; it can then
 become a search parent like anything generated.
 
+Search answers *where should this evolve?*, not *should I ever lose this finished work?*
+Those are separate gestures. Press **☆ keep** on either side whenever the work itself is
+special; it becomes **★ kept** without choosing a winner or advancing the pair.
+
+Train's **Archive** stage recovers that missing judgment for everything already seen. It
+replays every candidate that ever appeared on either side of Search—winners, losers and
+neither answers alike—oldest first, in the exact room where it first appeared. Press
+**★ keep this work** (`↑` or `K`) to protect it, or **pass** (`↓` or `X`) to leave it in the
+corpus without protecting it. This is an absolute one-work judgment, not another comparison
+and not a mutation vote. You can stop as soon as the works you remember have been recovered;
+the progress survives restarts.
+
 ### Turning the search into a show
 
 Train's **Finals** stage freezes a diverse field from the search and turns it into a
-controlled playoff. It takes the strongest accepted candidate from each lineage family,
-then balances search confidence with graph novelty to choose an even field of at most 24.
-One family gets one seat, so a deep run of close cousins cannot fill the collection. Search
-can continue afterward, but this Finals field does not change; returning to Finals resumes
-the same run.
+controlled playoff. Archive keepers enter first, even when several came from one lineage;
+remaining seats are filled from historical Search winners by balancing confidence with
+graph novelty. The normal field is 24, but explicit keepers are never silently removed to
+meet that size. Search and Archive can continue afterward, but this Finals field does not
+change; returning to Finals resumes the same run.
 
 Every nominee appears once in four increasingly energetic rooms: **hush**, **pulse**,
 **lift**, and **arrival**. The first room deliberately crosses structurally distant work;
@@ -525,6 +537,9 @@ After all four rooms, Finals shows the top ten derived from preference and show-
 Press **copy** beside one, or **copy all 10**, to add the frozen works and any nested flows
 they need to the open scheme as ordinary unsaved edits. The ranking is rebuilt from the raw
 matches rather than stored as a mutable leaderboard.
+
+After recovering more work in Archive, press **new edition from Archive** on the completed
+results. It freezes a new archive-first field without rewriting the earlier Finals run.
 
 The earlier detailed labeling system is preserved in **review**. Select any past detailed
 judgment to stage its frozen flow again, revise its 1–5 score, tags or note, or press
