@@ -18,9 +18,10 @@ Nothing to type into a browser, and nothing else running alongside it that can t
 `npm run dev` is for working on the code, and it is the wrong thing to be running at a gig:
 it starts ten processes together and **any one of them stopping takes all of the others with
 it**, so a watcher falling over ends the show for a reason that has nothing to do with the
-wall. It also serves the renderer a second time on `:5473` with hot reloading attached —
-which is exactly what you want while building, and exactly what you do not want on a
-projector, because saving a file reloads the wall.
+wall. It opens the visual[flow] Electron app on the vite renderer at `:5473`, with hot
+reloading attached; the app starts and supervises its local backend itself. That is exactly
+what you want while building and exactly what you do not want on a projector, because saving
+a file updates the wall.
 
 **So on stage: `npm run visuals`. Never `:5473`.**
 
@@ -543,9 +544,10 @@ button, the window is not open. If the browser blocked it, allow pop-ups for the
 still works without it — it draws stand-in tracks so you can keep building.
 
 **`npm run dev` quits immediately.** Something is already on one of its ports — usually a
-visuals server left running from earlier.
+visuals app or standalone server left running from earlier.
 
-**The picture is missing something you just changed.** The wall runs the *built* renderer,
+**The picture is missing something you just changed.** Under `npm run dev`, the app runs the
+vite renderer and updates as you edit. On a show command the wall runs the *built* renderer,
 so a change reaches it when you build. `npm run visuals` does that first, every time; if you
 started the server another way, its first lines say so — `the renderer in dist/ is N minutes
 older than its source`. `npm run build:visuals` fixes it.
