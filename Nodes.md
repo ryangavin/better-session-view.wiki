@@ -28,13 +28,17 @@ holds it where it was.
 
 | node | family | what it does |
 |---|---|---|
+| [`array`](#array) | geometry | Repeat the space a picture is read in, and say which copy this point falls in. |
 | [`blend`](#blend) | transform | Combine a base picture and a top picture into one frame. |
 | [`colorway`](#colorway) | draw | The colourway that is up, as five colours named for the job each does. |
 | [`displace`](#displace) | geometry | Move the point by what a picture says, rather than by a fixed shape. |
 | [`field`](#field) | draw | A bounded procedural picture whose fixed work is charged before the graph reaches the GPU. |
+| [`figure`](#figure) | geometry | How far this point is from a shape, and how far along that shape it lies. |
 | [`flow`](#flow) | draw | Another saved flow, used whole as one picture inside this graph. |
+| [`form`](#form) | draw | A shape standing in space, lit by its own glow and drawn from a moving eye. |
 | [`fractal`](#fractal) | draw | A bounded iterative picture with an explicit GPU budget, offered as Mandelbrot or Julia. |
 | [`give`](#give) | the end | A signal this flow hands out. Used inside another flow, it becomes a named outlet on that face. |
+| [`glow`](#glow) | draw | Turn a number that is near at zero into a lit stroke, with a halo around it. |
 | [`grade`](#grade) | transform | Change the colour already at this point without moving the picture. |
 | [`halftone`](#halftone) | transform | Throw brightness away in a pattern that keeps the picture readable. |
 | [`image`](#image) | draw | A still image from the server media folder, uploaded once while its flow is drawn. |
@@ -49,6 +53,7 @@ holds it where it was.
 | [`point`](#point) | geometry | The position currently being drawn: zero in the middle, with distance and direction around it. |
 | [`polar`](#polar) | geometry | Split a position into its distance from the centre and direction around it. |
 | [`read`](#read) | numbers | Take one number off a picture, so what is drawn can drive what happens next. |
+| [`shade`](#shade) | draw | Turn a number into a colour by walking it along the colourway. |
 | [`song`](#song) | Ableton | A musical or structural fact about the song that is playing. |
 | [`source`](#source) | draw | A generated picture, drawn at a point and animated by the room. |
 | [`spread`](#spread) | transform | Read the picture several times around each point to blur, bloom, outline, or split it. |
@@ -57,7 +62,203 @@ holds it where it was.
 | [`tracks`](#tracks) | draw | Every playing track in the Live set, drawn in its assigned colour and mixed into one picture. |
 | [`value`](#value) | numbers | One reusable number that changes every inlet it is wired to. |
 | [`video`](#video) | draw | A muted video from the server media folder, decoded only while this flow is being drawn. |
-| [`wave`](#wave) | numbers | Turn a repeating phase into a useful motion shape. |
+
+## geometry
+
+*Moving the point a picture is read at*
+
+### `array`
+
+Repeat the space a picture is read in, and say which copy this point falls in.
+
+**Inlets**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `p` | point | — | The position to repeat. |
+| `count` | number | `0.25` | How many copies the space is repeated into. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `p` | point | The position within the copy this point falls in. |
+| `which` | number | A number naming the copy this point falls in. |
+
+### `displace`
+
+Move the point by what a picture says, rather than by a fixed shape.
+
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `map` | Push the point by a picture’s red and green, the way a displacement map is read. | — |
+| `curl` | Push the point in the direction a picture’s brightness names. | — |
+
+**Inlets**, on every mode
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `p` | point | — | The position to displace. |
+| `field` | colour | — | The picture whose colour decides which way this point moves. |
+| `amount` | number | `0.3` | How strongly the point or colour is changed. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `p` | point | The displaced position. |
+
+### `figure`
+
+How far this point is from a shape, and how far along that shape it lies.
+
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `circle` | A ring at a radius from the centre. | `size` |
+| `box` | The outline of a square, with its corners as round as you want them. | `size`, `corner` |
+| `line` | A straight segment through the centre, at an angle. | `turn`, `span` |
+| `arc` | Part of a circle, opened about straight up. | `size`, `sweep` |
+| `polygon` | The outline of a regular polygon, from a triangle to a twelve-sided figure. | `size`, `sides` |
+| `star` | A star whose radius falls from each point to the valley beside it. | `size`, `points`, `spike` |
+| `rose` | A rhodonea: petals wound out of the centre by a cosine of the angle. | `size`, `petals` |
+| `lissajous` | A closed figure traced by two crossing oscillations, walked segment by segment. | `size`, `ratio`, `turn` |
+
+**Inlets**, on every mode
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `p` | point | — | The position to measure from the shape. |
+
+**Inlets a mode brings with it**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `size` | number | `0.45` | How far the shape reaches from the centre. |
+| `corner` | number | `0.2` | How rounded the corners of the square are. |
+| `turn` | number | `0` | How far the shape is turned around the centre. |
+| `span` | number | `0.5` | How far the segment runs either side of the centre. |
+| `sweep` | number | `0.35` | How much of the circle the arc covers. |
+| `sides` | number | `0.2` | How many sides the polygon has, from three to twelve. |
+| `points` | number | `0.25` | How many points the star has, from three to twelve. |
+| `spike` | number | `0.5` | How deep the valleys between the points cut. |
+| `petals` | number | `0.3` | How many petals wind out of the centre. |
+| `ratio` | number | `0.35` | How the two oscillations divide against each other. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `d` | number | The distance from the shape, at zero on it. |
+| `along` | number | How far around or along the shape the nearest part of it lies. |
+
+**Costs** up to 32 of the 64 a flow may spend, depending on the mode.
+
+### `lens`
+
+Move the point a picture is read at, or apply a geometry effect at that moved point.
+
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `zoom` | Read the picture closer to or farther from its centre. | `by` |
+| `swirl` | Rotate the picture increasingly as it moves away from the centre. | `turn` |
+| `fold` | Mirror the picture into repeated sides around the centre. | `sides` |
+| `wobble` | Displace the picture with crossing waves. | `amount` |
+| `tile` | Repeat the picture across the frame. | `count` |
+| `mirror` | Reflect the picture across a movable line. | `line`, `angle` |
+| `kaleido` | Fold the picture into wedges and rotate them with the beat. | `energy`, `segments`, `spin` |
+| `twist` | Turn the picture more strongly toward its edges and sway it with the beat. | `energy`, `turn`, `sway` |
+| `ripple` | Send a wave from the centre that displaces the picture as it passes. | `energy`, `waves`, `depth`, `speed` |
+| `slice` | Cut the picture into horizontal bands and throw them sideways. | `energy`, `bands`, `throw` |
+| `pixelate` | Break the picture into blocks that resolve across the bar. | `energy`, `blocks`, `resolve` |
+| `creep` | Zoom continuously at a speed, for a point fed back into its own picture. | `grow` |
+
+**Inlets**, on every mode
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `p` | point | — | The position to transform. |
+| `c` | colour | — | The picture to read through the transformed position. |
+
+**Inlets a mode brings with it**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `by` | number | `0.5` | How far the picture is zoomed in or out. |
+| `turn` | number | `0.5` | How far, and in which direction, the picture rotates. |
+| `sides` | number | `0.2` | How many mirrored sides the point is folded into. |
+| `amount` | number | `0.3` | How strongly the point or colour is changed. |
+| `count` | number | `0.3` | How many times the picture repeats across the frame. |
+| `line` | number | `0.5` | Where the mirror line crosses the frame. |
+| `angle` | number | `0.5` | The angle of the mirror line around the frame. |
+| `energy` | number | the room | How strongly the room drives this movement or brightness. |
+| `segments` | number | `0.5` | How many mirrored wedges make up the kaleidoscope. |
+| `spin` | number | `0.5` | How much the kaleidoscope turns with the beat. |
+| `sway` | number | `0.5` | How much the twist rocks back and forth with the beat. |
+| `waves` | number | `0.5` | How many wave fronts cross the picture. |
+| `depth` | number | `0.5` | How far the ripple displaces the picture beneath it. |
+| `speed` | number | `0.5` | How quickly each ripple travels away from the centre. |
+| `bands` | number | `0.5` | How many horizontal bands the picture is cut into. |
+| `throw` | number | `0.5` | How far each sliced band is pushed sideways. |
+| `blocks` | number | `0.5` | How large the pixel blocks become. |
+| `resolve` | number | `0.5` | How far the blocks resolve back into the picture. |
+| `grow` | number | `0.5` | How fast the picture grows or shrinks, per second rather than per step. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `p` | point | The transformed position. |
+| `c` | colour | The input picture read at the transformed position. |
+
+### `place`
+
+Turn horizontal and vertical numbers into one position in the frame.
+
+**Inlets**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `x` | number | `0.5` | The horizontal position: zero at the left, one at the right. |
+| `y` | number | `0.5` | The vertical position: zero at the bottom, one at the top. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `p` | point | The position described by x and y. |
+
+### `point`
+
+The position currently being drawn: zero in the middle, with distance and direction around it.
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `p` | point | The current position in the frame. |
+
+### `polar`
+
+Split a position into its distance from the centre and direction around it.
+
+**Inlets**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `p` | point | — | The position to measure from the centre. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `radius` | number | The distance from the centre, from zero to one. |
+| `angle` | number | The direction around the centre, wrapped from zero to one. |
 
 ## transform
 
@@ -256,7 +457,7 @@ A bounded procedural picture whose fixed work is charged before the graph reache
 
 | inlet | signal | starts on | what it is for |
 |---|---|---|---|
-| `weave` | number | the beat | How tightly the pattern is woven. |
+| `weave` | number | where you are | How tightly the pattern is woven. |
 | `balls` | number | `0.4` | How many metaballs are active, from two through the bounded ceiling of seven. |
 | `apart` | number | `0.5` | How far the metaballs separate, ending in a fully spaced elliptical ring. |
 
@@ -286,6 +487,50 @@ Names one of your own flows, used whole.
 | outlet | signal | what comes out |
 |---|---|---|
 | `c` | colour | The picture produced by the nested flow. |
+
+### `form`
+
+A shape standing in space, lit by its own glow and drawn from a moving eye.
+
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `torus` | One ring of tube, seen from wherever the eye is. | — |
+| `rings` | Three rings on their own axes, precessing through each other on the beat. | `apart` |
+| `frame` | The twelve edges of a cube, drawn as rounded tubes. | `size` |
+| `lattice` | That cube repeated through space, so the eye flies through a scaffold of it. | `apart` |
+| `tube` | A helix winding away down a corridor the eye is inside. | `coil` |
+
+**Inlets**, on every mode
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `p` | point | — | Where in the frame the ray is cast from. |
+| `turn` | number | the beat | Where the eye stands around the form. |
+| `tilt` | number | `0.7` | How high the eye stands above the form. |
+| `dolly` | number | `0.4` | How far back the eye stands. |
+| `thick` | number | `0.3` | How thick the tube the form is drawn out of is. |
+| `flare` | number | `0.4` | How far the light bleeds off the tubes as the ray passes them. |
+| `chrome` | number | `0` | How much the surface reflects the room instead of glowing. |
+| `energy` | number | the room | How strongly the room drives this movement or brightness. |
+
+**Inlets a mode brings with it**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `apart` | number | `0.4` | How far the rings spread out of each other. |
+| `size` | number | `0.45` | How large the cube is around the eye. |
+| `apart` | number | `0.4` | How far apart the cells of the scaffold sit. |
+| `coil` | number | `0.35` | How tightly the helix winds as it goes away. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `c` | colour | The form, as a picture. |
+
+**Costs** 32 of the 64 a flow may spend.
 
 ### `fractal`
 
@@ -321,6 +566,41 @@ A bounded iterative picture with an explicit GPU budget, offered as Mandelbrot o
 | `c` | colour | The generated fractal picture. |
 
 **Costs** 32 of the 64 a flow may spend.
+
+### `glow`
+
+Turn a number that is near at zero into a lit stroke, with a halo around it.
+
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `neon` | A blown white filament inside a coloured halo, the way a lit tube reads. | `core`, `halo` |
+| `soft` | A plain falloff that keeps its colour, with no filament in the middle. | `halo` |
+| `band` | Brightest at a distance from the shape rather than on it, standing an outline off it. | `away`, `halo` |
+
+**Inlets**, on every mode
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `d` | number | where you are | How far this point is from the thing being lit. Nothing at zero. |
+| `energy` | number | the room | How strongly the room drives this movement or brightness. |
+
+**Inlets a mode brings with it**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `core` | number | `0.35` | How much of the light is blown filament against outer halo. |
+| `halo` | number | `0.35` | How far the light carries, from a hairline to a soft wash. |
+| `halo` | number | `0.45` | How far the light carries, from a hairline to a soft wash. |
+| `away` | number | `0.25` | How far off the shape the brightest part of the band stands. |
+| `halo` | number | `0.3` | How far the light carries, from a hairline to a soft wash. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `c` | colour | The light this distance makes, as a picture. |
 
 ### `image`
 
@@ -399,7 +679,7 @@ A bounded 2D light hung in the frame — a lamp, a beam, shafts, or caustics —
 | `spread` | number | `0.35` | How wide the cone opens. |
 | `blades` | number | `0.5` | How many distinct rays streak the fan. |
 | `haze` | number | `0.5` | How far the rays carry through the air. |
-| `weave` | number | the beat | How tightly the pattern is woven. |
+| `weave` | number | where you are | How tightly the pattern is woven. |
 | `glint` | number | `0.6` | How sharply the bright crossings flash. |
 
 **Outlets**
@@ -409,6 +689,31 @@ A bounded 2D light hung in the frame — a lamp, a beam, shafts, or caustics —
 | `c` | colour | The light, as a picture. |
 
 **Costs** up to 18 of the 64 a flow may spend, depending on the mode.
+
+### `shade`
+
+Turn a number into a colour by walking it along the colourway.
+
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `across` | Walk the whole colourway, from the first role through to the last. | — |
+| `heat` | Out of the dark, through the colour, into the accent and up to white. | — |
+
+**Inlets**, on every mode
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `n` | number | `0.5` | The number to look the colour up with. |
+| `amount` | number | `1` | The brightness and opacity of the colour that comes out. |
+| `energy` | number | the room | How strongly the room drives this movement or brightness. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `c` | colour | The colour this number lands on. |
 
 ### `source`
 
@@ -443,17 +748,17 @@ A generated picture, drawn at a point and animated by the room.
 
 | inlet | signal | starts on | what it is for |
 |---|---|---|---|
-| `columns` | number | the beat | How many columns divide the bar. |
-| `flight` | number | the beat | How far each ring flies before it dies. |
-| `weave` | number | the beat | How tightly the pattern is woven. |
-| `cover` | number | the beat | How much of the frame the field covers. |
-| `pulse` | number | the beat | Which musical division the flash lands on. |
-| `tiles` | number | the beat | How many tiles divide the frame. |
-| `spokes` | number | the beat | How many spokes fan around the centre. |
-| `arms` | number | the beat | How many arms wind out of the centre. |
-| `coil` | number | the beat | How tightly the arms coil as they leave the centre. |
-| `lines` | number | the beat | How many lines rule the frame. |
-| `shower` | number | the beat | How thickly the sparks fill the frame. |
+| `columns` | number | where you are | How many columns divide the bar. |
+| `flight` | number | where you are | How far each ring flies before it dies. |
+| `weave` | number | where you are | How tightly the pattern is woven. |
+| `cover` | number | where you are | How much of the frame the field covers. |
+| `pulse` | number | where you are | Which musical division the flash lands on. |
+| `tiles` | number | where you are | How many tiles divide the frame. |
+| `spokes` | number | where you are | How many spokes fan around the centre. |
+| `arms` | number | where you are | How many arms wind out of the centre. |
+| `coil` | number | where you are | How tightly the arms coil as they leave the centre. |
+| `lines` | number | where you are | How many lines rule the frame. |
+| `shower` | number | where you are | How thickly the sparks fill the frame. |
 
 **Outlets**
 
@@ -532,138 +837,6 @@ Names a video from your media folder.
 
 **Costs** 1 of the 64 a flow may spend.
 
-## geometry
-
-*Moving the point a picture is read at*
-
-### `displace`
-
-Move the point by what a picture says, rather than by a fixed shape.
-
-**Modes**
-
-| mode | what it does | inlets of its own |
-|---|---|---|
-| `map` | Push the point by a picture’s red and green, the way a displacement map is read. | — |
-| `curl` | Push the point in the direction a picture’s brightness names. | — |
-
-**Inlets**, on every mode
-
-| inlet | signal | starts on | what it is for |
-|---|---|---|---|
-| `p` | point | — | The position to displace. |
-| `field` | colour | — | The picture whose colour decides which way this point moves. |
-| `amount` | number | `0.3` | How strongly the point or colour is changed. |
-
-**Outlets**
-
-| outlet | signal | what comes out |
-|---|---|---|
-| `p` | point | The displaced position. |
-
-### `lens`
-
-Move the point a picture is read at, or apply a geometry effect at that moved point.
-
-**Modes**
-
-| mode | what it does | inlets of its own |
-|---|---|---|
-| `zoom` | Read the picture closer to or farther from its centre. | `by` |
-| `swirl` | Rotate the picture increasingly as it moves away from the centre. | `turn` |
-| `fold` | Mirror the picture into repeated sides around the centre. | `sides` |
-| `wobble` | Displace the picture with crossing waves. | `amount` |
-| `tile` | Repeat the picture across the frame. | `count` |
-| `mirror` | Reflect the picture across a movable line. | `line`, `angle` |
-| `kaleido` | Fold the picture into wedges and rotate them with the beat. | `energy`, `segments`, `spin` |
-| `twist` | Turn the picture more strongly toward its edges and sway it with the beat. | `energy`, `turn`, `sway` |
-| `ripple` | Send a wave from the centre that displaces the picture as it passes. | `energy`, `waves`, `depth`, `speed` |
-| `slice` | Cut the picture into horizontal bands and throw them sideways. | `energy`, `bands`, `throw` |
-| `pixelate` | Break the picture into blocks that resolve across the bar. | `energy`, `blocks`, `resolve` |
-| `creep` | Zoom continuously at a speed, for a point fed back into its own picture. | `grow` |
-
-**Inlets**, on every mode
-
-| inlet | signal | starts on | what it is for |
-|---|---|---|---|
-| `p` | point | — | The position to transform. |
-| `c` | colour | — | The picture to read through the transformed position. |
-
-**Inlets a mode brings with it**
-
-| inlet | signal | starts on | what it is for |
-|---|---|---|---|
-| `by` | number | `0.5` | How far the picture is zoomed in or out. |
-| `turn` | number | `0.5` | How far, and in which direction, the picture rotates. |
-| `sides` | number | `0.2` | How many mirrored sides the point is folded into. |
-| `amount` | number | `0.3` | How strongly the point or colour is changed. |
-| `count` | number | `0.3` | How many times the picture repeats across the frame. |
-| `line` | number | `0.5` | Where the mirror line crosses the frame. |
-| `angle` | number | `0.5` | The angle of the mirror line around the frame. |
-| `energy` | number | the room | How strongly the room drives this movement or brightness. |
-| `segments` | number | `0.5` | How many mirrored wedges make up the kaleidoscope. |
-| `spin` | number | `0.5` | How much the kaleidoscope turns with the beat. |
-| `sway` | number | `0.5` | How much the twist rocks back and forth with the beat. |
-| `waves` | number | `0.5` | How many wave fronts cross the picture. |
-| `depth` | number | `0.5` | How far the ripple displaces the picture beneath it. |
-| `speed` | number | `0.5` | How quickly each ripple travels away from the centre. |
-| `bands` | number | `0.5` | How many horizontal bands the picture is cut into. |
-| `throw` | number | `0.5` | How far each sliced band is pushed sideways. |
-| `blocks` | number | `0.5` | How large the pixel blocks become. |
-| `resolve` | number | `0.5` | How far the blocks resolve back into the picture. |
-| `grow` | number | `0.5` | How fast the picture grows or shrinks, per second rather than per step. |
-
-**Outlets**
-
-| outlet | signal | what comes out |
-|---|---|---|
-| `p` | point | The transformed position. |
-| `c` | colour | The input picture read at the transformed position. |
-
-### `place`
-
-Turn horizontal and vertical numbers into one position in the frame.
-
-**Inlets**
-
-| inlet | signal | starts on | what it is for |
-|---|---|---|---|
-| `x` | number | `0.5` | The horizontal position: zero at the left, one at the right. |
-| `y` | number | `0.5` | The vertical position: zero at the bottom, one at the top. |
-
-**Outlets**
-
-| outlet | signal | what comes out |
-|---|---|---|
-| `p` | point | The position described by x and y. |
-
-### `point`
-
-The position currently being drawn: zero in the middle, with distance and direction around it.
-
-**Outlets**
-
-| outlet | signal | what comes out |
-|---|---|---|
-| `p` | point | The current position in the frame. |
-
-### `polar`
-
-Split a position into its distance from the centre and direction around it.
-
-**Inlets**
-
-| inlet | signal | starts on | what it is for |
-|---|---|---|---|
-| `p` | point | — | The position to measure from the centre. |
-
-**Outlets**
-
-| outlet | signal | what comes out |
-|---|---|---|
-| `radius` | number | The distance from the centre, from zero to one. |
-| `angle` | number | The direction around the centre, wrapped from zero to one. |
-
 ## the end
 
 *What leaves the flow*
@@ -684,7 +857,7 @@ A signal this flow hands out. Used inside another flow, it becomes a named outle
 
 | inlet | signal | starts on | what it is for |
 |---|---|---|---|
-| `in` | number | the beat | The number this flow gives. |
+| `in` | number | where you are | The number this flow gives. |
 | `in` | point | — | The point this flow gives. |
 | `in` | colour | — | The picture this flow gives. |
 
@@ -720,18 +893,22 @@ A low-frequency oscillator that follows straight note divisions or runs freely i
 
 | mode | what it does | inlets of its own |
 |---|---|---|
-| `sine` | Rise and fall in one smooth sinusoidal cycle. | — |
+| `sine` | Rise and fall in one smooth sine wave. | — |
 | `triangle` | Rise and fall linearly with no jump at the cycle boundary. | — |
 | `saw` | Rise linearly and jump back to zero at the cycle boundary. | — |
+| `ramp` | Fall linearly and jump back to one at the cycle boundary. | — |
 | `square` | Stay at zero for half a cycle and one for the other half. | — |
+| `pulse` | Strike at the cycle boundary and decay away, like something hit. | — |
+| `noise` | Drift smoothly between random values rather than stepping between them. | — |
 | `sample-hold` | Choose one deterministic random value and hold it for a complete cycle. | — |
 
 **Inlets**, on every mode
 
 | inlet | signal | starts on | what it is for |
 |---|---|---|---|
-| `rate` | number | `0.5` | The note period when synced, or frequency from 0.05 to 20 Hz when free. |
-| `sync` | number | `1` | Follow Link beat at one; run on elapsed seconds at zero. *(a switch)* |
+| `clock` | number | the beat | The phase to run on. The beat, until something else is wired here. |
+| `rate` | number | `0.5` | The note period the clock is divided into when synced, or frequency from 0.05 to 20 Hz when free. |
+| `sync` | number | `1` | Divide the clock at one; ignore it and run on elapsed seconds at zero. *(a switch)* |
 | `phase` | number | `0` | Offset the oscillator by zero to one complete cycle. |
 
 **Outlets**
@@ -815,33 +992,6 @@ One reusable number that changes every inlet it is wired to.
 |---|---|---|
 | `n` | number | The number set on this node. |
 
-### `wave`
-
-Turn a repeating phase into a useful motion shape.
-
-**Modes**
-
-| mode | what it does | inlets of its own |
-|---|---|---|
-| `sine` | Rise and fall smoothly once per phase cycle. | — |
-| `saw` | Rise steadily and jump back to zero at the end of the cycle. | — |
-| `ramp` | Fall steadily and jump back to one at the end of the cycle. | — |
-| `square` | Switch between zero and one halfway through the cycle. | — |
-| `pulse` | Start at one and decay quickly toward zero. | — |
-| `noise` | Produce a smoothly changing irregular value from the phase. | — |
-
-**Inlets**, on every mode
-
-| inlet | signal | starts on | what it is for |
-|---|---|---|---|
-| `phase` | number | the beat | The position through the wave cycle. It follows the beat when unwired. |
-
-**Outlets**
-
-| outlet | signal | what comes out |
-|---|---|---|
-| `n` | number | The selected wave shape at the current phase. |
-
 ## Ableton
 
 *Three questions you can ask the set, and nothing else can answer*
@@ -855,7 +1005,7 @@ Live numbers describing where the music is right now.
 | mode | what it does | inlets of its own |
 |---|---|---|
 | `level` | The room's master meter, from silence to its current loudness. | — |
-| `beat` | Continuous musical beats. Feed it through a wave when you need a repeating shape. | — |
+| `beat` | Continuous musical beats. Wire it into an lfo when you need a repeating shape. | — |
 | `phase` | The current position through the bar, from its first beat to its last. | — |
 | `pulse` | A hit at the start of each beat that decays before the next one. | — |
 | `time` | Seconds since the renderer opened, for motion that should not lock to the music. | — |

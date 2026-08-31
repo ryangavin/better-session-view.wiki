@@ -81,6 +81,9 @@ on the canvas:
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **lfo** | a repeating number, synced to straight note divisions or running freely in hertz |
+| **figure**, **glow** and **shade** | how far you are from a shape, that distance as a lit stroke, and any number as a colour |
+| **array** | the frame repeated into copies, and a number saying which copy you are in |
+| **form** | a shape standing in 3D space — rings, a cube's edges, a corridor — drawn from a moving eye |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
 | **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other flows** | any flow you have made, whole, as one node |
@@ -88,8 +91,10 @@ on the canvas:
 **[Nodes](Nodes) is the full list**: every node, every mode, every inlet and what it starts
 on, generated from the rig itself so it cannot fall behind what the app does.
 
-**`lfo` makes a repeating control signal.** Choose `sine`, `triangle`, `saw`, `square`, or
-`sample-hold`; changing the shape keeps every cord in place. *Sync* is a switch on the node
+**`lfo` makes a repeating control signal.** Choose `sine`, `triangle`, `saw`, `ramp`,
+`square`, `pulse`, `noise` or `sample-hold`; changing the shape keeps every cord in place.
+*Clock* is the phase it runs on and reads the beat until you wire something there — and what
+you wire is still divided by *rate*, so a phase arriving once a bar can leave twice a bar. *Sync* is a switch on the node
 and a number inlet you can drive. On, *rate* steps through straight periods from `4/1` to
 `1/32`, including `1/8`; off, it runs exponentially from 0.05 to 20 Hz. The face prints the
 selected note period or Hz rather than an unexplained percent.
@@ -128,6 +133,44 @@ drifting layers cross. The lamp, beam and shafts hang where their `from` inlet s
 is deliberately in seconds rather than beats — haze and water do not dance in tempo. Like
 fields and fractals, each mode's fixed cost is declared to the compiler and lights are never
 offered as per-track pictures.
+
+**`figure`, `glow` and `shade` are how you draw a line.** `figure` does not draw anything —
+it tells you *how far this bit of the frame is from a shape*, and which shape is its mode:
+`circle`, `box`, `line`, `arc`, `polygon`, `star`, `rose` or `lissajous`. Wire that distance
+into `glow` and you have a lit stroke: `neon` is a blown white filament inside a coloured
+halo, *core* sets how much is filament and *halo* how far the light carries, from a hairline
+to a soft wash. `soft` is the same falloff with no filament, and `band` stands the brightest
+part *off* the shape so you get an outline around it.
+
+`figure`'s second outlet, *along*, is how far around or along the shape the nearest part of
+it lies — feed it to `shade` and the stroke is coloured by where it is rather than all one
+colour. `shade` turns any number into a colour off the colourway: `across` walks all five
+roles in order, `heat` goes out of the dark, through the colour, into the accent and up to
+white. Neither costs more than arithmetic, so unlike a fractal you can bloom them freely.
+Only `lissajous` is charged anything, because it is the one curve with no shortcut and has
+to be walked.
+
+**`array` repeats the frame and tells you which copy you are in.** `row` lays copies side by
+side, `grid` fills the frame with cells, `ring` turns them around the centre and `mirror`
+reflects every other one so the seams close. The second outlet, *which*, is the point: wire
+it into a size, a sweep, a phase or a colour and each copy does something slightly different.
+Twenty arcs each opening a little further is an arrangement; twenty identical arcs is a
+rubber stamp.
+
+**`form` is the one node that works in three dimensions.** `torus` is a single ring of tube,
+`rings` is three of them precessing through each other on the beat, `frame` is the twelve
+edges of a cube, `lattice` is that cube repeated through space so the eye flies through a
+scaffold of it, and `tube` puts you inside a corridor with a helix winding away down it.
+*Turn* is where the eye stands around the shape and drifts on its own until you wire it,
+*tilt* how high it stands, *dolly* how far back, and *thick* how heavy the tube is.
+
+*Flare* is its light. A form is lit by its own glow gathered along the way rather than by a
+`bloom` afterwards, which is why near tubes flare harder than far ones and a strand passing
+behind another glows through it — and why the editor refuses to put a form under `bloom`,
+`smear`, `edge` or `shift`, exactly as it refuses a fractal. It does not need one. Turn
+*chrome* up and the surface stops glowing and starts reflecting a room built out of your
+colourway instead, which is how you get polished metal without shipping an environment map.
+Two forms may be blended directly; a third will not fit.
 
 **`field` is the same safety rule for standard procedural algorithms.** `cells` is a
 nine-neighbour cellular-distance field, `clouds` is four fixed octaves of gradient noise,
@@ -243,7 +286,7 @@ somewhere else — a meter, the beat, one number you want in two places at once.
 and the row stays usable: drag to set its starting value, or shift-drag to set how far and in
 which direction the incoming number may move it. Unwire it and both settings are still where
 you left them. Its reading keeps moving with the combined number, at a display rate that does
-not make the whole graph redraw every frame. The room's *energy* and a wave's live *phase* are
+not make the whole graph redraw every frame. The room's *energy* and an lfo's live *clock* are
 live answers until you set or wire them, so they need no extra meter node. A `polar` radius or
 angle is different at every pixel, so a row driven by one names that outlet but shows no
 made-up number or fill.
@@ -273,7 +316,7 @@ so is any number you had set on one the new mode does not have. A `ripple` has *
 
 **A `place` builds a point out of two numbers**, which is the other direction from what the
 rest of geometry does: 0 to 1 across the frame in each, a half in each for the middle. Wire
-two waves or two track meters into one and you have a spot that moves with the music. It is
+two lfos or two track meters into one and you have a spot that moves with the music. It is
 the *same* spot everywhere in the frame, though, so a picture read at a place comes out as
 one flat colour — which is exactly what you want when you are after a colour rather than a
 picture, and never what you want on its own.
@@ -442,11 +485,11 @@ install a node into a running show.
 | **train** | choose which generated visual directions deserve a future |
 | **review** | browse detailed past judgments and recover their frozen flows |
 
-## Rolling a show
+## Randomising a show
 
-**roll** on the set page deals a fresh library from a seed: four new colourways and four
-freshly wired flows. Write the seed down and you can get that library back later; *undo roll*
-covers the one you just did.
+**randomize** on the set page deals a fresh library from a seed: four new colourways and four
+freshly wired flows. Write the seed down and you can get that library back later; *undo
+randomize* covers the one you just did.
 
 A dealt flow is one of **five shapes**, so a library stops rhyming with itself: a classic
 chain (a picture, moved about, then worked on), a fractal or procedural field carrying the
@@ -455,15 +498,58 @@ simpler chain, and a flow whose colour turns with the key of the song that is pl
 deal never wires what a machine might not have — no video files, no nested flows — and it
 budgets itself, so a dealt flow always draws.
 
-Every rolled colourway is **five colours in one harmony**: two of them loud, one a light tint
-to read edges against, and always something across the wheel from the base so a wall is never
-one colour with a gel on it. Lightness is evened out by hue, because a blue and a yellow at
-the same setting are not the same brightness and it is always the blues that vanish on a
-cheap lamp.
+### The colours
 
-The three chips beside the button choose how much of it lands. Turn `colours` off and a roll
+Every dealt colourway is **five colours in one harmony**, one per role: a loud **primary**, a
+**secondary** beside it, a **complement** from across the wheel taken just as loud, an
+**accent** for whatever gets drawn small, and a **chalk** — a light tint to read edges
+against. There is always something across the wheel from the base, so a wall is never one
+colour with a gel on it.
+
+It does not deal one palette and hand it to you. It deals forty and keeps the best, judged on
+four things a palette can only be wrong about *as a whole*: that the five colours are actually
+five colours and not three plus two near-misses, that the primary is the loudest thing in it,
+that there is a dominant warm or cool with something arguing against it, and that nothing has
+landed in the khaki. Nothing is ever too dark, either — a cheap projector has no black to work
+against, so the most vivid possible blue is the one nobody at the back can see.
+
+**The four colourways are also dealt against each other**, each taking its own part of the
+colour wheel. Four palettes that all came out amber are a wheel that does not look like it is
+turning.
+
+### Picking the light
+
+Beside each colourway is a **mood** — the light it gets dealt under.
+
+| mood | what you get |
+|---|---|
+| **any** | the whole wheel. What the dice always did. |
+| **neon** | electric, and as far apart as the wheel allows. |
+| **sunset** | warm-led — ambers, reds, magentas — answered from the blue side. |
+| **ice** | cool-led and light, like something lit from behind. |
+| **earth** | ochre, olive, rust, brick. The quiet one. |
+| **flare** | one colour, and the single bright thing that cuts across it. |
+
+A mood does not pick colours — the swatches are still yours to drag. It picks the
+*conditions*, and the rules do the rest inside them. Set a row to `ice` and every deal it ever
+gets, from either button, comes back cold. Rows left on `any` still spread themselves across
+the wheel; a row with a mood keeps its light instead.
+
+Two of the four you start with are already pinned — **ember** to sunset and **cold** to ice —
+so one press shows you both halves at once. Clear them if you would rather they roamed.
+
+### The dice beside a row
+
+Deals new colours for **that colourway alone**, in its own mood, leaving the rest of the
+library where it is. By the second evening three of the four are settled and the fourth is the
+one you are still fishing for, and the big button is the wrong size of gesture for that.
+
+### What lands
+
+The three chips beside the button choose how much of it lands. Turn `colours` off and a deal
 keeps the palette you settled on and re-deals the flows. A flow **you** built by hand is never
-touched — only the ones a previous roll wired get cleared.
+touched — only the ones a previous deal wired get cleared. Names and moods are yours, so
+neither is ever overwritten: what gets dealt is what is *inside* your colourways.
 
 ## Judging what gets dealt
 
