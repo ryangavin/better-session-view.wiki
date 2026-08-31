@@ -375,7 +375,7 @@ Starting Live's transport sets the one, so a set that stops between songs re-pha
 for free; press `1` for a set that never stops. Neither changes what is on screen — only
 when the next change happens.
 
-The read-only **Examples** scheme holds seventeen flows, deliberately unlike each other
+The read-only **Examples** scheme holds twenty-two flows, deliberately unlike each other
 because the fastest way to learn the canvas is to take one apart. A new install gets an
 ordinary editable `main` copied from Examples, so they are also the show you start with:
 
@@ -398,9 +398,25 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Star loom** | a bounded Julia set folded into a radial rosette, turning over long musical divisions |
 | **Switchyard** | cellular machinery and checker structure resolved into dark posterised linework |
 | **The lot** | three of the others at once — **Water** as the wash, **Vortex** folded into a window over it, and your set's outlines on top |
+| **Halo** | three tubes of light on their own axes, precessing through each other while the eye drifts round |
+| **Cage** | a chrome scaffold flown through, the eye pushing in and back over eight beats |
+| **Bloom** | a rose of lit line, struck on every beat, coloured along its own length and trailing its last frame |
+| **Fan** | sixteen arcs around the centre, each at its own radius and its own colour, turning across the bar |
+| **Signal** | a grid of lit panels that only exists on the flash |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
+
+**The last five are one family, and that is also on purpose.** They are glowing tube
+geometry — the thing normally bought as a folder of video files — and they are here because
+the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
+number is not a position, and a march is not a source. **Bloom** is the one to open first,
+because the whole picture in it is three nodes and everything after them is the ghost and
+the optics. **Fan** is the one that shows what `array` is for: pull the one cord from
+`which` into the arc's radius and sixteen arrangements collapse into one stamp repeated.
+What none of them are is a file — the loop is the beat rather than eight seconds of footage,
+the colour is your colourway rather than the render, and there is no resolution they were
+mastered at.
 
 **The lot** is the one to open if you want to know what the canvas can do: the three flows in
 it are three nodes, wired like any other picture. Anything you make can go inside another
