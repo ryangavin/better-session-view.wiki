@@ -1,5 +1,9 @@
 # Troubleshooting
 
+> **Hand-written, so it can fall behind.** The device's face and the app's status lines
+> change with the build; this page only changes when someone remembers. Where Live
+> disagrees with what is written here, Live is right.
+
 ## The status pill
 
 The status strip along the bottom shows the first thing the app is waiting for,
@@ -14,23 +18,23 @@ rather than making you combine two separate states.
 The app retries the connection about once a second, so a device that comes back is
 picked up without reloading the page.
 
-## The device's Status, in Live
+## The device's face, in Live
 
-| it says | it means |
+| Status says | it means |
 |---|---|
 | `Starting…` | the patcher loaded, Node hasn't booted |
 | `Waiting for Live` | listening, but the handshake with Live hasn't completed |
-| `No connections` | working, nothing attached — normal before you open the app |
-| `1 connection` / `3 connections` | that many windows are talking to it |
+| `Connected to Live` | working — normal, whether or not an app is attached |
 
 **Stuck on either of the first two? Options ▸ Max ▸ Open Max Window.** Every error and
 every timing line lands there. That's the first place to look for anything the app
 can't tell you.
 
-A count that stays at `No connections` after you've opened set[flow] means the app
-never reached the device — not that the device is broken. A count higher than the number
-of windows you *think* you have open is worth chasing too: one left on another desktop is
-still connected, and still writing.
+Under Status, a row per app — **set[flow]**, **visual[flow]**, **chart[flow]** — with a
+dot that lights while that app is connected. A dot that stays dark after you've opened
+the app means it never reached the device, not that the device is broken. And `plus 1
+more` under the rows means something you may not know about is attached: a second window
+left on another desktop is still connected, and still writing.
 
 Common causes:
 

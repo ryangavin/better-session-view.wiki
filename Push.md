@@ -1,5 +1,9 @@
 # Push
 
+> **Hand-written, so it can fall behind.** The device's face and the app's status lines
+> change with the build; this page only changes when someone remembers. Where Live
+> disagrees with what is written here, Live is right.
+
 **One encoder that walks your running order by name.** No laptop screen, no browser tab,
 no scrolling Live's Session View with a trackpad you can't see.
 
@@ -49,7 +53,7 @@ Restarting Push always re-reads them.
 
 - **Session Bridge has to be on a track Push can see**, and selected on Push, like any
   other device.
-- **The device must have finished loading.** Its Status reads `1 connection` or similar
-  once it's up — see [Troubleshooting](Troubleshooting).
+- **The device must have finished loading.** Its Status reads `Connected to Live` once
+  it's up — see [Troubleshooting](Troubleshooting).
 - **The bank is called `Songs`** and holds one encoder. If Push shows a second, empty
   bank, the device is an old build — reinstall it, see [Installing](Installing).
