@@ -85,6 +85,9 @@ on the canvas:
 | **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other flows** | any flow you have made, whole, as one node |
 
+**[Nodes](Nodes) is the full list**: every node, every mode, every inlet and what it starts
+on, generated from the rig itself so it cannot fall behind what the app does.
+
 **`lfo` makes a repeating control signal.** Choose `sine`, `triangle`, `saw`, `square`, or
 `sample-hold`; changing the shape keeps every cord in place. *Sync* is a switch on the node
 and a number inlet you can drive. On, *rate* steps through straight periods from `4/1` to
