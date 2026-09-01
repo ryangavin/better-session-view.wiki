@@ -413,6 +413,27 @@ from the colourway, or its original colour. Save it, drop a `model` node, and ch
 on that node. `color-a` and `color-b` start on the current colourway's primary and secondary
 colours, but they are real colour inlets, so another part of the graph can drive either one.
 
+The inspector also shows every image and texture slot in the GLB. Unsupported, external,
+unreadable or oversized images say why they will not decode. Each material has five bounded
+slots: **base colour**, **metal / rough**, **normal**, **occlusion** and **emissive**. A slot
+can use the picture authored in the GLB, go flat, or use a local PNG/JPEG imported with
+**import texture**. Local pictures are immutable library assets rather than paths that may
+change, and thumbnails show exactly which picture each slot uses.
+
+The **material laboratory** can mix texture detail with the active palette, use authored UVs
+or bounded triplanar projection, change wrap, UV scale/offset/rotation, normal and occlusion
+strength, and add rim, moving scan bands or quantised lighting. **Hold authored look** changes
+only the preview; release it and the exact unsaved recipe returns. These are fixed, inspected
+controls — there is no arbitrary shader box and nothing loads from a CDN while the show runs.
+Base colour and emissive maps are treated as colour; metallic/roughness, normal and occlusion
+maps remain data. Alpha masks, blended materials, double-sided surfaces and unlit materials
+follow the GLB.
+
+Press **publish** only beside the material numbers you want on every model node. Metallic,
+roughness, opacity, emissive strength, texture mix, normal/occlusion strength, UV controls and
+the three graphic effects can all become stable numeric inlets; the rest stays in Models
+instead of turning the node into a wall of knobs.
+
 Open **reusable lighting rig** to give the setup its stage lighting. **studio**, **void** and
 **neon** are starting rigs which you can edit. A setup can keep up to four directional, point or
 spot lights plus its environment; their colours can follow colourway roles or use authored
@@ -451,6 +472,13 @@ strength from the graph, and sends the car through the normal array, feedback, b
 grade nodes.
 The download happens only in this explicit authoring command; the show renders from local GLBs
 with no network dependency. Choose **model showcase** from the scheme shelf after it finishes.
+
+The limits are deliberate stage safety: at most two reachable model instances in a flow,
+five material maps per draw, four concurrent image decodes, 4,096 pixels on either image
+edge, and 256 MiB of decoded texture memory per GLB. Reused pictures share one upload across
+setups and instances, and leaving the graph releases model targets, shadows, decoded images
+and GPU textures. A missing or refused picture falls back to the material's flat factor and
+reports the reason instead of taking the rest of the flow down.
 
 ## The browser: flows on top, nodes below
 
