@@ -72,7 +72,7 @@ on the canvas:
 | | |
 |---|---|
 | **every playing track** | the Live set itself, drawn and mixed. Fire a scene and it changes |
-| **pictures** | plasma, rings, sparks, a tunnel, checker and rays — thirteen lightweight sources |
+| **pictures** | plasma, rings, sparks, a tunnel, checker, rays and traces — fourteen lightweight sources |
 | **field** | three bounded procedural algorithms: cells, clouds and metaballs |
 | **fractal** | one bounded iterative picture, with Mandelbrot and Julia modes |
 | **light** | four 2D lights: a lamp, a spotlight beam, sun shafts and water caustics |
@@ -199,6 +199,12 @@ maximum work to the compiler: all seven metaballs under a nine-tap bloom cost 63
 64 units and still fit. Fields are not per-track pictures, so their hidden loops never multiply
 by the number of playing tracks.
 
+**`traces` draws one connected field of rounded paths.** Every square joins its neighbours
+at the middle of each edge, while pockets of white light chase independently through the
+cyan network. *Tiles* moves from a few broad paths to a tight circuit field. It has constant
+work like checker and rays, so it remains safe in the per-track picture chooser and can be
+zoomed, warped, bloomed or driven by any ordinary number in the graph.
+
 **`image` keeps a still on the GPU without uploading it every frame.** Put `.png`, `.jpg`,
 `.jpeg`, `.webp`, or `.avif` files under `~/.openflow/visuals/media/`; set
 `OPENFLOW_VISUALS_MEDIA` before starting the visuals server to use another folder. Drop an
@@ -255,7 +261,7 @@ as their rows pass under. If a search or the port filter empties it, press **sho
 everything** to clear both at once — Escape clears just the search box.
 
 **Nodes are below**, one per row. Click the name and you get one. Click the **▸** on the
-left and its presets open underneath — click `source`'s and its thirteen lightweight pictures
+left and its presets open underneath — click `source`'s and its fourteen lightweight pictures
 appear; click `field`'s for the three bounded procedural ones. Each preset drops its node
 already set up.
 
