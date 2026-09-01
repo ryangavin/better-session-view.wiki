@@ -39,6 +39,10 @@ cells with the missing ones dimmed, because there the question is which of your 
 have a guitar stem — and a gap in a fixed strip is a shape you can scan a hundred rows
 for.
 
+The lanes share the height of the window between them, so four stems fill the same space
+six would. Opening a track lays the lanes out straight away and each waveform appears as
+its stem is read.
+
 ## The mixer
 
 Each lane has a mute (**M**), a solo (**S**) and a fader. Unity is where the fader rests,
@@ -72,9 +76,10 @@ Whatever is under the pointer stays under the pointer, so you zoom in on a fill 
 pointing at the fill.
 
 **It goes all the way to the samples.** Keep scrolling and the lanes stop drawing an
-envelope and start drawing the audio itself, and then — a few milliseconds across the
-screen — the individual sample points, with the line running between them and each
-channel drawn separately. That is the bottom, because there is nothing under a sample.
+envelope and start drawing the audio itself, and then — a fraction of a millisecond
+across the screen — the individual sample points, spaced a hand's width apart with the
+line running between them and each channel drawn separately. That is the bottom, because
+there is nothing under a sample.
 The button tells you where you are on the way down: `3:52`, `12s`, `140ms`, `4.4ms`.
 
 **It also goes out further than the whole song.** Keep zooming out past the point where
