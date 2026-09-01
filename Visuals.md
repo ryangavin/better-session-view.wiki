@@ -463,9 +463,13 @@ the model showcase once:
 npm --prefix visuals run model:showcase -- --install
 ```
 
-It downloads and verifies two assets from Khronos' glTF sample library, imports them into the
-local content-addressed store, then adds three reusable setups and two flows without changing
-the open scheme. **Models / kinetic fox duet** uses separate Run and Survey setups over one
+It downloads and verifies three assets from Khronos' glTF sample library, imports them into the
+local content-addressed store, then adds five reusable setups, one local texture and four flows
+without changing the open scheme. **Models / helmet material duality** combines faithful
+authored PBR and neon-grid setups over one Damaged Helmet GLB; **Models / helmet scan echoes**
+uses two palette-driven instances with published material modulation, a lens and frame feedback.
+The generated neon grid is an immutable content-addressed local texture rather than flow data.
+**Models / kinetic fox duet** uses separate Run and Survey setups over one
 skinned Fox GLB and gives the two setups distinct palette-driven rigs. **Models / toy car light
 trails** maps three material groups, uses an authored camera, modulates its published key-light
 strength from the graph, and sends the car through the normal array, feedback, blend, bloom and
