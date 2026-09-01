@@ -195,13 +195,18 @@ moves that hierarchy independently of the camera. Both tumbles return to exactly
 pose at the end of the control, so wiring a phase or an LFO makes a seamless loop.
 
 Loom is the fly-through version of that construction. Each repeated cell contains three
-orthogonal bundles of four rounded loops. *Apart* opens air between the members, *cells*
-sets their spacing and *travel* advances through exactly four cells while the eye completes
-one closed sway. Because the geometry itself repeats, position, heading and roll all meet at
-the seam while foreground members still occlude the ones behind them.
+orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
+radius as it follows its rounded path, with a different phase on each axis; tubes therefore
+pass in front of one another without fusing into crystalline joints or being cut into short
+pieces. Its polished material keeps the broad room reflection dark but retains narrow glints,
+which makes black chrome rather than silver bars. *Apart* opens air between the members,
+*cells* sets their spacing and *travel* advances through exactly four cells while the eye
+completes one closed sway. Because the geometry itself repeats, position, heading and roll
+all meet at the seam while foreground members still occlude the ones behind them.
 
 Relief is a different physical family, not the flat `traces` picture pulled into perspective.
-Its four deterministic module types are shallow solids with broad faces, bevels and real
+Its deterministic grammar contains nested U modules, closed frames, elbows, stepped hooks
+and paired circular arcs. All five are shallow solids with broad faces, bevels and real
 sidewalls; cells rotate and vary in extrusion but do not boil into new identities as the
 camera moves. *Tiles* sets module density, *raise* sets extrusion and *travel* follows a
 closed path over the wall. This is what makes a close shot reveal depth instead of larger
