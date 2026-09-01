@@ -97,6 +97,12 @@ you put it.
 Zoom is a view, not a setting. It is not kept when you switch songs or reload the window
 — unlike the mix itself and where you left the playhead, which are.
 
+**The grid follows you in.** At the width of a song you get a line every four bars; as
+you zoom the lines subdivide — bars, then beats, then eighths and sixteenths, down to
+sixty-fourths when you're looking at a single drum hit. Every line is a real division, so
+whatever you can see is something you could play to, and bar lines stay brighter than
+beats so you always know which is which.
+
 ## Where the grid comes into it
 
 Zooming in is what makes the warp lane worth reading. The bar lines are the grid's claim
