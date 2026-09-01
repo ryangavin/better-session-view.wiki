@@ -77,6 +77,12 @@ screen — the individual sample points, with the line running between them and 
 channel drawn separately. That is the bottom, because there is nothing under a sample.
 The button tells you where you are on the way down: `3:52`, `12s`, `140ms`, `4.4ms`.
 
+**It also goes out further than the whole song.** Keep zooming out past the point where
+the song fills the lane and it keeps shrinking, down to about a quarter of the width —
+useful when you want the shape of the whole thing with room around it. The time either
+side isn't part of the song, so it's shaded, and the ruler counts backwards through it:
+bar 1, then 0, then −7. Same idea as scrolling left of the start in an arrangement.
+
 The slice ruler, the warp lane and every stem move together, because there is one
 timeline under all of them. **While the song is playing the view follows the playhead**,
 paging on when the head reaches the edge rather than sliding continuously under it. It
