@@ -6,11 +6,10 @@ them.
 
 ## The first separation sets itself up
 
-mix[flow] separates on your own machine, and the thing that does the separating is a
-few hundred megabytes of Python that the app installs the first time you press
-**Generate stems**. You don't install anything and there's nothing to configure — the
-progress bar just spends its first few minutes saying *downloading the engine* before it
-starts on the song.
+mix[flow] separates and transcribes on your own machine, through a Python engine the app
+installs the first time you press **Generate stems** or **Transcribe**. You don't install
+anything and there's nothing to configure. The first job's progress spends its first few
+minutes saying *downloading the engine* before it starts on the song.
 
 It happens once. After that every separation goes straight to work, and a new version of
 the app reuses what's already there. The first time you use a particular *model* there's
@@ -62,6 +61,45 @@ hear, and says *solo* when a solo is the reason.
 is nothing to put back.
 
 Clicking anywhere in a lane moves the playhead there. `Space` starts and stops.
+
+## Turning the bass stem into MIDI and tab
+
+The **Bass** lane has one instrument-specific action: **Transcribe**. It listens to the
+separated bass stem and writes both pitched MIDI and readable bass tab.
+
+First enter the open strings **from low to high, with octaves**. For example:
+
+```
+E1 A1 D2 G2
+B0 E1 A1 D2 G2
+Db1 Gb1 B1 E2
+```
+
+The field starts empty on purpose. mix[flow] does not assume a four-string in standard
+tuning when the instrument could be a five-string, drop-tuned, or detuned for the set.
+Press Enter or **Transcribe** once the tuning is valid.
+
+The lane shows which stage is running and gives you **Cancel**. Separation and
+transcription use the same local engine, so only one of them runs at a time. When it is
+done, the summary distinguishes pitched notes from muted or uncertain attacks:
+
+- a fret number is a detected pitch placed on your tuning;
+- `x` is an attack the tracker heard but could not defend as a pitch;
+- `?` is a detected pitch outside the playable range of the tuning you entered.
+
+**Reveal** opens the result folder containing `bass.mid`, `bass.tab.txt`, and the detailed
+transcription record. MIDI contains pitched notes at their measured times. Tab includes
+the `x` and `?` marks as well, so uncertainty is visible instead of silently guessed.
+
+Press **Again** after changing the tuning and mix[flow] reuses the detected notes; it does
+not listen through the whole song again. If the song has a trustworthy automatic grid,
+tab is written in four-bar blocks at the nearest sixteenth. Otherwise it uses exact onset
+times rather than drawing tidy tab against a grid it does not trust.
+
+One low-edge limitation is worth knowing: the pitch model begins at C1. An open B0 on a
+five-string is just below that and can be reported near C1. Slides, hammer-ons and
+pull-offs without a new attack can also remain one note. Treat the result as a fast
+working transcription to listen through, not as a score recovered from ground truth.
 
 ## Zooming
 
