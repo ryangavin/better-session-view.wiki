@@ -47,6 +47,7 @@ holds it where it was.
 | [`lfo`](#lfo) | numbers | A low-frequency oscillator that follows straight note divisions or runs freely in hertz. |
 | [`light`](#light) | draw | A bounded 2D light hung in the frame — a lamp, a beam, shafts, or caustics — priced like a field. |
 | [`math`](#math) | numbers | Combine two numbers with one arithmetic operation. |
+| [`model`](#model) | draw | A reusable setup made from an inspected GLB in the model library. |
 | [`out`](#out) | the end | The finished picture that leaves this flow for the wall or another flow. |
 | [`place`](#place) | geometry | Turn horizontal and vertical numbers into one position in the frame. |
 | [`playback`](#playback) | Ableton | Live numbers describing where the music is right now. |
@@ -72,12 +73,29 @@ holds it where it was.
 
 Repeat the space a picture is read in, and say which copy this point falls in.
 
-**Inlets**
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `row` | Copies side by side across the frame, numbered from left to right. | `count` |
+| `grid` | Copies in a grid of cells, each cell holding a stable number of its own. | `count` |
+| `ring` | Copies turned around the centre, each in its own wedge. | `count`, `turn` |
+| `mirror` | The same ring, with every other copy reflected so the seams close. | `count` |
+
+**Inlets**, on every mode
 
 | inlet | signal | starts on | what it is for |
 |---|---|---|---|
 | `p` | point | — | The position to repeat. |
+
+**Inlets a mode brings with it**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
 | `count` | number | `0.25` | How many copies the space is repeated into. |
+| `count` | number | `0.3` | How many copies the space is repeated into. |
+| `count` | number | `0.35` | How many copies the space is repeated into. |
+| `turn` | number | `0` | How far the whole arrangement is turned. |
 
 **Outlets**
 
@@ -506,16 +524,32 @@ A shape standing in space, lit by its own glow and drawn from a moving eye.
 | `rings` | Three rings on their own axes, precessing through each other on the beat. | `apart` |
 | `frame` | The twelve edges of a cube, drawn as rounded tubes. | `size` |
 | `lattice` | That cube repeated through space, so the eye flies through a scaffold of it. | `apart` |
-| `tube` | A helix winding away down a corridor the eye is inside. | `coil` |
+| `weave` | Rounded rectangular loops layered through three planes and tumbled as one object. | `apart`, `corner`, `tumble` |
+| `loom` | Bundles of rounded loops repeated through space while the eye travels inside them. | `apart`, `cells`, `travel` |
+| `orbits` | Nested rings on fixed crossing planes, enclosed by one large orbit. | `nest`, `tumble` |
+| `relief` | A wall of bevelled frames, U modules, hooks and paired arcs while the eye travels over it. | `tiles`, `raise`, `travel` |
+| `iris` | A lens-shaped shell enclosing a bank of parallel edge-on ribs. | `ribs`, `open`, `phase` |
+| `truss` | Parallel rounded-rectangle rails crossing around three planes as one cuboid armature. | `apart`, `corner`, `tumble` |
+| `rotor` | Open swept blades repeated around the throat of a double-domed turbine cage. | `blades`, `sweep`, `tumble` |
+| `armillary` | A dark central body inside a precessing nested ring bank and three gimbal hoops. | `ribs`, `nest`, `tumble` |
+| `gyre` | Paired nested rounded hoops turning through each other as a symmetric chrome gyroscope. | `nest`, `corner`, `tumble` |
+| `astrolabe` | Three to seven flat metal gimbals locked into one rigidly tumbling sculpture. | `members`, `spread`, `tumble` |
+| `rosette` | Circular hoops hinged around one axis, opening from a radial wreath into crossed petals. | `petals`, `spread`, `tumble` |
+| `corolla` | Coaxial banks of tangent rounded loops and circular hoops opening into a layered flower. | `petals`, `corner`, `open` |
+| `spindle` | Open coaxial hoop rails widening away from a narrow waist while their gaps circulate. | `ribs`, `reach`, `phase` |
+| `meridian` | Two pole-sharing banks of complete elliptical rails in permanent vertical planes. | `ribs`, `bow`, `phase` |
+| `vault` | Perpendicular dense stacks of broad and portrait rounded loops forming a vault and arcade. | `ribs`, `arch`, `phase` |
+| `graticule` | A prolate cage of complete meridians enclosing an inset equatorial hoop barrel. | `ribs`, `belt`, `phase` |
+| `tube` | A helix winding away down a corridor the eye is inside. | `coil`, `radius`, `travel` |
 
 **Inlets**, on every mode
 
 | inlet | signal | starts on | what it is for |
 |---|---|---|---|
 | `p` | point | — | Where in the frame the ray is cast from. |
-| `turn` | number | the beat | Where the eye stands around the form. |
-| `tilt` | number | `0.7` | How high the eye stands above the form. |
-| `dolly` | number | `0.4` | How far back the eye stands. |
+| `turn` | number | the beat | Where the eye stands around the form, or its roll on a travelling form. |
+| `tilt` | number | `0.7` | How high the eye stands, or how its travelling path leans. |
+| `dolly` | number | `0.4` | How far back the eye stands, or its offset from a travelling path. |
 | `thick` | number | `0.3` | How thick the tube the form is drawn out of is. |
 | `flare` | number | `0.4` | How far the light bleeds off the tubes as the ray passes them. |
 | `chrome` | number | `0` | How much the surface reflects the room instead of glowing. |
@@ -528,7 +562,56 @@ A shape standing in space, lit by its own glow and drawn from a moving eye.
 | `apart` | number | `0.4` | How far the rings spread out of each other. |
 | `size` | number | `0.45` | How large the cube is around the eye. |
 | `apart` | number | `0.4` | How far apart the cells of the scaffold sit. |
+| `apart` | number | `0.45` | How far the parallel rectangular loops sit from each other. |
+| `corner` | number | `0.55` | How round each rectangular loop becomes. |
+| `tumble` | number | `0` | How far the complete woven object has tumbled. |
+| `apart` | number | `0.45` | How far the parallel members in every bundle sit apart. |
+| `cells` | number | `0.52` | How far apart the repeated woven cells sit. |
+| `travel` | number | `0` | How far the eye has travelled through the repeating loom. |
+| `nest` | number | `0.55` | How far the inner orbit radii step down from the enclosing one. |
+| `tumble` | number | `0` | How far the complete orbital object has tumbled. |
+| `tiles` | number | `0.48` | How tightly the relief modules repeat across the plane. |
+| `raise` | number | `0.5` | How deeply the bevelled modules are extruded. |
+| `travel` | number | `0` | How far the eye has travelled around its closed path. |
+| `ribs` | number | `0.58` | How tightly the parallel rings fill the shell. |
+| `open` | number | `0.55` | How far the internal rings open inside the shell. |
+| `phase` | number | `0` | Where the ribs sit between their edge-on bank and crossed pair. |
+| `apart` | number | `0.45` | How far the four rails of each rectangular face sit apart. |
+| `corner` | number | `0.55` | How round the rectangular face rails become. |
+| `tumble` | number | `0` | Where the complete truss sits on its closed rigid oscillation. |
+| `blades` | number | `0.55` | How many open blades repeat around the rotor throat. |
+| `sweep` | number | `0.65` | How far the blade sides curl and rise through the double dome. |
+| `tumble` | number | `0` | Where the complete rotor sits on its closed rigid tumble. |
+| `ribs` | number | `0.62` | How many coplanar hoops fill the nested central bank. |
+| `nest` | number | `0.62` | How far the bank extends from its dark central body. |
+| `tumble` | number | `0` | Where the bank and three gimbals sit on their closed precession. |
+| `nest` | number | `0.52` | How far the nested rounded hoops step down inside each other. |
+| `corner` | number | `0.68` | How round the gyroscope hoops become. |
+| `tumble` | number | `0` | Where the paired hoop families sit on their closed counter-motion. |
+| `members` | number | `0.58` | How many fixed circular gimbals are present. |
+| `spread` | number | `0.48` | How quickly the nested gimbal radii step down. |
+| `tumble` | number | `0` | Where the sculpture sits on its closed rigid tumble. |
+| `petals` | number | `0.42` | How many permanent hinged hoops repeat around the axis. |
+| `spread` | number | `0.35` | How far hinges open outward as the hoops shrink into a wreath. |
+| `tumble` | number | `0` | Where the shared hinge mechanism sits on its closed cycle. |
+| `petals` | number | `0.58` | How many permanent members repeat in each coaxial bank. |
+| `corner` | number | `0.48` | How round or faceted the outer bank loops become. |
+| `open` | number | `0` | Where both hinge banks sit on their closed compact-to-flower cycle. |
+| `ribs` | number | `0.58` | How many permanent open hoops are stacked around the waist. |
+| `reach` | number | `0.62` | How far the outer hoop radii expand beyond the waist. |
+| `phase` | number | `0` | Where the open ends sit on their closed circulation. |
+| `ribs` | number | `0.58` | How many permanent planes meet at each lobe pair of poles. |
+| `bow` | number | `0.7` | How far each complete rail bows sideways between its shared poles. |
+| `phase` | number | `0` | Where the upper and lower banks sit in their counter-rotation. |
+| `ribs` | number | `0.62` | How many permanent rounded loops fill each perpendicular stack. |
+| `arch` | number | `0.68` | How round and tall the vault and central arcade become. |
+| `phase` | number | `0` | Where the two complete loop stacks sit on their closed counter-rock. |
+| `ribs` | number | `0.58` | How many permanent meridians and latitude hoops construct the globe. |
+| `belt` | number | `0.52` | How far the finite inner hoop barrel spreads away from the equator. |
+| `phase` | number | `0` | Where the meridian planes and rail lighting sit in their closed cycle. |
 | `coil` | number | `0.35` | How tightly the helix winds as it goes away. |
+| `radius` | number | `0.35` | How far the helix runs from the corridor axis. |
+| `travel` | number | the beat | How far the eye has travelled through the repeating helix. |
 
 **Outlets**
 
@@ -696,6 +779,26 @@ A bounded 2D light hung in the frame — a lamp, a beam, shafts, or caustics —
 
 **Costs** up to 18 of the 64 a flow may spend, depending on the mode.
 
+### `model`
+
+A reusable setup made from an inspected GLB in the model library.
+
+**Inlets**
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `p` | point | — | Where in the rendered model picture to read. |
+| `color-a` | colour | — | The setup’s first externally controllable material colour. |
+| `color-b` | colour | — | The setup’s second externally controllable material colour. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `c` | colour | The depth-rendered model as a colour source. |
+
+**Costs** 1 of the 64 a flow may spend.
+
 ### `shade`
 
 Turn a number into a colour by walking it along the colourway.
@@ -743,6 +846,7 @@ A generated picture, drawn at a point and animated by the room.
 | `sparks` | A field of cells that fire on their own beats and drift as they fade. | `shower` |
 | `checker` | Alternating square tiles that flip on a musical division. | `tiles` |
 | `rays` | Alternating angular beams turning around the centre on the beat. | `spokes` |
+| `traces` | Connected rounded paths with pockets of light chasing through the field. | `tiles` |
 
 **Inlets**, on every mode
 
@@ -795,6 +899,7 @@ Every playing track in the Live set, drawn in its assigned colour and mixed into
 | `sparks` | Draw every playing track as a drifting field of sparks. | — |
 | `checker` | Draw every playing track as alternating square tiles. | — |
 | `rays` | Draw every playing track as rotating angular beams. | — |
+| `traces` | Draw every playing track as connected rounded paths with chasing light. | — |
 
 **Inlets**, on every mode
 

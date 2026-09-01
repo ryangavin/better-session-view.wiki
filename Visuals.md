@@ -78,6 +78,7 @@ on the canvas:
 | **light** | four 2D lights: a lamp, a spotlight beam, sun shafts and water caustics |
 | **image** | a still from the rig's media folder, framed to cover or contain |
 | **video** | a muted file from the rig's media folder, looping or playing once |
+| **model** | a reusable setup made from an ordinary imported GLB, with the controls you chose |
 | **lens** | eleven ways to move the point a picture is read at — zoom, fold, kaleido, ripple, slice |
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **lfo** | a repeating number, synced to straight note divisions or running freely in hertz |
@@ -387,6 +388,31 @@ and puts the decoder error in the status panel instead of taking the flow down.
 The tiny picture on a node face leaves video transparent so ten live thumbnails cannot start
 ten decoders; click it and the large bench plays the real frame.
 
+**`model` renders an imported 3D scene as an ordinary picture in the graph.** Open the
+**Models** drawer above the node browser and press **import GLB**. The file does not need an
+OpenFlow manifest or another file beside it. The inspector shows its hierarchy and transforms,
+meshes and named morphs, skins and joints, animation clips and channels, materials, cameras and
+lights. Press **new setup** to turn those discovered facts into something reusable.
+
+A setup is the small face you want to perform with, not a dump of the file. Publish selected
+node movements, morphs, animation clips or material properties; give each a useful display
+name, range and starting position; and map each material to `color-a`, `color-b`, another role
+from the colourway, or its original colour. Save it, drop a `model` node, and choose the setup
+on that node. `color-a` and `color-b` start on the current colourway's primary and secondary
+colours, but they are real colour inlets, so another part of the graph can drive either one.
+
+Two nodes may use the same setup and still hold different values, ranges and cords. Renaming a
+published control does not cut those cords: its hidden address stays the same. The GLB bytes,
+the reusable setup and each flow's instance are stored separately, so another setup can reuse
+the same large file without copying it.
+
+Importing changed bytes makes a new immutable revision; it does not quietly move old setups.
+Choose **reconcile asset revision** on a setup and decide where every published control,
+material mapping and camera goes in the replacement. Only that explicit action moves it.
+Missing or invalid models draw transparent and put an error in the panel without taking the
+rest of the flow down. A flattened flow may reach at most two model instances; parked model
+nodes allocate nothing.
+
 ## The browser: flows on top, nodes below
 
 The column down the left is **two shelves under one search box**, and the split is the
@@ -414,6 +440,11 @@ everything** to clear both at once — Escape clears just the search box.
 left and its presets open underneath — click `source`'s and its fourteen lightweight pictures
 appear; click `field`'s for the three bounded procedural ones. Each preset drops its node
 already set up.
+
+**Models sit between the flow shelf and the node rows.** Import and inspect assets there,
+create or edit a reusable setup there, then choose that setup on a `model` node below. A setup
+belongs to the model library, so editing it updates every instance; the settings and cords on
+each placed node still belong to that flow.
 
 **On the right of every row is what it takes and what it gives**: `p n c → p n c`, with the
 ones that node has not got greyed out. The colours are the same blue, amber and purple the
