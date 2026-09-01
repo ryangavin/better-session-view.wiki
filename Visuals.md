@@ -181,7 +181,8 @@ edges of a cube, `lattice` is that cube repeated through space so the eye flies 
 scaffold of it, `weave` crosses twelve rounded rectangular loops through three planes,
 `loom` repeats those three loop bundles through space, `orbits` nests an enclosing ring and
 smaller rings across fixed crossing planes, `relief` builds a wall of bevelled frames, U
-modules, elbows and hooks, and `tube` puts you inside a corridor with a helix winding away.
+modules, elbows and hooks, `iris` encloses a barrel of hoops in a lens-shaped shell, and
+`tube` puts you inside a corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -211,6 +212,15 @@ sidewalls; cells rotate and vary in extrusion but do not boil into new identitie
 camera moves. *Tiles* sets module density, *raise* sets extrusion and *travel* follows a
 closed path over the wall. This is what makes a close shot reveal depth instead of larger
 pixels.
+
+Iris is a finite barrel of circular hoops inside an exact lens shell. *Ribs* packs the hoops
+more tightly, *open* changes their radius and *phase* runs one closed construction cycle. At
+the seam the whole bank is edge-on; toward the midpoint it gives way to a symmetric pair of
+rigid tilted hoops whose projections overlap, then closes back to the identical bank. The
+hoops keep a permanent barrel profile instead of inflating as a wave, so the silhouette reads
+as one built object. Its hottest light stays in the pale colourway role rather than bleaching
+to neutral white, while the two sides of the shell tube take accent and primary colours for
+an orange/cyan spectral fringe tied to the surface.
 
 *Flare* is its light. A form is lit by its own glow gathered along the way rather than by a
 `bloom` afterwards, which is why near tubes flare harder than far ones and a strand passing
