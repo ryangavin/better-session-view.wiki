@@ -12,6 +12,7 @@
 - [Visuals](Visuals)
 - [Nodes](Nodes)
 - [The chart](The-chart)
+- [Mixing stems](Mixing-stems)
 - [Undo](Undo)
 - [Keyboard reference](Keyboard-reference)
 - [Troubleshooting](Troubleshooting)
