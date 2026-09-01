@@ -185,8 +185,9 @@ modules, elbows and hooks, `iris` encloses a barrel of hoops in a lens-shaped sh
 crosses the layered rectangular faces of a cuboid, `rotor` crosses counter-wound turbine
 blades around an open throat, `armillary` precesses a nested ring bank and three broad gimbals
 around a dark sphere, `gyre` counter-rotates nested rounded hoops, `astrolabe` rigidly tumbles
-flat circular metal gimbals around a compact inner knot, and `tube` puts you inside a
-corridor with a helix winding away.
+flat circular metal gimbals around a compact inner knot, `rosette` opens circular hoops on
+radial hinges, `corolla` opens two coaxial banks of tangent loops, and `tube` puts you inside
+a corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -244,7 +245,24 @@ metal reflects cyan, magenta, warm and white studio panels so colour travels alo
 it turns instead of being painted onto the frame. Two `mirror` lenses after the form produce
 the exact bilateral Xenon 96 treatment without changing its 3D topology.
 
-Loom is the fly-through version of that construction. Each repeated cell contains three
+Rosette places between five and twenty-four equal circular hoops on permanent radial hinges.
+*Petals* alone changes the real member count. *Spread* moves the hinges outward while shrinking
+the circles, opening the axis-crossing construction into a hollow wreath without replacing its
+members at a hidden threshold. *Tumble* drives one closed hinge motion and a synchronized camera
+push: the whole wreath is visible while flat, then its standing rails extend beyond the frame.
+Every hoop is evaluated as real thin emissive wire, so crossings retain front, back and a bright
+filament core instead of becoming a mirrored drawing. The **Rosette** example uses twelve of
+those hoops for Xenon 05's alternating lace ring, dense central star and frame-crossing rails.
+
+Corolla is a different two-bank mechanism. Ten to fourteen rounded outer loops and circular
+inner hoops begin in tangent planes around a hollow torus, like links around a necklace. As
+*open* advances, both banks enlarge and turn face-on; the outer loops also twist together into
+a pinwheel while the inner circles open by a separate angle into the smaller turbine. *Petals*
+sets the permanent sector count and *corner* changes only the outer loop profile. The **Corolla**
+example reconstructs Xenon 78's compact luminous cage and its large two-layer flower as two poses
+of the same controllable 3D members rather than two pieces of footage.
+
+Loom is the fly-through version of weave. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
 radius as it follows its rounded path, with a different phase on each axis; tubes therefore
 pass in front of one another without fusing into crystalline joints or being cut into short
@@ -527,11 +545,13 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Orbital** | the same construction reduced to four members for Xenon 01's sparse interlocked hoops |
 | **Prism** | neutral Astrolabe metal reflecting the spectral studio treatment of Xenon 34 |
 | **Symmetry** | a seven-member spectral Astrolabe mirrored across both frame axes into Xenon 96's diamonds, eyes and butterflies |
+| **Rosette** | twelve thin circular hoops opening on radial hinges through Xenon 05's lace ring, dense star and frame-crossing petals |
+| **Corolla** | tangent rounded-loop and circular-hoop banks opening from Xenon 78's hollow torus into its two-layer pinwheel flower |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last fourteen are one family, and that is also on purpose.** They are controllable
+**The last sixteen are one family, and that is also on purpose.** They are controllable
 luminous geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
