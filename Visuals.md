@@ -188,7 +188,8 @@ around a dark sphere, `gyre` counter-rotates nested rounded hoops, `astrolabe` r
 flat circular metal gimbals around a compact inner knot, `rosette` opens circular hoops on
 radial hinges, `corolla` opens two coaxial banks of tangent loops, `spindle` circulates the
 ends of a coaxial open-hoop stack, `meridian` counter-rotates two pole-sharing elliptical rail
-banks, and `tube` puts you inside a corridor with a helix winding away.
+banks, `vault` counter-rocks perpendicular D-loop stacks into a broad dome and central arcade,
+and `tube` puts you inside a corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -282,6 +283,16 @@ count, *bow* changes their horizontal reach and *phase* counter-rotates both ban
 plane spacing. Closed light waves travel around each same ellipse while a cyan strip-lit room moves
 over its surface. The **Meridian** example keeps those controls independent and closes without
 creating, deleting or masking a member.
+
+Vault uses two finite perpendicular banks of complete D-loops for Xenon 62. Nine broad members
+occupy nearby depth planes; each follows an upper elliptical arch and comes back across the visible
+low waist. Fifteen transverse portrait members form the central arcade. Their fixed crown hierarchy
+makes the centre rails taller and the outside rails progressively lower, so the rounded top and
+fanned legs are projections of persistent 3D paths rather than a dome mask over vertical lines.
+*Ribs* changes the permanent bank density, *arch* changes both D-sections and the portrait hierarchy,
+and *phase* counter-rocks both banks on a closed path. Whole-member and along-path light waves move
+over those same rails while a narrow cyan studio exposes their dark chrome. The **Vault** example
+keeps that geometry, exposure, reflection and final colour transfer separately editable.
 
 Loom is the fly-through version of weave. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -570,11 +581,12 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Corolla** | tangent rounded-loop and circular-hoop banks opening from Xenon 78's hollow torus into its two-layer pinwheel flower |
 | **Spindle** | open coaxial rails widening from a tight waist into Xenon 32's perspective hourglass while their real endpoints circulate |
 | **Meridian** | two pole-sharing elliptical rail banks forming Xenon 59's central fans and nested side arcs without a false crossing grid |
+| **Vault** | perpendicular finite D-loop stacks forming Xenon 62's broad low dome and crown-profiled central arcade |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last eighteen are one family, and that is also on purpose.** They are controllable
+**The last nineteen are one family, and that is also on purpose.** They are controllable
 luminous geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
