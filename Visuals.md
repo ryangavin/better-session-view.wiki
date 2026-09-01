@@ -187,8 +187,8 @@ blades around an open throat, `armillary` precesses a nested ring bank and three
 around a dark sphere, `gyre` counter-rotates nested rounded hoops, `astrolabe` rigidly tumbles
 flat circular metal gimbals around a compact inner knot, `rosette` opens circular hoops on
 radial hinges, `corolla` opens two coaxial banks of tangent loops, `spindle` circulates the
-ends of a coaxial open-hoop stack, and `tube` puts you inside a corridor with a helix winding
-away.
+ends of a coaxial open-hoop stack, `meridian` counter-rotates two pole-sharing elliptical rail
+banks, and `tube` puts you inside a corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -272,6 +272,16 @@ rails carry a moving two-wave light chase under an overhead studio bias, while t
 surfaces reflect cyan and warm panels. The **Spindle** example reconstructs Xenon 32's narrow
 hourglass, perspective rays, moving breaks and swollen foreground arcs without masking complete
 rings or warping a flat picture.
+
+Meridian makes two banks of complete elliptical rails meet at one bright waist pole. Every rail
+in the upper bank also meets at the upper pole and every lower rail meets at the lower pole, but
+each occupies its own permanent vertical plane. Seen from the front, edge-on planes collect into
+narrow central fans while face-on planes become long nested side arcs—the two structures visible
+in Xenon 59 are projections of the same rails, not a crossing latitude grid. *Ribs* sets the plane
+count, *bow* changes their horizontal reach and *phase* counter-rotates both banks by one repeated
+plane spacing. Closed light waves travel around each same ellipse while a cyan strip-lit room moves
+over its surface. The **Meridian** example keeps those controls independent and closes without
+creating, deleting or masking a member.
 
 Loom is the fly-through version of weave. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -559,11 +569,12 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Rosette** | twelve thin circular hoops opening on radial hinges through Xenon 05's lace ring, dense star and frame-crossing petals |
 | **Corolla** | tangent rounded-loop and circular-hoop banks opening from Xenon 78's hollow torus into its two-layer pinwheel flower |
 | **Spindle** | open coaxial rails widening from a tight waist into Xenon 32's perspective hourglass while their real endpoints circulate |
+| **Meridian** | two pole-sharing elliptical rail banks forming Xenon 59's central fans and nested side arcs without a false crossing grid |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last seventeen are one family, and that is also on purpose.** They are controllable
+**The last eighteen are one family, and that is also on purpose.** They are controllable
 luminous geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
