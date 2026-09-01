@@ -184,7 +184,8 @@ smaller rings across fixed crossing planes, `relief` builds a wall of bevelled f
 modules, elbows and hooks, `iris` encloses a barrel of hoops in a lens-shaped shell, `truss`
 crosses the layered rectangular faces of a cuboid, `rotor` crosses counter-wound turbine
 blades around an open throat, `armillary` precesses a nested ring bank and three broad gimbals
-around a dark sphere, and `tube` puts you inside a corridor with a helix winding away.
+around a dark sphere, `gyre` counter-rotates nested rounded hoops, and `tube` puts you inside a
+corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -223,6 +224,14 @@ a diagonal softbox slash across the sphere. *Ribs* changes the bank's physical m
 *nest* its reach and *tumble* gives the bank and each gimbal its own closed precession. Member
 colours follow invariant radii, so a spectral colorway stays painted onto individual hoops
 through the motion rather than sliding over the frame as an effect.
+
+Gyre crosses three banks of four nested rounded hoops. Two large banks counter-rotate while
+a smaller axial bank turns through them, so one stable construction passes through capsule,
+diamond, crossed-waist and rounded-square projections. *Nest* controls how quickly the hoop
+sizes step down, *corner* changes their roundness and *tumble* is an exactly closed cycle. Each
+bank's outside hoop is a broader pale emitter while the inner members remain black chrome.
+The **Gyre** example then mirrors this real 3D projection across both frame axes, producing the
+exact bilateral symmetry and characteristic cusp seams without baking either into footage.
 
 Loom is the fly-through version of that construction. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -502,11 +511,12 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Rotor** | two counter-wound domes of open turbine blades turning around a dark throat over a low teal environment |
 | **Armillary** | a bright cyan nested ring bank and three strip-lit gimbals precessing around a black reflective sphere |
 | **Eclipse** | the same controllable armillary under a nearly black spectral room, revealed only by moving softbox slashes and reflected arcs |
+| **Gyre** | nested rounded chrome hoops counter-rotated and mirrored into Xenon 91's capsule, diamond, eye and four-lobed silhouettes |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last nine are one family, and that is also on purpose.** They are glowing tube
+**The last ten are one family, and that is also on purpose.** They are glowing tube
 geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
