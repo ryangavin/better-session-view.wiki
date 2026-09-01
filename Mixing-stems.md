@@ -11,6 +11,11 @@ installs the first time you press **Generate stems** or **Transcribe**. You don'
 anything and there's nothing to configure. The first job's progress spends its first few
 minutes saying *downloading the engine* before it starts on the song.
 
+The app also carries its own audio decoder. M4A, AAC and MP3 imports do not depend on an
+FFmpeg or Homebrew installation, and the copy of FFmpeg in a Terminal is not the one
+mix[flow] uses. A song that imports successfully has everything it needs to reach the
+separation engine from a normal Finder launch.
+
 It happens once. After that every separation goes straight to work, and a new version of
 the app reuses what's already there. The first time you use a particular *model* there's
 a further short download for the model itself — that's the *loading the model* stage.
