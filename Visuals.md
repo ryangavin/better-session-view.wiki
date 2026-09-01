@@ -83,7 +83,7 @@ on the canvas:
 | **lfo** | a repeating number, synced to straight note divisions or running freely in hertz |
 | **figure**, **glow** and **shade** | how far you are from a shape, that distance as a lit stroke, and any number as a colour |
 | **array** and **vary** | the frame repeated into copies, a number saying which copy you are in, and a way to deal each copy its own |
-| **form** | a shape standing in 3D space — rings, a cube's edges, a corridor — drawn from a moving eye |
+| **form** | a shape standing in 3D space — rings, woven loops, a cube's edges, a corridor — drawn from a moving eye |
 | **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the six that read all round it (bloom, smear, edge, shift, streak, disperse) |
 | **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other flows** | any flow you have made, whole, as one node |
@@ -178,9 +178,19 @@ what makes a highlight readable. *Steps* cuts the number into bands first, which
 **`form` is the one node that works in three dimensions.** `torus` is a single ring of tube,
 `rings` is three of them precessing through each other on the beat, `frame` is the twelve
 edges of a cube, `lattice` is that cube repeated through space so the eye flies through a
-scaffold of it, and `tube` puts you inside a corridor with a helix winding away down it.
+scaffold of it, `weave` crosses twelve rounded rectangular loops through three planes,
+`orbits` nests an enclosing ring and smaller rings across fixed crossing planes, and `tube`
+puts you inside a corridor with a helix winding away down it.
 *Turn* is where the eye stands around the shape and drifts on its own until you wire it,
 *tilt* how high it stands, *dolly* how far back, and *thick* how heavy the tube is.
+
+Weave and orbits are complete objects rather than extra primitive shapes. A weave's *apart*
+separates four parallel layers on each axis, *corner* moves its loops from square toward
+round, and *tumble* turns all twelve together so their front-to-back crossings remain real.
+Its separate physical members take different roles from the active colourway. Orbits uses
+*nest* to set the descending radii of its outer, middle and inner rings; its own *tumble*
+moves that hierarchy independently of the camera. Both tumbles return to exactly their first
+pose at the end of the control, so wiring a phase or an LFO makes a seamless loop.
 
 *Flare* is its light. A form is lit by its own glow gathered along the way rather than by a
 `bloom` afterwards, which is why near tubes flare harder than far ones and a strand passing
