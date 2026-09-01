@@ -184,7 +184,8 @@ smaller rings across fixed crossing planes, `relief` builds a wall of bevelled f
 modules, elbows and hooks, `iris` encloses a barrel of hoops in a lens-shaped shell, `truss`
 crosses the layered rectangular faces of a cuboid, `rotor` crosses counter-wound turbine
 blades around an open throat, `armillary` precesses a nested ring bank and three broad gimbals
-around a dark sphere, `gyre` counter-rotates nested rounded hoops, and `tube` puts you inside a
+around a dark sphere, `gyre` counter-rotates nested rounded hoops, `astrolabe` rigidly tumbles
+flat circular metal gimbals around a compact inner knot, and `tube` puts you inside a
 corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
@@ -232,6 +233,16 @@ sizes step down, *corner* changes their roundness and *tumble* is an exactly clo
 bank's outside hoop is a broader pale emitter while the inner members remain black chrome.
 The **Gyre** example then mirrors this real 3D projection across both frame axes, producing the
 exact bilateral symmetry and characteristic cusp seams without baking either into footage.
+
+Astrolabe locks between three and seven circular gimbals into one sculpture. Each member is
+flat rounded metal stock: face-on it becomes a broad reflective band, edge-on it collapses to
+a thin blade. *Members* changes the real hoop count, *spread* opens the hierarchy from two
+dominant outside bands down to a compact inner knot and *tumble* rocks the whole construction
+through one exactly closed three-axis path. The relative planes and crossing order never
+change. A close wide-angle eye supplies the large near arcs and small far knot, while neutral
+metal reflects cyan, magenta, warm and white studio panels so colour travels along a member as
+it turns instead of being painted onto the frame. Two `mirror` lenses after the form produce
+the exact bilateral Xenon 96 treatment without changing its 3D topology.
 
 Loom is the fly-through version of that construction. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -512,12 +523,16 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Armillary** | a bright cyan nested ring bank and three strip-lit gimbals precessing around a black reflective sphere |
 | **Eclipse** | the same controllable armillary under a nearly black spectral room, revealed only by moving softbox slashes and reflected arcs |
 | **Gyre** | nested rounded chrome hoops counter-rotated and mirrored into Xenon 91's capsule, diamond, eye and four-lobed silhouettes |
+| **Astrolabe** | six nested flat-stock gimbals rigidly tumbling through Xenon 12's broad outer arcs and compact inner knot |
+| **Orbital** | the same construction reduced to four members for Xenon 01's sparse interlocked hoops |
+| **Prism** | neutral Astrolabe metal reflecting the spectral studio treatment of Xenon 34 |
+| **Symmetry** | a seven-member spectral Astrolabe mirrored across both frame axes into Xenon 96's diamonds, eyes and butterflies |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last ten are one family, and that is also on purpose.** They are glowing tube
-geometry — the thing normally bought as a folder of video files — and they are here because
+**The last fourteen are one family, and that is also on purpose.** They are controllable
+luminous geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
 because the whole picture in it is three nodes and everything after them is the ghost and
