@@ -189,7 +189,8 @@ flat circular metal gimbals around a compact inner knot, `rosette` opens circula
 radial hinges, `corolla` opens two coaxial banks of tangent loops, `spindle` circulates the
 ends of a coaxial open-hoop stack, `meridian` counter-rotates two pole-sharing elliptical rail
 banks, `vault` counter-rocks perpendicular D-loop stacks into a broad dome and central arcade,
-and `tube` puts you inside a corridor with a helix winding away.
+`graticule` encloses an inset equatorial hoop barrel in complete meridian planes, and `tube` puts
+you inside a corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -293,6 +294,16 @@ fanned legs are projections of persistent 3D paths rather than a dome mask over 
 and *phase* counter-rocks both banks on a closed path. Whole-member and along-path light waves move
 over those same rails while a narrow cyan studio exposes their dark chrome. The **Vault** example
 keeps that geometry, exposure, reflection and final colour transfer separately editable.
+
+Graticule builds Xenon 63 from nine complete meridians around a separate thirteen-hoop equatorial
+barrel. The meridian planes project into both the enclosing oval and the crowded top/bottom fans.
+The barrel's fixed outside members are slightly narrower than its centre hoops, so an elevated eye
+turns the horizontal circles into a rounded capsule that remains visibly inset from the cage. *Ribs*
+changes both permanent member families while keeping the barrel denser, *belt* changes its finite
+height and *phase* advances the meridian planes by one repeated sector. Member- and path-indexed
+light reveals the same physical rails while a small closed camera push enlarges the construction
+and returns at the seam. The **Graticule** example leaves cage, barrel, camera, surface light and
+cyan transfer independently editable.
 
 Loom is the fly-through version of weave. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -582,11 +593,12 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Spindle** | open coaxial rails widening from a tight waist into Xenon 32's perspective hourglass while their real endpoints circulate |
 | **Meridian** | two pole-sharing elliptical rail banks forming Xenon 59's central fans and nested side arcs without a false crossing grid |
 | **Vault** | perpendicular finite D-loop stacks forming Xenon 62's broad low dome and crown-profiled central arcade |
+| **Graticule** | nine complete meridians enclosing Xenon 63's inset thirteen-hoop equatorial barrel and its rounded capsule projection |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last nineteen are one family, and that is also on purpose.** They are controllable
+**The last twenty are one family, and that is also on purpose.** They are controllable
 luminous geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
