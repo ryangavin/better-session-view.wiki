@@ -389,7 +389,10 @@ The tiny picture on a node face leaves video transparent so ten live thumbnails 
 ten decoders; click it and the large bench plays the real frame.
 
 **`model` renders an imported 3D scene as an ordinary picture in the graph.** Open the
-**Models** drawer above the node browser and press **import GLB**. The file does not need an
+first-class **models** view beside build, train, review and set, then press **import GLB**.
+The left side remains a searchable library of reusable setups and immutable GLBs; the wide
+right side is the selected setup's inspector and editor. A setup row also says how many flow
+instances currently use it. The file does not need an
 OpenFlow manifest or another file beside it. The inspector shows its hierarchy and transforms,
 meshes and named morphs, skins and joints, animation clips and channels, materials, cameras and
 lights. Press **new setup** to turn those discovered facts into something reusable.
@@ -401,7 +404,7 @@ from the colourway, or its original colour. Save it, drop a `model` node, and ch
 on that node. `color-a` and `color-b` start on the current colourway's primary and secondary
 colours, but they are real colour inlets, so another part of the graph can drive either one.
 
-Two nodes may use the same setup and still hold different values, ranges and cords. Renaming a
+Two nodes may use the same setup and still hold different values, modulation depths and cords. Renaming a
 published control does not cut those cords: its hidden address stays the same. The GLB bytes,
 the reusable setup and each flow's instance are stored separately, so another setup can reuse
 the same large file without copying it.
@@ -412,6 +415,21 @@ material mapping and camera goes in the replacement. Only that explicit action m
 Missing or invalid models draw transparent and put an error in the panel without taking the
 rest of the flow down. A flattened flow may reach at most two model instances; parked model
 nodes allocate nothing.
+
+For a more representative starting library than the synthetic Xenon capsule proof, install
+the model showcase once:
+
+```sh
+npm --prefix visuals run model:showcase -- --install
+```
+
+It downloads and verifies two assets from Khronos' glTF sample library, imports them into the
+local content-addressed store, then adds three reusable setups and two flows without changing
+the open scheme. **Models / kinetic fox duet** uses separate Run and Survey setups over one
+skinned Fox GLB. **Models / toy car light trails** maps three material groups, uses an authored
+camera, and sends the car through the normal array, feedback, blend, bloom and grade nodes.
+The download happens only in this explicit authoring command; the show renders from local GLBs
+with no network dependency. Choose **model showcase** from the scheme shelf after it finishes.
 
 ## The browser: flows on top, nodes below
 
@@ -441,10 +459,10 @@ left and its presets open underneath — click `source`'s and its fourteen light
 appear; click `field`'s for the three bounded procedural ones. Each preset drops its node
 already set up.
 
-**Models sit between the flow shelf and the node rows.** Import and inspect assets there,
-create or edit a reusable setup there, then choose that setup on a `model` node below. A setup
-belongs to the model library, so editing it updates every instance; the settings and cords on
-each placed node still belong to that flow.
+**Models have their own view.** Import and inspect assets there, create or edit a reusable
+setup there, then return here and choose that setup on a `model` node. A setup belongs to the
+model library, so editing it updates every instance; the settings and cords on each placed node
+still belong to that flow.
 
 **On the right of every row is what it takes and what it gives**: `p n c → p n c`, with the
 ones that node has not got greyed out. The colours are the same blue, amber and purple the
@@ -664,7 +682,7 @@ every one you add is a thing that stops moving.
 
 ## Build flows with nothing playing
 
-The console opens on **design**, and that is the order the work goes in. It has one header:
+The console opens on **build**, and that is the order the work goes in. It has one header:
 the view and open scheme, the flow's path and editable name, then its preview clock. There are
 no library counts competing with the things you can act on.
 
