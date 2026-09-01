@@ -397,6 +397,12 @@ OpenFlow manifest or another file beside it. The inspector shows its hierarchy a
 meshes and named morphs, skins and joints, animation clips and channels, materials, cameras and
 lights. Press **new setup** to turn those discovered facts into something reusable.
 
+The large picture at the top is a live preview of the setup you are editing. It uses the current
+colourway and the same model renderer as a real flow. Change a material mapping or camera, or edit
+a published control's **start** value, and the picture updates before you save. The preview is only
+a working copy: it does not add a flow, change an existing model node, or write setup values by
+itself.
+
 A setup is the small face you want to perform with, not a dump of the file. Publish selected
 node movements, morphs, animation clips or material properties; give each a useful display
 name, range and starting position; and map each material to `color-a`, `color-b`, another role
