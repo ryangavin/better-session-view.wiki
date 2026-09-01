@@ -186,8 +186,9 @@ crosses the layered rectangular faces of a cuboid, `rotor` crosses counter-wound
 blades around an open throat, `armillary` precesses a nested ring bank and three broad gimbals
 around a dark sphere, `gyre` counter-rotates nested rounded hoops, `astrolabe` rigidly tumbles
 flat circular metal gimbals around a compact inner knot, `rosette` opens circular hoops on
-radial hinges, `corolla` opens two coaxial banks of tangent loops, and `tube` puts you inside
-a corridor with a helix winding away.
+radial hinges, `corolla` opens two coaxial banks of tangent loops, `spindle` circulates the
+ends of a coaxial open-hoop stack, and `tube` puts you inside a corridor with a helix winding
+away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -261,6 +262,16 @@ a pinwheel while the inner circles open by a separate angle into the smaller tur
 sets the permanent sector count and *corner* changes only the outer loop profile. The **Corolla**
 example reconstructs Xenon 78's compact luminous cage and its large two-layer flower as two poses
 of the same controllable 3D members rather than two pieces of footage.
+
+Spindle stacks between nine and seventeen open circular rails around a narrow vertical waist.
+Their physical heights and radii remain fixed: the middle members are small and the outside
+members expand toward the eye until their arcs leave the frame. Every break has two real round
+ends. *Phase* circulates those ends and changes their separation on a closed path, *ribs* changes
+the permanent rail count and *reach* changes how far the outside radii expand. Different fixed
+rails carry a moving two-wave light chase under an overhead studio bias, while their polished
+surfaces reflect cyan and warm panels. The **Spindle** example reconstructs Xenon 32's narrow
+hourglass, perspective rays, moving breaks and swollen foreground arcs without masking complete
+rings or warping a flat picture.
 
 Loom is the fly-through version of weave. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -547,11 +558,12 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Symmetry** | a seven-member spectral Astrolabe mirrored across both frame axes into Xenon 96's diamonds, eyes and butterflies |
 | **Rosette** | twelve thin circular hoops opening on radial hinges through Xenon 05's lace ring, dense star and frame-crossing petals |
 | **Corolla** | tangent rounded-loop and circular-hoop banks opening from Xenon 78's hollow torus into its two-layer pinwheel flower |
+| **Spindle** | open coaxial rails widening from a tight waist into Xenon 32's perspective hourglass while their real endpoints circulate |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last sixteen are one family, and that is also on purpose.** They are controllable
+**The last seventeen are one family, and that is also on purpose.** They are controllable
 luminous geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
