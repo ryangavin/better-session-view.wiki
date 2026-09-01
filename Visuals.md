@@ -183,7 +183,8 @@ scaffold of it, `weave` crosses twelve rounded rectangular loops through three p
 smaller rings across fixed crossing planes, `relief` builds a wall of bevelled frames, U
 modules, elbows and hooks, `iris` encloses a barrel of hoops in a lens-shaped shell, `truss`
 crosses the layered rectangular faces of a cuboid, `rotor` crosses counter-wound turbine
-blades around an open throat, and `tube` puts you inside a corridor with a helix winding away.
+blades around an open throat, `armillary` precesses a nested ring bank and three broad gimbals
+around a dark sphere, and `tube` puts you inside a corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -214,6 +215,14 @@ of being duplicated on the screen. *Blades* sets the sector count, *sweep* contr
 pinwheel bend and dome depth and *tumble* follows a seamless path that keeps the rotor mostly
 facing the eye. The spin covers a whole number of blade sectors, which makes the repeated
 construction exactly identical at zero and one even though it visibly rotates between them.
+
+Armillary puts one fixed black sphere inside a bank of seven to twenty coplanar hoops and
+three enclosing gimbals. The gimbals are broad polished bodies, not bundles of skinny rails:
+their apparent parallel streaks are strips from a dark reflected room, and the same room bends
+a diagonal softbox slash across the sphere. *Ribs* changes the bank's physical member count,
+*nest* its reach and *tumble* gives the bank and each gimbal its own closed precession. Member
+colours follow invariant radii, so a spectral colorway stays painted onto individual hoops
+through the motion rather than sliding over the frame as an effect.
 
 Loom is the fly-through version of that construction. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -491,11 +500,13 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Comet** | spokes from a hot centre, each dealt its own length and heat, leaving a wake behind them |
 | **Truss** | a close black-chrome cuboid armature, independently mirrored across both frame axes into the wide Xenon hourglass |
 | **Rotor** | two counter-wound domes of open turbine blades turning around a dark throat over a low teal environment |
+| **Armillary** | a bright cyan nested ring bank and three strip-lit gimbals precessing around a black reflective sphere |
+| **Eclipse** | the same controllable armillary under a nearly black spectral room, revealed only by moving softbox slashes and reflected arcs |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
 
-**The last five are one family, and that is also on purpose.** They are glowing tube
+**The last nine are one family, and that is also on purpose.** They are glowing tube
 geometry — the thing normally bought as a folder of video files — and they are here because
 the drawing nodes are not guessable from a browser: a distance is not a picture, a copy
 number is not a position, and a march is not a source. **Bloom** is the one to open first,
