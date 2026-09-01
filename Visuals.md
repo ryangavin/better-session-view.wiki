@@ -193,7 +193,9 @@ round, and *tumble* turns all twelve together so their front-to-back crossings r
 Its separate physical members take different roles from the active colourway. Orbits uses
 *nest* to set the descending radii of its outer, middle and inner rings; its own *tumble*
 moves that hierarchy independently of the camera. Both tumbles return to exactly their first
-pose at the end of the control, so wiring a phase or an LFO makes a seamless loop.
+pose at the end of the control, so wiring a phase or an LFO makes a seamless loop. Weave's
+route eases away from equal-angle steps along the way, preventing its fourfold symmetry from
+collapsing a sampled loop into the same two repeated views.
 
 Loom is the fly-through version of that construction. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
