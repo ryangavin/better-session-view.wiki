@@ -179,10 +179,12 @@ what makes a highlight readable. *Steps* cuts the number into bands first, which
 `rings` is three of them precessing through each other on the beat, `frame` is the twelve
 edges of a cube, `lattice` is that cube repeated through space so the eye flies through a
 scaffold of it, `weave` crosses twelve rounded rectangular loops through three planes,
-`orbits` nests an enclosing ring and smaller rings across fixed crossing planes, and `tube`
-puts you inside a corridor with a helix winding away down it.
-*Turn* is where the eye stands around the shape and drifts on its own until you wire it,
-*tilt* how high it stands, *dolly* how far back, and *thick* how heavy the tube is.
+`loom` repeats those three loop bundles through space, `orbits` nests an enclosing ring and
+smaller rings across fixed crossing planes, `relief` builds a wall of bevelled frames, U
+modules, elbows and hooks, and `tube` puts you inside a corridor with a helix winding away.
+On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
+far back. On a travelling form they become the useful local controls: roll, path lean or
+grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
 
 Weave and orbits are complete objects rather than extra primitive shapes. A weave's *apart*
 separates four parallel layers on each axis, *corner* moves its loops from square toward
@@ -191,6 +193,19 @@ Its separate physical members take different roles from the active colourway. Or
 *nest* to set the descending radii of its outer, middle and inner rings; its own *tumble*
 moves that hierarchy independently of the camera. Both tumbles return to exactly their first
 pose at the end of the control, so wiring a phase or an LFO makes a seamless loop.
+
+Loom is the fly-through version of that construction. Each repeated cell contains three
+orthogonal bundles of four rounded loops. *Apart* opens air between the members, *cells*
+sets their spacing and *travel* advances through exactly four cells while the eye completes
+one closed sway. Because the geometry itself repeats, position, heading and roll all meet at
+the seam while foreground members still occlude the ones behind them.
+
+Relief is a different physical family, not the flat `traces` picture pulled into perspective.
+Its four deterministic module types are shallow solids with broad faces, bevels and real
+sidewalls; cells rotate and vary in extrusion but do not boil into new identities as the
+camera moves. *Tiles* sets module density, *raise* sets extrusion and *travel* follows a
+closed path over the wall. This is what makes a close shot reveal depth instead of larger
+pixels.
 
 *Flare* is its light. A form is lit by its own glow gathered along the way rather than by a
 `bloom` afterwards, which is why near tubes flare harder than far ones and a strand passing
