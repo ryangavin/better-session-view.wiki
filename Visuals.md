@@ -181,9 +181,9 @@ edges of a cube, `lattice` is that cube repeated through space so the eye flies 
 scaffold of it, `weave` crosses twelve rounded rectangular loops through three planes,
 `loom` repeats those three loop bundles through space, `orbits` nests an enclosing ring and
 smaller rings across fixed crossing planes, `relief` builds a wall of bevelled frames, U
-modules, elbows and hooks, `iris` encloses a barrel of hoops in a lens-shaped shell, and
-`truss` crosses the layered rectangular faces of a cuboid, while `tube` puts you inside a
-corridor with a helix winding away.
+modules, elbows and hooks, `iris` encloses a barrel of hoops in a lens-shaped shell, `truss`
+crosses the layered rectangular faces of a cuboid, `rotor` crosses counter-wound turbine
+blades around an open throat, and `tube` puts you inside a corridor with a helix winding away.
 On a finite object, *turn* is where the eye stands, *tilt* how high it stands and *dolly* how
 far back. On a travelling form they become the useful local controls: roll, path lean or
 grazing angle, and offset or altitude. *Thick* controls the physical member cross-section.
@@ -206,6 +206,14 @@ closed rigid oscillation. Every quarter exposes a different side, all front-to-b
 remain stable, and the first pose returns exactly at the seam. Two consecutive `mirror` lenses
 at right angles can lock that physical object to both frame axes without turning it into a
 radial kaleidoscope.
+
+Rotor folds one open U-shaped blade around a circular throat to make between fourteen and
+thirty real members. A second, counter-wound cage rises into the opposite dome with a small
+phase difference, so its blades show through the gaps and pass behind the front cage instead
+of being duplicated on the screen. *Blades* sets the sector count, *sweep* controls both the
+pinwheel bend and dome depth and *tumble* follows a seamless path that keeps the rotor mostly
+facing the eye. The spin covers a whole number of blade sectors, which makes the repeated
+construction exactly identical at zero and one even though it visibly rotates between them.
 
 Loom is the fly-through version of that construction. Each repeated cell contains three
 orthogonal bundles of four rounded loops. A complete bundle rises and falls by one member
@@ -482,6 +490,7 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **Depth** | a small sharp figure over a large soft one thrown out of focus behind it |
 | **Comet** | spokes from a hot centre, each dealt its own length and heat, leaving a wake behind them |
 | **Truss** | a close black-chrome cuboid armature, independently mirrored across both frame axes into the wide Xenon hourglass |
+| **Rotor** | two counter-wound domes of open turbine blades turning around a dark throat over a low teal environment |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
