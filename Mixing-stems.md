@@ -45,6 +45,12 @@ its stem is read.
 
 ## The mixer
 
+Each lane carries its stem's colour as a stripe down the left of its head, and the
+same colour faintly behind the waveform, so you find the bass lane by its colour
+rather than by counting rows. A lane you can't hear — muted, or lost to somebody
+else's solo — loses both and its name goes grey, so *what am I hearing* is answered
+by the shape of the stack.
+
 Each lane has a mute (**M**), a solo (**S**) and a fader. Unity is where the fader rests,
 and the number to its right reads as trim either side of it — `0`, `+2`, `-4`.
 
@@ -66,11 +72,17 @@ quarter of a second per pixel, so a kick and the snare after it are the same col
 | | |
 |---|---|
 | **⇧-scroll** or **⌘-scroll** over the lanes | zoom in and out |
-| **scroll sideways** — a trackpad swipe or a tilt wheel | move along the song |
-| **plain scroll** | scroll the lanes, as it always did |
+| **scroll** — up and down, once you're zoomed in | move along the song: down goes back, up goes on |
+| **scroll sideways** — a trackpad swipe or a tilt wheel | the same thing |
 | the **`3:52`** button in the band | how much of the song is on screen; press it to go back to all of it |
 
-On Windows and Linux use **Ctrl-scroll**. A trackpad pinch works too, on any of them.
+On Windows and Linux use **Ctrl-scroll** to zoom. A trackpad pinch works too, on any of
+them.
+
+Plain scrolling only moves along the song while you're zoomed in — showing the whole
+song there's nowhere to go, so it scrolls the lanes as it always did. It also leaves the
+wheel alone whenever the lanes themselves have somewhere to scroll, which happens in a
+short window with six stems in it.
 
 Whatever is under the pointer stays under the pointer, so you zoom in on a fill by
 pointing at the fill.
@@ -110,3 +122,56 @@ and the ticks under them are what the audio actually did; a tempo a fraction out
 invisible at bar 2 and unmistakable by bar 60. At whole-song width the ticks either side
 of a bar line are the same pixel — zoomed in, you can see which side of the line they
 fall on, and the beat lines come back as there is room for them.
+
+## The tempo, and where bar 1 is
+
+**A song arrives gridded.** As soon as the stems are read, mix[flow] fits a tempo *and*
+a downbeat to the song, and the header shows both: the tempo beside **Auto-warp**, and
+next to that the share of the drumming that lands on a grid line — `91%`. That number is
+the one worth watching. High, and the ticks in the warp lane sit on the bar lines all the
+way to the end of the song. Low, and they won't.
+
+**It listens to the kick, not to the whole kit.** Separating the song is what makes that
+possible: the drums arrive on their own track, and filtering everything above 120 Hz off
+them leaves the one event in a mix that is short, loud and dead regular. The rest of the
+kit is still listened to for one question — whether a kick on beats 1 and 3 is a slow
+song or a fast one, which the snare between them answers.
+
+Fitting the downbeat matters as much as fitting the tempo. If a song starts a quarter of
+a second into the file, every bar line is a quarter second late for the whole of it, and
+no tempo in the world fixes that.
+
+**Press Auto-warp to fit it again** — after you've changed the tempo by hand, or on a
+song you opened before. If there is nothing steady in the track to lock onto it says
+**no fit** and leaves your grid alone, rather than making something up.
+
+**Type a tempo in** to overrule it: click the number and type, or drag it. The lanes
+re-rule as you go.
+
+### Setting the grid by hand
+
+The **⊹** button beside Auto-warp is for the songs a fit can't help with — a live take,
+a song that speeds up, or one where the fit locked onto the snare instead of the kick.
+An amber bar appears at the top of the lanes and stays there until you're done, because
+in this mode a click in the warp lane places a grid point instead of moving the playhead.
+
+1. **Pick how many bars you'll count** — 1, 2, 4 or 8, on the bar itself. Four is the
+   one most people can count without thinking about it.
+2. **Click the downbeat that starts bar 1.** Zoom in first — this is worth getting right
+   to a few milliseconds.
+3. **Click the downbeat that many bars later.** Count it out loud if it helps.
+4. **Nudge**, with **◀** and **▶**. Each press moves bar 1 ten milliseconds, keeping the
+   tempo. That's the fix when the ticks sit *beside* the bar lines all the way along
+   rather than drifting off them.
+
+You're not being asked to be accurate to the millisecond on the second click, and it
+doesn't matter if you aren't. Those two clicks tell mix[flow] which beat and which
+downbeat you meant — the part it can't work out on its own — and it then measures the
+tempo itself, off every kick in the song. Click again at any point to re-take the second
+click.
+
+Drifting off means the tempo is wrong. Sitting beside them evenly means the downbeat is.
+
+**The grid is remembered per song**, along with the mix and where you left the playhead —
+so a song you've gridded by hand opens that way, and Auto-warp won't quietly re-take a
+decision you made.
