@@ -791,6 +791,10 @@ A reusable setup made from an inspected GLB in the model library.
 | `color-a` | colour | — | The setup’s first externally controllable material colour. |
 | `color-b` | colour | — | The setup’s second externally controllable material colour. |
 
+The setup may add the selected transform, morph, animation, material, light and environment
+controls you published in **models**. They stay normalized from 0–1 on the node even when their
+useful setup range is rotations, seconds or light strength.
+
 **Outlets**
 
 | outlet | signal | what comes out |

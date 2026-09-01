@@ -397,11 +397,14 @@ OpenFlow manifest or another file beside it. The inspector shows its hierarchy a
 meshes and named morphs, skins and joints, animation clips and channels, materials, cameras and
 lights. Press **new setup** to turn those discovered facts into something reusable.
 
-The large picture at the top is a live preview of the setup you are editing. It uses the current
-colourway and the same model renderer as a real flow. Change a material mapping or camera, or edit
-a published control's **start** value, and the picture updates before you save. The preview is only
-a working copy: it does not add a flow, change an existing model node, or write setup values by
-itself.
+The large picture at the top is a live preview of the setup you are editing and uses the same
+model renderer as a real flow. Drag to orbit, Shift-drag (or middle/right-drag) to pan, use the
+wheel to zoom, and press **reset view** to return home. Choose any colourway from the strip below
+the picture to audition palette mappings and palette-driven lights. The view and preview
+colourway are local: they do not replace the setup camera or change the colourway on stage.
+Material mappings, lighting, camera choice and a published control's **start** value all update
+before save. The preview remains a working copy: it does not add a flow, change an existing model
+node, or write setup values by itself.
 
 A setup is the small face you want to perform with, not a dump of the file. Publish selected
 node movements, morphs, animation clips or material properties; give each a useful display
@@ -409,6 +412,16 @@ name, range and starting position; and map each material to `color-a`, `color-b`
 from the colourway, or its original colour. Save it, drop a `model` node, and choose the setup
 on that node. `color-a` and `color-b` start on the current colourway's primary and secondary
 colours, but they are real colour inlets, so another part of the graph can drive either one.
+
+Open **reusable lighting rig** to give the setup its stage lighting. **studio**, **void** and
+**neon** are starting rigs which you can edit. A setup can keep up to four directional, point or
+spot lights plus its environment; their colours can follow colourway roles or use authored
+linear RGB. Lights can stay relative to the camera, world or model. At most one directional or
+spot light casts the bounded shadow. Lights discovered inside the GLB are listed separately and
+do nothing until you press **adopt into rig**, so an exporter's work lights cannot unexpectedly
+change the show. Publish a light's strength, position, aim, range or spot cones—or the
+environment strength/rotation—to put that selected property on every model node that uses the
+setup. Its stable id preserves cords if you later rename the light or inlet.
 
 Two nodes may use the same setup and still hold different values, modulation depths and cords. Renaming a
 published control does not cut those cords: its hidden address stays the same. The GLB bytes,
@@ -432,8 +445,10 @@ npm --prefix visuals run model:showcase -- --install
 It downloads and verifies two assets from Khronos' glTF sample library, imports them into the
 local content-addressed store, then adds three reusable setups and two flows without changing
 the open scheme. **Models / kinetic fox duet** uses separate Run and Survey setups over one
-skinned Fox GLB. **Models / toy car light trails** maps three material groups, uses an authored
-camera, and sends the car through the normal array, feedback, blend, bloom and grade nodes.
+skinned Fox GLB and gives the two setups distinct palette-driven rigs. **Models / toy car light
+trails** maps three material groups, uses an authored camera, modulates its published key-light
+strength from the graph, and sends the car through the normal array, feedback, blend, bloom and
+grade nodes.
 The download happens only in this explicit authoring command; the show renders from local GLBs
 with no network dependency. Choose **model showcase** from the scheme shelf after it finishes.
 
