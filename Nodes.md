@@ -61,6 +61,7 @@ holds it where it was.
 | [`track`](#track) | Ableton | One named track in the set, read as a meter, fader position, or playing gate. |
 | [`tracks`](#tracks) | draw | Every playing track in the Live set, drawn in its assigned colour and mixed into one picture. |
 | [`value`](#value) | numbers | One reusable number that changes every inlet it is wired to. |
+| [`vary`](#vary) | numbers | Turn a copy number or a position along a curve into a stable number per copy. |
 | [`video`](#video) | draw | A muted video from the server media folder, decoded only while this flow is being drawn. |
 
 ## geometry
@@ -309,6 +310,7 @@ Change the colour already at this point without moving the picture.
 | `solarize` | Fold everything brighter than a pivot back down the other side. | `pivot`, `amount` |
 | `channels` | Swap the red, green and blue channels around each other. | `rotate` |
 | `invert` | Turn the colours into their opposites on a musical pulse. | `energy`, `hold`, `rate` |
+| `highlights` | Roll the brightest colours off into white instead of letting them clip. | `knee`, `amount` |
 
 **Inlets**, on every mode
 
@@ -332,6 +334,8 @@ Change the colour already at this point without moving the picture.
 | `energy` | number | the room | How strongly the room drives this movement or brightness. |
 | `hold` | number | `0.5` | How long the inverted state is held. |
 | `rate` | number | `0.5` | Which musical division drives the change. |
+| `knee` | number | `0.65` | How bright a colour must be before it starts rolling off. |
+| `amount` | number | `0.55` | How strongly the point or colour is changed. |
 
 **Outlets**
 
@@ -384,6 +388,8 @@ Read the picture several times around each point to blur, bloom, outline, or spl
 | `smear` | Blend nearby samples into a short radial blur. | `reach`, `drive` |
 | `edge` | Keep the changes between nearby samples and throw the fill away. | `width`, `gain` |
 | `shift` | Separate the colour channels, opening on transients and closing in gaps. | `energy`, `split`, `drive` |
+| `streak` | Smear the bright parts sideways, the way an anamorphic lens flares. | `energy`, `reach`, `gain` |
+| `disperse` | Split the picture into its spectrum along the line out from the centre. | `energy`, `split`, `drive` |
 
 **Inlets**, on every mode
 
@@ -700,6 +706,7 @@ Turn a number into a colour by walking it along the colourway.
 |---|---|---|
 | `across` | Walk the whole colourway, from the first role through to the last. | — |
 | `heat` | Out of the dark, through the colour, into the accent and up to white. | — |
+| `filament` | One colour from unlit to blown out, so the number reads as how hard it is lit. | — |
 
 **Inlets**, on every mode
 
@@ -931,6 +938,7 @@ Combine two numbers with one arithmetic operation.
 | `min` | Use whichever of the two numbers is lower. | — |
 | `max` | Use whichever of the two numbers is higher. | — |
 | `average` | Use the midpoint between both numbers. | — |
+| `curve` | Bend the first number toward one end of its travel. The second is the amount, straight at the middle. | — |
 
 **Inlets**, on every mode
 
@@ -991,6 +999,30 @@ One reusable number that changes every inlet it is wired to.
 | outlet | signal | what comes out |
 |---|---|---|
 | `n` | number | The number set on this node. |
+
+### `vary`
+
+Turn a copy number or a position along a curve into a stable number per copy.
+
+**Modes**
+
+| mode | what it does | inlets of its own |
+|---|---|---|
+| `even` | Every copy as likely to land high as low. | — |
+| `few` | Most copies near nothing and a few of them right up, the way a bank of lights has favourites. | — |
+
+**Inlets**, on every mode
+
+| inlet | signal | starts on | what it is for |
+|---|---|---|---|
+| `n` | number | `0.5` | The number naming the copy, or the position along the curve. |
+| `steps` | number | `0` | How many copies to cut the number into before rolling. At zero every value gets its own. |
+
+**Outlets**
+
+| outlet | signal | what comes out |
+|---|---|---|
+| `n` | number | The number this copy was dealt, the same on every frame. |
 
 ## Ableton
 

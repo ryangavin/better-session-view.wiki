@@ -82,9 +82,9 @@ on the canvas:
 | **point** and **place** | where this bit of the frame is, and a spot you name with two numbers |
 | **lfo** | a repeating number, synced to straight note divisions or running freely in hertz |
 | **figure**, **glow** and **shade** | how far you are from a shape, that distance as a lit stroke, and any number as a colour |
-| **array** | the frame repeated into copies, and a number saying which copy you are in |
+| **array** and **vary** | the frame repeated into copies, a number saying which copy you are in, and a way to deal each copy its own |
 | **form** | a shape standing in 3D space — rings, a cube's edges, a corridor — drawn from a moving eye |
-| **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the four that read all round it (bloom, smear, edge, shift) |
+| **grade** and **spread** | the colour where it is (levels, hue, posterize, invert), and the six that read all round it (bloom, smear, edge, shift, streak, disperse) |
 | **Ableton** | three nodes: `playback` (the beat, the bar, the meter), `track` (one track's level, fader or gate, smoothed as much as you like) and `song` (its key, tempo and section) |
 | **other flows** | any flow you have made, whole, as one node |
 
@@ -146,9 +146,19 @@ part *off* the shape so you get an outline around it.
 it lies — feed it to `shade` and the stroke is coloured by where it is rather than all one
 colour. `shade` turns any number into a colour off the colourway: `across` walks all five
 roles in order, `heat` goes out of the dark, through the colour, into the accent and up to
-white. Neither costs more than arithmetic, so unlike a fractal you can bloom them freely.
-Only `lissajous` is charged anything, because it is the one curve with no shortcut and has
-to be walked.
+white, and `filament` stays in one colour the whole way — black, up through the primary, out
+to white — so the number reads as how hard the thing is lit rather than as which colour it
+turned. That last one is usually what you want. Ramping across the palette paints hue onto
+geometry, and a lit curve whose colour changes along its length reads as a thermal image
+rather than as something glowing. None of the three costs more than arithmetic, so unlike a
+fractal you can bloom them freely. Only `lissajous` is charged anything, because it is the
+one curve with no shortcut and has to be walked.
+
+**A neon filament goes past white, not up to it.** The middle of the stroke is driven above
+what the screen can show, and `spread`'s `bloom` picks that excess up and spreads it as halo
+— which is what a blown highlight physically is, and the reason a lit line looks lit rather
+than merely pale. `bloom`'s *floor* has white at its midpoint, so left alone it takes only the
+light that could not fit; turn it down and things that are merely bright bloom too.
 
 **`array` repeats the frame and tells you which copy you are in.** `row` lays copies side by
 side, `grid` fills the frame with cells, `ring` turns them around the centre and `mirror`
@@ -156,6 +166,14 @@ reflects every other one so the seams close. The second outlet, *which*, is the 
 it into a size, a sweep, a phase or a colour and each copy does something slightly different.
 Twenty arcs each opening a little further is an arrangement; twenty identical arcs is a
 rubber stamp.
+
+**`vary` deals that copy number into a random one, and keeps it dealt.** A copy number is in
+*order* — copy three sits between two and four — so wiring it straight into brightness gives
+you a ramp round the ring rather than sixteen separate lights. `vary` gives each copy its own
+number, the same one on every frame, so nothing flickers. `even` is flat; `few` puts most
+copies near nothing and a handful right up, which is how a bank of lights actually looks and
+what makes a highlight readable. *Steps* cuts the number into bands first, which is what turns
+`figure`'s *along* into dashes along a curve instead of dissolving it.
 
 **`form` is the one node that works in three dimensions.** `torus` is a single ring of tube,
 `rings` is three of them precessing through each other on the beat, `frame` is the twelve
@@ -375,7 +393,7 @@ Starting Live's transport sets the one, so a set that stops between songs re-pha
 for free; press `1` for a set that never stops. Neither changes what is on screen — only
 when the next change happens.
 
-The read-only **Examples** scheme holds twenty-two flows, deliberately unlike each other
+The read-only **Examples** scheme holds twenty-four flows, deliberately unlike each other
 because the fastest way to learn the canvas is to take one apart. A new install gets an
 ordinary editable `main` copied from Examples, so they are also the show you start with:
 
@@ -400,9 +418,11 @@ ordinary editable `main` copied from Examples, so they are also the show you sta
 | **The lot** | three of the others at once — **Water** as the wash, **Vortex** folded into a window over it, and your set's outlines on top |
 | **Halo** | three tubes of light on their own axes, precessing through each other while the eye drifts round |
 | **Cage** | a chrome scaffold flown through, the eye pushing in and back over eight beats |
-| **Bloom** | a rose of lit line, struck on every beat, coloured along its own length and trailing its last frame |
-| **Fan** | sixteen arcs around the centre, each at its own radius and its own colour, turning across the bar |
-| **Signal** | a grid of lit panels that only exists on the flash |
+| **Bloom** | a rose of lit line, struck on every beat, its heat dealt around the curve and trailing its last frame |
+| **Fan** | sixteen arcs around the centre, each at its own radius, a few of them burning out, turning across the bar |
+| **Signal** | a grid of lamps that only exists on the flash, each cell dealt its own brightness |
+| **Depth** | a small sharp figure over a large soft one thrown out of focus behind it |
+| **Comet** | spokes from a hot centre, each dealt its own length and heat, leaving a wake behind them |
 
 Three of them are portals and that is on purpose: **Deep** recedes, **Vortex** turns and
 **Gateway** opens. It is the thing this kind of rig reaches for most.
