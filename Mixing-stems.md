@@ -4,6 +4,22 @@ In mix[flow], a separated song opens as a stack of lanes — one per stem — ov
 timeline. This page is about that stack: which lanes you get, and how to look closer at
 them.
 
+## Getting songs into the library
+
+Choose a library folder first. **Import** opens a picker for one or more audio files, and
+you can also drag audio files anywhere onto the mix[flow] window. The dashed target tells
+you when the drop will be accepted. Either way, mix[flow] copies the files into the
+library; moving or deleting the originals later does not break it.
+
+For a YouTube video, paste its URL into the second field in the library rail and press
+**Fetch**. mix[flow] uses its own pinned copy of yt-dlp to fetch the best available
+audio-only stream, then imports that file exactly like a local one. You do not need to
+install yt-dlp, Python or Homebrew, and a YouTube import does not wait for the separation
+engine to be installed.
+
+Fetch imports one video, not a playlist, and refuses live streams. Use it only for audio
+you have permission to download.
+
 ## The first separation sets itself up
 
 mix[flow] separates and transcribes on your own machine, through a Python engine the app
