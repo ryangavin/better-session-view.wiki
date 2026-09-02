@@ -102,6 +102,12 @@ E1 A1 D2 G2
 There is no tuning setup. Press **Transcribe** and the notes are placed directly onto
 those four strings.
 
+If the tracker follows a bass harmonic instead of its fundamental, use the
+**−8va / 0 / +8va** control to correct the entire result by one octave. The tablature
+moves immediately, and the saved MIDI and text tab are rebuilt to match. This reuses the
+detected notes; it does not run transcription again, and the choice survives reopening
+the result.
+
 The lane shows which stage is running and gives you **Cancel**. Separation and
 transcription use the same local engine, so only one of them runs at a time. When it is
 done, the summary distinguishes pitched notes from muted or uncertain attacks:
