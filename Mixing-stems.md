@@ -69,9 +69,12 @@ Clicking anywhere in a lane moves the playhead there. `Space` starts and stops.
 
 ## Turning the bass stem into MIDI and tablature
 
-Directly beneath **Bass** is a complete **Tablature** lane. **Transcribe** listens to the
-separated bass stem, lays the detected MIDI performance across that lane, and also writes
-pitched MIDI and text tablature files.
+Click the **Bass** name to unfold its **Tablature** lane. Click it again and the lane
+disappears completely, leaving Bass looking and behaving like every other stem. The lane
+also folds away when you change songs.
+
+Inside it, **Transcribe** listens to the separated bass stem, lays the detected MIDI
+performance across the lane, and also writes pitched MIDI and text tablature files.
 
 The instrument is a standard four-string bass in EADG:
 
@@ -86,9 +89,9 @@ The lane shows which stage is running and gives you **Cancel**. Separation and
 transcription use the same local engine, so only one of them runs at a time. When it is
 done, the summary distinguishes pitched notes from muted or uncertain attacks:
 
-- a fret number is a detected pitch placed on your tuning;
+- a fret number is a detected pitch placed on one of the EADG strings;
 - `x` is an attack the tracker heard but could not defend as a pitch;
-- `?` is a detected pitch outside the playable range of the tuning you entered.
+- `?` is a detected pitch outside the playable range of a standard four-string bass.
 
 Every event sits at its exact time on one of the string lines, with a stroke showing its
 duration behind the fret number. The tablature shares the waveform's playhead, bar grid,
