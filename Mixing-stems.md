@@ -67,10 +67,11 @@ is nothing to put back.
 
 Clicking anywhere in a lane moves the playhead there. `Space` starts and stops.
 
-## Turning the bass stem into MIDI and tab
+## Turning the bass stem into MIDI and tablature
 
-The **Bass** lane has one instrument-specific action: **Transcribe**. It listens to the
-separated bass stem and writes both pitched MIDI and readable bass tab.
+Directly beneath **Bass** is a complete **Tablature** lane. **Transcribe** listens to the
+separated bass stem, lays the detected MIDI performance across that lane, and also writes
+pitched MIDI and text tablature files.
 
 First enter the open strings **from low to high, with octaves**. For example:
 
@@ -91,6 +92,12 @@ done, the summary distinguishes pitched notes from muted or uncertain attacks:
 - a fret number is a detected pitch placed on your tuning;
 - `x` is an attack the tracker heard but could not defend as a pitch;
 - `?` is a detected pitch outside the playable range of the tuning you entered.
+
+Every event sits at its exact time on one of the string lines, with a stroke showing its
+duration behind the fret number. The tablature shares the waveform's playhead, bar grid,
+zoom, paging and click-to-seek. At whole-song width the duration of every note remains
+visible but fret numbers that would print on top of each other thin out; zoom in and the
+numbers appear as there is room for them.
 
 **Reveal** opens the result folder containing `bass.mid`, `bass.tab.txt`, and the detailed
 transcription record. MIDI contains pitched notes at their measured times. Tab includes
