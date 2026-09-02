@@ -73,17 +73,14 @@ Directly beneath **Bass** is a complete **Tablature** lane. **Transcribe** liste
 separated bass stem, lays the detected MIDI performance across that lane, and also writes
 pitched MIDI and text tablature files.
 
-First enter the open strings **from low to high, with octaves**. For example:
+The instrument is a standard four-string bass in EADG:
 
 ```
 E1 A1 D2 G2
-B0 E1 A1 D2 G2
-Db1 Gb1 B1 E2
 ```
 
-The field starts empty on purpose. mix[flow] does not assume a four-string in standard
-tuning when the instrument could be a five-string, drop-tuned, or detuned for the set.
-Press Enter or **Transcribe** once the tuning is valid.
+There is no tuning setup. Press **Transcribe** and the notes are placed directly onto
+those four strings.
 
 The lane shows which stage is running and gives you **Cancel**. Separation and
 transcription use the same local engine, so only one of them runs at a time. When it is
@@ -103,15 +100,13 @@ numbers appear as there is room for them.
 transcription record. MIDI contains pitched notes at their measured times. Tab includes
 the `x` and `?` marks as well, so uncertainty is visible instead of silently guessed.
 
-Press **Again** after changing the tuning and mix[flow] reuses the detected notes; it does
-not listen through the whole song again. If the song has a trustworthy automatic grid,
-tab is written in four-bar blocks at the nearest sixteenth. Otherwise it uses exact onset
-times rather than drawing tidy tab against a grid it does not trust.
+If the song has a trustworthy automatic grid, the text tab is written in four-bar blocks
+at the nearest sixteenth. Otherwise it uses exact onset times rather than drawing tidy
+tab against a grid it does not trust.
 
-One low-edge limitation is worth knowing: the pitch model begins at C1. An open B0 on a
-five-string is just below that and can be reported near C1. Slides, hammer-ons and
-pull-offs without a new attack can also remain one note. Treat the result as a fast
-working transcription to listen through, not as a score recovered from ground truth.
+Slides, hammer-ons and pull-offs without a new attack can remain one note. Treat the
+result as a fast working transcription to listen through, not as a score recovered from
+ground truth.
 
 ## Zooming
 
