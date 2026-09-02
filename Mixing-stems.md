@@ -18,7 +18,8 @@ install yt-dlp, Python or Homebrew, and a YouTube import does not wait for the s
 engine to be installed.
 
 Fetch imports one video, not a playlist, and refuses live streams. Use it only for audio
-you have permission to download.
+you have permission to download. Playlist, radio, timestamp and tracking parameters on a
+video link are ignored; only its video id is handed to the downloader.
 
 ## The first separation sets itself up
 
