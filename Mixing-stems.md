@@ -116,11 +116,15 @@ done, the summary distinguishes pitched notes from muted or uncertain attacks:
 - `x` is an attack the tracker heard but could not defend as a pitch;
 - `?` is a detected pitch outside the playable range of a standard four-string bass.
 
-Every event sits at its exact time on one of the string lines, with a stroke showing its
-duration behind the fret number. The tablature shares the waveform's playhead, bar grid,
-zoom, paging and click-to-seek. At whole-song width the duration of every note remains
-visible but fret numbers that would print on top of each other thin out; zoom in and the
-numbers appear as there is room for them.
+Every event sits at its exact time on one of the string lines. Fret numbers are large,
+plain monospaced figures with no badge or filled block around them. Their colors identify
+pitch classes consistently across octaves: every C is red, for example. Duration remains
+as a quiet one-pixel underline, and only bar lines cross the strings vertically.
+
+The tablature shares the waveform's playhead, bar grid, zoom, paging and click-to-seek. At
+whole-song width the duration of every note remains visible but fret numbers that would
+print on top of each other thin out; zoom in and the numbers appear as there is room for
+them.
 
 **Reveal** opens the result folder containing `bass.mid`, `bass.tab.txt`, and the detailed
 transcription record. MIDI contains pitched notes at their measured times. Tab includes
