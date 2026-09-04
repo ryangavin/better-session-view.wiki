@@ -264,12 +264,20 @@ These are visual experiments: they show original audio before mixer settings and
 
 Switching tabs stops the previous experiment. **Reset tab** restarts the current one; closing and reopening remembers which tab you chose.
 
-**Three combined directions** now sit at the top of Waveform lab:
+**Combined directions** sit at the top of Waveform lab:
 
 - **Prism** combines a frequency-colored upper waveform, a neutral lower waveform, and small source threads through the center.
 - **Threads** traces the sources as fine colored paths inside the waveform. Three quiet strips show low, mid and high frequency activity.
 - **Emblems** uses a thin spectral rim and sparse symbols for sustained source entrances and exits.
 
-All three include the current sections, grid ticks, and a smooth signal-level curve. Use **Read** or a layer button to dim the other information; press the same layer button again to restore the full picture. **Compare new directions** in the View menu stacks the three on the same time range. The original designs are still available there too.
+Prism, Threads and Emblems include the current sections, grid ticks, and a smooth signal-level curve. Use **Read** or a layer button to dim the other information; press the same layer button again to restore the full picture. **Compare structured directions** in the View menu stacks the three on the same time range. The original designs are still available there too.
 
 Symbols identify the separated sources: ◇ drums, ● bass, ○ vocals, + other, △ guitar, □ piano. They mark measured activity, which can include separation bleed. Dashed section brackets indicate automatic sections; solid brackets indicate a section set that includes edits.
+
+
+**G · Aurora** takes a more psychedelic direction: broad rainbow ribbons swell with the
+stems, fold into fine contours, and catch glints from the higher frequencies. It opens
+by default. Source names sit inside the ribbons and sections sit quietly above them.
+Ribbon thickness follows softened stem level; the shifting dyes, glow and wandering
+center are artistic choices. Time still runs left to right, with the same zoom and
+section controls. The composition is static, with no independent animation.
