@@ -282,7 +282,13 @@ section controls. The composition is static, with no independent animation.
 Three more artwork views explore different ways to organize the same track:
 
 - **H · Disco Lasagna al Dente** gives every stem a clean horizontal stratum. Its color
-  identifies the source, its thickness follows level, and the spectrum changes the light.
+  identifies the source, its thickness follows level, and the mix spectrum changes the
+  light. Saturated bodies and bright centers emphasize energy. The **Layers** menu offers
+  **Stems**, **Collapsed RGB**, or **Compare both**, which opens by default. Collapsed RGB
+  draws the combined audio as one peak silhouette with a luminous RMS center: red for
+  lows, green for mids, blue for highs, with upper frequencies emphasized for color
+  contrast. Both views share zoom, pan and section focus. Stem thickness is scaled per
+  source; the collapsed shape uses the combined track's peak scale.
 - **I · The Listening Garden** grows one cluster per musical bar. Each source is a
   different plant: level controls height, lows grow roots, mids grow leaves and branches,
   and highs flower.
