@@ -284,12 +284,13 @@ section controls. The composition is static, with no independent animation.
 
 Three more artwork views explore different ways to organize the same track:
 
-- **H · Disco Lasagna** gives every stem a floating rainbow sheet. Loudness wrinkles
-  and thickens it; silence pulls it into a glowing strand.
-- **I · Laser Garden** grows the track upward. Louder moments grow taller, bass grows
-  roots, and bright high-frequency moments flower.
-- **J · Cathedral Soup** turns each section into a stained-glass chamber and fills it
-  upward with panes colored by the spectrum and stems.
+- **H · Disco Lasagna al Dente** gives every stem a clean horizontal stratum. Its color
+  identifies the source, its thickness follows level, and the spectrum changes the light.
+- **I · The Listening Garden** grows one cluster per musical bar. Each source is a
+  different plant: level controls height, lows grow roots, mids grow leaves and branches,
+  and highs flower.
+- **J · Electric Delta** draws stems as stable electrical rivers. Level changes their
+  current, downbeats travel as pulses, and section boundaries connect them through buses.
 
 They all keep time moving left to right and work with the same whole-track, zoom, pan and
 section controls. Their ornament is expressive; the dimensions described above come from
