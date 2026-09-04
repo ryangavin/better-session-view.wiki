@@ -281,3 +281,16 @@ by default. Source names sit inside the ribbons and sections sit quietly above t
 Ribbon thickness follows softened stem level; the shifting dyes, glow and wandering
 center are artistic choices. Time still runs left to right, with the same zoom and
 section controls. The composition is static, with no independent animation.
+
+Three more artwork views explore different ways to organize the same track:
+
+- **H · Disco Lasagna** gives every stem a floating rainbow sheet. Loudness wrinkles
+  and thickens it; silence pulls it into a glowing strand.
+- **I · Laser Garden** grows the track upward. Louder moments grow taller, bass grows
+  roots, and bright high-frequency moments flower.
+- **J · Cathedral Soup** turns each section into a stained-glass chamber and fills it
+  upward with panes colored by the spectrum and stems.
+
+They all keep time moving left to right and work with the same whole-track, zoom, pan and
+section controls. Their ornament is expressive; the dimensions described above come from
+the decoded stems and current sections. None changes the track.
