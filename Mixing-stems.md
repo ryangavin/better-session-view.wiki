@@ -253,11 +253,23 @@ decision you made.
 The **bug button** beside the track title opens **Debug & experiments**.
 
 - **Beat analysis** contains the existing grid inspection, listening, correction and export tools.
+  Its **Grid evidence workbench** adds an RGB mix overview, stem levels and beat-to-hit
+  offsets on the same timeline. Compare the candidate with the app's grid; **Save
+  comparison** holds a copy while you try another run. Choose an onset tolerance and
+  click a weak ten-second passage to inspect it. Agreement with detected hits is useful
+  evidence, not proof of musical accuracy. Coverage and timing-distance columns expose
+  problems that a single percentage can hide.
+  Expand **Reference accuracy** to load an existing harness truth JSON for this track.
+  It reports F1, continuity, missed/extra beats and timing/tempo/phase errors within the
+  reference region, distinguishing manual annotations from known-tempo references.
+  **Download evidence** saves the grids, detections and scores as JSON without audio.
+  Comparisons and imported references last while this track's tab stays open; these
+  diagnostics do not apply a grid or change any audio.
 - **Waveform lab** compares three designs using the track’s actual decoded stems: a frequency-colored waveform, a stem-colored waveform, and a structure view showing the current sections and signal level.
 
 Use **Compare all** to see the designs together, or select one for a larger view. **Blue / RGB / 3Band** changes the frequency view’s colors. **Choose a section** focuses all views on the same passage. The range buttons and Shift-scroll zoom; ordinary scrolling over the waveforms pans. **Whole track** returns to the overview. The stem activity strips below use the same colors as the stems.
 
-These are visual experiments: they show original audio before mixer settings and warp. They do not edit your track or export anything. Section names may still be analysis guesses, and the gold contour shows signal level rather than a judgment of musical energy. The track selector opens that track in the app too.
+Waveform lab's visual experiments show original audio before mixer settings and warp. They do not edit your track or export anything. Section names may still be analysis guesses, and the gold contour shows signal level rather than a judgment of musical energy. The track selector opens that track in the app too.
 
 Switching tabs stops the previous experiment. **Reset tab** restarts the current one; closing and reopening remembers which tab you chose.
 
