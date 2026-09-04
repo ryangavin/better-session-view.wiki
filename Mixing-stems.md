@@ -284,11 +284,16 @@ Three more artwork views explore different ways to organize the same track:
 - **H · Disco Lasagna al Dente** gives every stem a clean horizontal stratum. Its color
   identifies the source, its thickness follows level, and the mix spectrum changes the
   light. Saturated bodies and bright centers emphasize energy. The **Layers** menu offers
-  **Stems**, **Collapsed RGB**, or **Compare both**, which opens by default. Collapsed RGB
+  **Stems**, **Collapsed RGB**, **Compare both**, or **Pocket studies** (the default). Collapsed RGB
   draws the combined audio as one peak silhouette with a luminous RMS center: red for
   lows, green for mids, blue for highs, with upper frequencies emphasized for color
   contrast. Both views share zoom, pan and section focus. Stem thickness is scaled per
   source; the collapsed shape uses the combined track's peak scale.
+  Pocket studies compares slim 48- and 24-pixel-high waveforms and tiny library previews
+  at 160, 96 and 64 pixels wide by 32 pixels tall. Each preview has a colored V/D/B/G/P/O
+  strip for available decoded stems; dashes mark absent stems. The tiny previews always
+  show the whole song, while the slim strips follow zoom and pan. These are library
+  design studies within the lab, not replacements for the current library display.
 - **I · The Listening Garden** grows one cluster per musical bar. Each source is a
   different plant: level controls height, lows grow roots, mids grow leaves and branches,
   and highs flower.
