@@ -146,18 +146,15 @@ quarter of a second per pixel, so a kick and the snare after it are the same col
 
 | | |
 |---|---|
-| **⇧-scroll** or **⌘-scroll** over the lanes | zoom in and out |
-| **scroll** — up and down, once you're zoomed in | move along the song: down goes back, up goes on |
-| **scroll sideways** — a trackpad swipe or a tilt wheel | the same thing |
+| **scroll** over the lanes | zoom in and out |
+| **⇧-scroll** up/down | pan along the song: down goes back, up goes on |
+| **⇧-scroll sideways** | pan in that direction |
+| **hold the middle mouse button and drag** | up zooms in, down zooms out; left/right pulls the audio with your hand |
 | the **`3:52`** button in the band | how much of the song is on screen; press it to go back to all of it |
 
-On Windows and Linux use **Ctrl-scroll** to zoom. A trackpad pinch works too, on any of
-them.
-
-Plain scrolling only moves along the song while you're zoomed in — showing the whole
-song there's nowhere to go, so it scrolls the lanes as it always did. It also leaves the
-wheel alone whenever the lanes themselves have somewhere to scroll, which happens in a
-short window with six stems in it.
+Middle-drag can zoom and pan at the same time and continues outside the lanes until
+you release the button. **⌘-scroll**, **Ctrl-scroll** and trackpad pinch also zoom.
+In a short window, use the lane list's scrollbar to reach lower rows.
 
 Whatever is under the pointer stays under the pointer, so you zoom in on a fill by
 pointing at the fill.
