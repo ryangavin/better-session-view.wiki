@@ -265,6 +265,25 @@ The **bug button** beside the track title opens **Debug & experiments**.
   **Download evidence** saves the grids, detections and scores as JSON without audio.
   Comparisons and imported references last while this track's tab stays open; these
   diagnostics do not apply a grid or change any audio.
+- **Musical alignment** is an audio proof of concept using the app's kept beat map.
+  Choose a source bar range (end bar is exclusive), then Original timing, Recurring
+  alignment every 4, 8 or another whole number of bars, or a Named section with a
+  declared output bar count. Existing sections supply boundaries and a name; you still
+  declare their output length. To use a revised analysis, press **Take** in Beat analysis first.
+  Destination bar 1 starts at the selected source downbeat. Recurrences count from that
+  start; a shorter final span keeps its musical length. Only required boundaries align,
+  while timing between them keeps its proportions. Source audio outside the range is excluded.
+  **Render all stems** creates real audio for original/fitted comparison, stem isolation,
+  a destination click and repeat playback. Download each stem as a float32 WAV, or save
+  the timing evidence as JSON. A fitted loop-restart counter helps watch repeated passes;
+  manual seeks from the end to the beginning also count, so it does not prove gapless sound.
+  WAVs never include the audition click. Configuration lasts
+  for the open tab and does not change the app's grid, sections or main warp policy.
+  This uses the existing varispeed export resampler: pitch changes with speed. The preview
+  supports 4/4, ranges up to 120 seconds and speeds from 0.95 to 1.05; unsupported requests
+  show an error. It does not smooth rate changes, correct unknown separation latency,
+  or guarantee artifact-free audio or clean loop joins. Original timing copies samples
+  unchanged. All stems share the same map and output length.
 - **Waveform lab** compares three designs using the track’s actual decoded stems: a frequency-colored waveform, a stem-colored waveform, and a structure view showing the current sections and signal level.
 
 Use **Compare all** to see the designs together, or select one for a larger view. **Blue / RGB / 3Band** changes the frequency view’s colors. **Choose a section** focuses all views on the same passage. The range buttons and Shift-scroll zoom; ordinary scrolling over the waveforms pans. **Whole track** returns to the overview. The stem activity strips below use the same colors as the stems.
