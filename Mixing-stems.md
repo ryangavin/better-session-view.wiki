@@ -250,3 +250,16 @@ Drifting off means the tempo is wrong. Sitting beside them evenly means the down
 **The grid is remembered per song**, along with the mix and where you left the playhead —
 so a song you've gridded by hand opens that way, and Auto-warp won't quietly re-take a
 decision you made.
+
+### Debugging and trying waveform designs
+
+The **bug button** beside the track title opens **Debug & experiments**.
+
+- **Beat analysis** contains the existing grid inspection, listening, correction and export tools.
+- **Waveform lab** compares three designs using the track’s actual decoded stems: a frequency-colored waveform, a stem-colored waveform, and a structure view showing the current sections and signal level.
+
+Use **Compare all** to see the designs together, or select one for a larger view. **Blue / RGB / 3Band** changes the frequency view’s colors. **Choose a section** focuses all views on the same passage. The range buttons and Shift-scroll zoom; ordinary scrolling over the waveforms pans. **Whole track** returns to the overview. The stem activity strips below use the same colors as the stems.
+
+These are visual experiments: they show original audio before mixer settings and warp. They do not edit your track or export anything. Section names may still be analysis guesses, and the gold contour shows signal level rather than a judgment of musical energy. The track selector opens that track in the app too.
+
+Switching tabs stops the previous experiment. **Reset tab** restarts the current one; closing and reopening remembers which tab you chose.
