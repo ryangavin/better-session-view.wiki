@@ -263,3 +263,13 @@ Use **Compare all** to see the designs together, or select one for a larger view
 These are visual experiments: they show original audio before mixer settings and warp. They do not edit your track or export anything. Section names may still be analysis guesses, and the gold contour shows signal level rather than a judgment of musical energy. The track selector opens that track in the app too.
 
 Switching tabs stops the previous experiment. **Reset tab** restarts the current one; closing and reopening remembers which tab you chose.
+
+**Three combined directions** now sit at the top of Waveform lab:
+
+- **Prism** combines a frequency-colored upper waveform, a neutral lower waveform, and small source threads through the center.
+- **Threads** traces the sources as fine colored paths inside the waveform. Three quiet strips show low, mid and high frequency activity.
+- **Emblems** uses a thin spectral rim and sparse symbols for sustained source entrances and exits.
+
+All three include the current sections, grid ticks, and a smooth signal-level curve. Use **Read** or a layer button to dim the other information; press the same layer button again to restore the full picture. **Compare new directions** in the View menu stacks the three on the same time range. The original designs are still available there too.
+
+Symbols identify the separated sources: ◇ drums, ● bass, ○ vocals, + other, △ guitar, □ piano. They mark measured activity, which can include separation bleed. Dashed section brackets indicate automatic sections; solid brackets indicate a section set that includes edits.
