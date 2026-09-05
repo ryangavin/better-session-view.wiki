@@ -262,7 +262,7 @@ this setup first because they need stems before the beat review can appear. The 
 
 ### Debugging and trying waveform designs
 
-The **bug button** in the library footer opens **Debug & experiments**.
+The **bug button** at the left edge of the library footer opens **Debug & experiments**.
 
 - **Beat analysis** contains the existing grid inspection, listening, correction and export tools.
   Its **Grid evidence workbench** adds an RGB mix overview, stem levels and beat-to-hit
