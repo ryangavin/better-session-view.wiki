@@ -378,7 +378,9 @@ timing. Source energy affects ribbon breadth and opacity. In the overlaid view, 
 **Normal**, **Screen**, or **Additive** blending. **Energy forward** puts louder sources
 in front with Normal blending; **Source order** keeps a fixed layering order. Screen
 and Additive brighten intersections regardless of order. The separated view labels each
-source when there is room. The preset starts with Solid silk; Filaments is also available.
+source when there is room. The preset starts with **Pearlescent** and Normal blending: shaded source-colored
+surfaces with narrow highlights along the folds. **Solid silk** and **Filaments** are
+also available in Paint. Highlights are part of the surface, without a blur filter.
 
 Under **Performance bench**, **Track stems** shows the song's actual
 stems in mixer order. Names and colors follow the source audio. **6-lane stress test**
