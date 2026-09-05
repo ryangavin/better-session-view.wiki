@@ -304,7 +304,7 @@ Waveform lab's visual experiments show original audio before mixer settings and 
 
 Switching tabs stops the previous experiment. **Reset tab** restarts the current one; closing and reopening remembers which tab you chose.
 
-**Combined directions** sit at the top of Waveform lab:
+Choose the combined designs from Waveform lab’s **View** dropdown:
 
 - **Prism** combines a frequency-colored upper waveform, a neutral lower waveform, and small source threads through the center.
 - **Threads** traces the sources as fine colored paths inside the waveform. Three quiet strips show low, mid and high frequency activity.
