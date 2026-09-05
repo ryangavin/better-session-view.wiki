@@ -347,7 +347,8 @@ They all keep time moving left to right and work with the same whole-track, zoom
 section controls. Their ornament is expressive; the dimensions described above come from
 the decoded stems and current sections. None changes the track.
 
-**Debug & experiments → Waveform rendering** opens the **Design browser**. Start with
+**Debug & experiments → Waveform rendering** opens the **Design browser**. Use
+the workspace switch beside the track selector to move between designs and the bench. Choose
 **Collapsed RGB** in the **Preset** menu, or browse seven vector adaptations of the waveform experiments.
 Combine **Geometry**, **Color** and **Paint**, change curve detail and height, or enable
 **Compare presets** to see all seven together on one timeline. Sizes include slim 24-
