@@ -374,7 +374,11 @@ amplitude precisely.
 
 **Silk · stem ribbons** keeps each source in its own consistent color. **Ribbons**
 switches between **Overlaid** and **Separated**, retaining the same folds and musical
-timing. Source energy affects ribbon breadth and opacity. In the overlaid view, try
+timing. The overlaid silhouette grows with combined stem energy, with exaggerated contrast
+between sparse and full passages while retaining source proportions. Each ribbon turns
+fully over at a section transition. Turning points stay aligned when section labels are
+hidden; a narrow fold marks a boundary, not silence. Tracks without section transitions
+have no automatic turns. Source energy also affects opacity. In the overlaid view, try
 **Normal**, **Screen**, or **Additive** blending. **Energy forward** puts louder sources
 in front with Normal blending; **Source order** keeps a fixed layering order. Screen
 and Additive brighten intersections regardless of order. The separated view labels each
