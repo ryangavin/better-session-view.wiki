@@ -375,7 +375,8 @@ amplitude precisely.
 **Silk · stem ribbons** keeps each source in its own consistent color. **Ribbons**
 switches between **Overlaid** and **Separated**, retaining the same folds and musical
 timing. The overlaid silhouette grows with combined stem energy, with exaggerated contrast
-between sparse and full passages while retaining source proportions. Each ribbon turns
+between sparse and full passages while retaining source proportions. All overlaid
+ribbons share one centerline, including through their turns. Each ribbon turns
 fully over at a section transition. Turning points stay aligned when section labels are
 hidden; a narrow fold marks a boundary, not silence. Tracks without section transitions
 have no automatic turns. Source energy also affects opacity. In the overlaid view, try
