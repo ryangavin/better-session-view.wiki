@@ -213,7 +213,7 @@ Fitting the downbeat matters as much as fitting the tempo. If a song starts a qu
 a second into the file, every bar line is a quarter second late for the whole of it, and
 no tempo in the world fixes that.
 
-**Open Analyze → Song overview to check the song before mixing.** The whole-song waveform
+**Open Analyze to check the song before mixing.** The whole-song waveform
 shows energy and color, with a pink strip for vocal activity and numbered suggested
 section starts. Click it to inspect a passage. Your saved grid opens exactly as you left
 it; opening this page does not replace it.
@@ -223,26 +223,31 @@ it; opening this page does not replace it.
 1. Press **First downbeat**. Its line is labeled **Bar 1 · first downbeat** on the drum
    waveform. Check that it sits on the beat you expect to start counting from.
 2. Press **Listen for 4 bars** with **Metronome** on. Choose the full song or drums only.
-   The higher click marks each bar's first beat. This plays at the recording's original
-   speed; **Stop** ends both the music and clicks.
+   The higher click marks each bar's first beat. Playback starts exactly at the white
+   cursor, at the recording's original speed; **Stop** ends both the music and clicks.
 3. Check **Middle** and **Near end** too. A good start alone doesn't tell you whether the
    grid stays with the song.
-4. If needed, open **Beat not lining up? Adjust the grid here**. Click the drum waveform
-   (or use its position slider), then **Set bar 1**. You can also move bar 1 a beat earlier
+4. To move the listening position, click or drag the white cursor directly on the drum
+   waveform. **Listen from** shows its exact time. Arrow keys move it by 10 ms; hold
+   Shift for 100 ms. This moves the listening position without changing the grid.
+5. If the grid needs correcting, open **Correct the beat grid**. Place the white cursor
+   on the downbeat you want, then press **Set bar 1**. You can also move bar 1 a beat earlier
    or later, or nudge all beats by 10 ms. **Use a steady tempo** replaces tempo variations
    with evenly spaced beats at the BPM you enter.
 
 **Reset grid to automatic** finds the beats again as a preview. **Discard grid changes**
 restores your saved grid, including individual beat edits. A failed automatic reset leaves
 the current grid in place. **Save & return to mix** keeps your changes; leaving through
-**Back to mix** or another view discards the preview. You can still zoom the mixer timeline
+**Back to mix** discards the preview. Both buttons and the draft status sit at the top
+of the page. You can still zoom the mixer timeline
 and drag individual beat markers there.
 
 ### Finding the sections
 
 The second card suggests sustained changes in vocal activity, instruments or overall
 energy. Choose **4-bar phrases** or **8-bar phrases** to place the boundaries relative to
-bar 1. Click a suggestion to inspect it, then listen around the change. **×** dismisses a
+bar 1. Press **Listen** on a suggestion to play from a second before the change and show
+it in the drum detail. **×** dismisses a
 suggestion. These are starting points for your ears, not guaranteed verse/chorus detection.
 
 Your existing cuts and names stay intact by default. Check **Use these sections when
@@ -250,13 +255,14 @@ saving** to replace them with numbered sections when you save. Changing the grid
 spacing clears this choice so you can review the updated suggestions first. The algorithm
 ignores very quiet activity and short fills; some musical changes will need your judgment.
 
-**Analyze → Stems & details** is where you revisit the separation model and track metadata.
-New imports start here because they need stems first. Once separated, Analyze opens Song
-overview. The **bug button** has the experimental beat algorithms and deeper diagnostics.
+**Stems & track details** is below the waveform and section review on this same page.
+You can edit metadata or choose a separation model without leaving your grid draft. Track
+details save immediately; **Separate again** explicitly runs separation. New imports show
+this setup first because they need stems before the beat review can appear. The **bug button** has the experimental beat algorithms and deeper diagnostics.
 
 ### Debugging and trying waveform designs
 
-The **bug button** beside the track title opens **Debug & experiments**.
+The **bug button** in the library footer opens **Debug & experiments**.
 
 - **Beat analysis** contains the existing grid inspection, listening, correction and export tools.
   Its **Grid evidence workbench** adds an RGB mix overview, stem levels and beat-to-hit
