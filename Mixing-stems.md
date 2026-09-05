@@ -348,7 +348,7 @@ section controls. Their ornament is expressive; the dimensions described above c
 the decoded stems and current sections. None changes the track.
 
 **Debug & experiments → Waveform rendering** opens the **Design browser**. Start with
-**Collapsed RGB**, or browse seven vector adaptations of the waveform experiments.
+**Collapsed RGB** in the **Preset** menu, or browse seven vector adaptations of the waveform experiments.
 Combine **Geometry**, **Color** and **Paint**, change curve detail and height, or enable
 **Compare presets** to see all seven together on one timeline. Sizes include slim 24-
 and 48-pixel versions. Sections and source entrances can be shown independently.
