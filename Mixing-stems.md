@@ -213,49 +213,46 @@ Fitting the downbeat matters as much as fitting the tempo. If a song starts a qu
 a second into the file, every bar line is a quarter second late for the whole of it, and
 no tempo in the world fixes that.
 
-**Open Analyze → Beat grid to review or find the beats again.** It starts with your
-saved grid. Choose an algorithm and press **Find beats** to preview a new result, listen
-with a click, and compare Candidate with Saved. **Apply grid** keeps the result; opening
-the page or changing the algorithm does not overwrite your grid. A failed run leaves it
-alone. **Use saved grid** restores your starting point; **Straight grid** previews a
-uniform map that you can apply. Apply before leaving this view to keep a candidate.
+**Open Analyze → Song overview to check the song before mixing.** The whole-song waveform
+shows energy and color, with a pink strip for vocal activity and numbered suggested
+section starts. Click it to inspect a passage. Your saved grid opens exactly as you left
+it; opening this page does not replace it.
 
-**Analyze → Stems & details** is also where you revisit the separation model and track
-metadata. New imports start here because they need stems first. Once separated, Analyze
-opens Beat grid by default; **Back to mix** returns without running another separation.
-The tiny reseparation button above the lanes has been replaced by this header entry.
+### Checking and correcting the beat grid
 
-**Type a tempo in** to overrule it: click the number and type, or drag it. The lanes
-re-rule as you go.
+1. Press **First downbeat**. Its line is labeled **Bar 1 · first downbeat** on the drum
+   waveform. Check that it sits on the beat you expect to start counting from.
+2. Press **Listen for 4 bars** with **Metronome** on. Choose the full song or drums only.
+   The higher click marks each bar's first beat. This plays at the recording's original
+   speed; **Stop** ends both the music and clicks.
+3. Check **Middle** and **Near end** too. A good start alone doesn't tell you whether the
+   grid stays with the song.
+4. If needed, open **Beat not lining up? Adjust the grid here**. Click the drum waveform
+   (or use its position slider), then **Set bar 1**. You can also move bar 1 a beat earlier
+   or later, or nudge all beats by 10 ms. **Use a steady tempo** replaces tempo variations
+   with evenly spaced beats at the BPM you enter.
 
-### Setting the grid by hand
+**Reset grid to automatic** finds the beats again as a preview. **Discard grid changes**
+restores your saved grid, including individual beat edits. A failed automatic reset leaves
+the current grid in place. **Save & return to mix** keeps your changes; leaving through
+**Back to mix** or another view discards the preview. You can still zoom the mixer timeline
+and drag individual beat markers there.
 
-The **Set grid by hand…** button in **Analyze → Beat grid** is for the songs a fit can't help with — a live take,
-a song that speeds up, or one where the fit locked onto the snare instead of the kick.
-An amber bar appears at the top of the lanes and stays there until you're done, because
-in this mode a click in the warp lane places a grid point instead of moving the playhead.
+### Finding the sections
 
-1. **Pick how many bars you'll count** — 1, 2, 4 or 8, on the bar itself. Four is the
-   one most people can count without thinking about it.
-2. **Click the downbeat that starts bar 1.** Zoom in first — this is worth getting right
-   to a few milliseconds.
-3. **Click the downbeat that many bars later.** Count it out loud if it helps.
-4. **Nudge**, with **◀** and **▶**. Each press moves bar 1 ten milliseconds, keeping the
-   tempo. That's the fix when the ticks sit *beside* the bar lines all the way along
-   rather than drifting off them.
+The second card suggests sustained changes in vocal activity, instruments or overall
+energy. Choose **4-bar phrases** or **8-bar phrases** to place the boundaries relative to
+bar 1. Click a suggestion to inspect it, then listen around the change. **×** dismisses a
+suggestion. These are starting points for your ears, not guaranteed verse/chorus detection.
 
-You're not being asked to be accurate to the millisecond on the second click, and it
-doesn't matter if you aren't. Those two clicks tell mix[flow] which beat and which
-downbeat you meant — the part it can't work out on its own — and it then measures the
-tempo itself, off every kick in the song. Click again at any point to re-take the second
-click.
+Your existing cuts and names stay intact by default. Check **Use these sections when
+saving** to replace them with numbered sections when you save. Changing the grid or phrase
+spacing clears this choice so you can review the updated suggestions first. The algorithm
+ignores very quiet activity and short fills; some musical changes will need your judgment.
 
-Drifting off means the tempo is wrong. Sitting beside them evenly means the downbeat is.
-
-**The grid is remembered per song**, along with the mix and where you left the playhead —
-so a song you've gridded by hand opens that way, and reopening Analyze will not
-quietly replace your decision. **Edit beat markers…** returns to the mixer timeline,
-where you can zoom in and drag individual beats.
+**Analyze → Stems & details** is where you revisit the separation model and track metadata.
+New imports start here because they need stems first. Once separated, Analyze opens Song
+overview. The **bug button** has the experimental beat algorithms and deeper diagnostics.
 
 ### Debugging and trying waveform designs
 
