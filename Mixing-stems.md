@@ -372,6 +372,14 @@ Filaments or Solid silk; the three color palettes and compact sizes still apply.
 A fold can appear narrow even during a loud passage, so use the other views to inspect
 amplitude precisely.
 
+**Arrangement fullness** in the ribbon **Shape** menu balances spectral coverage and
+sustained stem participation, making dense arrangements larger even when compression
+keeps loudness nearly constant. Quieter stems receive gentler visual scaling so loud
+drums do not dominate as strongly. **Loudness** restores the previous sizing.
+**Section evidence** shows each section's measured RMS, estimated spectral coverage,
+and stem participation. These are experimental proxies: broadband drums and separation
+leakage can affect them, so they are useful comparisons rather than objective intensity scores.
+
 **Silk · stem ribbons** keeps each source in its own consistent color. **Ribbons**
 switches between **Overlaid** and **Separated**, retaining the same folds and musical
 timing. The overlaid silhouette grows with combined stem energy, with exaggerated contrast
