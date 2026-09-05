@@ -346,3 +346,7 @@ Three more artwork views explore different ways to organize the same track:
 They all keep time moving left to right and work with the same whole-track, zoom, pan and
 section controls. Their ornament is expressive; the dimensions described above come from
 the decoded stems and current sections. None changes the track.
+
+In **Debug & experiments → Waveform rendering**, **Track stems** shows the song's actual
+stems in mixer order. Names and colors follow the source audio. **6-lane stress test**
+may repeat stems to measure drawing cost; these rows explicitly say **(copy)**.
