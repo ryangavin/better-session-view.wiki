@@ -349,9 +349,9 @@ the decoded stems and current sections. None changes the track.
 
 **Debug & experiments → Waveform rendering** opens the **Design browser**. Use
 the workspace switch beside the track selector to move between designs and the bench. Choose
-**Collapsed RGB** in the **Preset** menu, or browse nine vector adaptations of the waveform experiments.
+**Collapsed RGB** in the **Preset** menu, or browse ten vector adaptations of the waveform experiments.
 Combine **Geometry**, **Color** and **Paint**, change curve detail and height, or enable
-**Compare presets** to see all nine together on one timeline. Sizes include slim 24-
+**Compare presets** to see all ten together on one timeline. Sizes include slim 24-
 and 48-pixel versions. Sections and source entrances can be shown independently.
 RGB shows frequency balance; source colors identify stem layers; rainbow is decorative.
 The measured RMS core in the collapsed mix is distinct from the peak outline. Stem
@@ -371,6 +371,14 @@ lighting add decorative depth, rather than showing audio phase. **Paint** offers
 Filaments or Solid silk; the three color palettes and compact sizes still apply.
 A fold can appear narrow even during a loud passage, so use the other views to inspect
 amplitude precisely.
+
+**Silk · stem ribbons** keeps each source in its own consistent color. **Ribbons**
+switches between **Overlaid** and **Separated**, retaining the same folds and musical
+timing. Source energy affects ribbon breadth and opacity. In the overlaid view, try
+**Normal**, **Screen**, or **Additive** blending. **Energy forward** puts louder sources
+in front with Normal blending; **Source order** keeps a fixed layering order. Screen
+and Additive brighten intersections regardless of order. The separated view labels each
+source when there is room. The preset starts with Solid silk; Filaments is also available.
 
 Under **Performance bench**, **Track stems** shows the song's actual
 stems in mixer order. Names and colors follow the source audio. **6-lane stress test**
