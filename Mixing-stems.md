@@ -349,14 +349,19 @@ the decoded stems and current sections. None changes the track.
 
 **Debug & experiments → Waveform rendering** opens the **Design browser**. Use
 the workspace switch beside the track selector to move between designs and the bench. Choose
-**Collapsed RGB** in the **Preset** menu, or browse seven vector adaptations of the waveform experiments.
+**Collapsed RGB** in the **Preset** menu, or browse eight vector adaptations of the waveform experiments.
 Combine **Geometry**, **Color** and **Paint**, change curve detail and height, or enable
-**Compare presets** to see all seven together on one timeline. Sizes include slim 24-
+**Compare presets** to see all eight together on one timeline. Sizes include slim 24-
 and 48-pixel versions. Sections and source entrances can be shown independently.
 RGB shows frequency balance; source colors identify stem layers; rainbow is decorative.
 The measured RMS core in the collapsed mix is distinct from the peak outline. Stem
 layers use per-source scaling. These are design adaptations; the garden artwork remains
 in Waveform lab, and the browser does not replace the main app's waveforms.
+
+**Melt · source pigment** is a softer flowing stack: six-second smoothing reveals larger
+phrases, and the source colors blend along their edges. Pink follows vocals, violet bass,
+gold drums and mint other. A shared scale retains relative stem levels, so louder sources
+occupy more space. The original detailed stack remains available through the other paints.
 
 Under **Performance bench**, **Track stems** shows the song's actual
 stems in mixer order. Names and colors follow the source audio. **6-lane stress test**
