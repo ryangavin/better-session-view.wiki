@@ -189,7 +189,7 @@ beats so you always know which is which.
 
 ## Where the grid comes into it
 
-Zooming in is what makes the warp lane worth reading. The bar lines are the grid's claim
+Zooming in is what makes the transient strip worth reading. Editable beat markers appear only in **Edit beat grid** mode. The bar lines are the grid's claim
 and the ticks under them are what the audio actually did; a tempo a fraction out is
 invisible at bar 2 and unmistakable by bar 60. At whole-song width the ticks either side
 of a bar line are the same pixel — zoomed in, you can see which side of the line they
@@ -213,16 +213,21 @@ Fitting the downbeat matters as much as fitting the tempo. If a song starts a qu
 a second into the file, every bar line is a quarter second late for the whole of it, and
 no tempo in the world fixes that.
 
-**Open Analyze to check the song before mixing.** The whole-song waveform
-shows energy and color, with a pink strip for vocal activity and numbered suggested
-section starts. Click it to inspect a passage. Your saved grid opens exactly as you left
-it; opening this page does not replace it.
+**Open Analyze to check the song before mixing.** One zoomable timeline shows all
+individual stems, with numbered section suggestions along the top. Your saved grid opens
+exactly as you left it; opening this page does not replace it. Turn off **Individual stems**
+for the colored mix overview (pink marks vocal activity); close-up detail then shows drums.
+At wide zoom, each stem scales to its own strongest RMS for readability. Close-up sample
+heights use the original audio level.
 
-### Checking and correcting the beat grid
+Use **Zoom in/out** around the listening cursor, or Shift-scroll around your pointer.
+Scroll to pan, and press **Whole song** to return to the full track. All lanes stay aligned.
+
+### Inspecting automatic analysis
 
 1. Press **First downbeat**. Its line is labeled **Bar 1 · first downbeat** on the drum
    waveform. Check that it sits on the beat you expect to start counting from.
-2. Press **Listen for 4 bars** with **Metronome** on. Choose the full song or drums only.
+2. Press **Listen for 4 bars** with **Metronome** on. Choose the full song or any individual stem.
    The higher click marks each bar's first beat. Playback starts exactly at the white
    cursor, at the recording's original speed; **Stop** ends both the music and clicks.
 3. Check **Middle** and **Near end** too. A good start alone doesn't tell you whether the
@@ -230,33 +235,62 @@ it; opening this page does not replace it.
 4. To move the listening position, click or drag the white cursor directly on the drum
    waveform. **Listen from** shows its exact time. Arrow keys move it by 10 ms; hold
    Shift for 100 ms. This moves the listening position without changing the grid.
-5. If the grid needs correcting, open **Correct the beat grid**. Place the white cursor
-   on the downbeat you want, then press **Set bar 1**. You can also move bar 1 a beat earlier
-   or later, or nudge all beats by 10 ms. **Use a steady tempo** replaces tempo variations
-   with evenly spaced beats at the BPM you enter.
+5. Fine-tuning belongs in the main view. **Back to mix** returns without applying
+   a detection preview; choose **Edit beat grid** there to make manual corrections.
 
-**Reset grid to automatic** finds the beats again as a preview. **Discard grid changes**
-restores your saved grid, including individual beat edits. A failed automatic reset leaves
-the current grid in place. **Save & return to mix** keeps your changes; leaving through
-**Back to mix** discards the preview. Both buttons and the draft status sit at the top
-of the page. You can still zoom the mixer timeline
-and drag individual beat markers there.
+**Beat algorithm** offers **Transient follower** (the usual detector), **Steady tempo**
+(a fitted constant grid), and **Spectral flux follower** (frequency-change onsets with
+adaptive following). Choosing one does nothing until you press **Run beat analysis**.
+The result is a preview; your saved timing remains intact. **Compare saved grid** overlays
+cyan dashed saved bars against proposed gold bars at close zoom. The metronome follows
+the proposed result. **Discard beat preview** restores the saved grid.
+
+**Apply analysis & return** replaces the saved beat map with the proposal, including any
+manual timing corrections. The preview explains this before applying. Existing sections
+stay unless you explicitly choose the suggested sections. A failed analysis leaves the
+current result intact. Algorithm selection does not change the default used on import.
+
+### Editing the beat grid in the main view
+
+Press **Edit beat grid** in the mixer header. An amber editing toolbar appears above the
+stem waveforms, and the beat markers become editable. During ordinary mixing the handles
+are hidden; **Warp** controls stretched playback independently of editing.
+
+- **First downbeat** zooms to four seconds around bar 1. Scroll over the main lanes to
+  zoom further, or Shift-scroll to pan. Waveform clicks move the playhead.
+- Drag a beat marker to its hit. Option bypasses snapping to nearby hits. A focused
+  marker also moves with the arrow keys: 10 ms, or 1 ms with Shift.
+- **Set bar 1 at playhead** shifts the whole grid to that listening position.
+  **One beat earlier/later** changes the count while preserving the beat positions.
+  **−10 ms / +10 ms** nudges every beat together.
+- **Replace with a steady grid** deliberately replaces tempo variation with evenly
+  spaced beats at the BPM you enter. The header tempo remains playback speed.
+- **Listen with click** checks four bars of drums against the draft at original speed.
+  Main playback or a timing correction stops that check.
+- **Undo** or Command/Ctrl-Z restores the previous action; a complete drag is one action.
+  **Done** saves the timing edits. **Cancel** or Escape restores the original map.
+
+Unfinished edits stay temporary, including across autosave. Switching tracks or reloading
+abandons them. Analyze, Export and section mutation are unavailable until Done or Cancel;
+normal playback and stem controls remain available. Section placement and naming stay on
+the main ruler, outside beat editing mode.
 
 ### Finding the sections
 
-The second card suggests sustained changes in vocal activity, instruments or overall
-energy. Choose **4-bar phrases** or **8-bar phrases** to place the boundaries relative to
-bar 1. Press **Listen** on a suggestion to play from a second before the change and show
-it in the drum detail. **×** dismisses a
-suggestion. These are starting points for your ears, not guaranteed verse/chorus detection.
+Numbered markers on the timeline suggest sustained changes in vocals, instruments or
+energy. Choose **4-bar phrases** or **8-bar phrases** to place boundaries relative to bar 1.
+Select a marker, or choose it from **Review section change** when it is outside the visible
+range. **Listen to change** starts a second before it; **Inspect change** zooms into it on
+the same graph. **Dismiss change** removes that suggestion. These are starting points
+for your ears, not guaranteed verse/chorus detection.
 
 Your existing cuts and names stay intact by default. Check **Use these sections when
-saving** to replace them with numbered sections when you save. Changing the grid or phrase
+applying** to replace them with numbered sections when you apply. Changing the grid or phrase
 spacing clears this choice so you can review the updated suggestions first. The algorithm
 ignores very quiet activity and short fills; some musical changes will need your judgment.
 
 **Stems & track details** is below the waveform and section review on this same page.
-You can edit metadata or choose a separation model without leaving your grid draft. Track
+You can edit metadata or choose a separation model without leaving the analysis preview. Track
 details save immediately; **Separate again** explicitly runs separation. New imports show
 this setup first because they need stems before the beat review can appear. The **bug button** has the experimental beat algorithms and deeper diagnostics.
 
@@ -350,7 +384,14 @@ the decoded stems and current sections. None changes the track.
 **Debug & experiments → Waveform rendering** opens the **Design browser**. Use
 the workspace switch beside the track selector to move between designs and the bench. Choose
 **Collapsed RGB** in the **Preset** menu, or browse ten vector adaptations of the waveform experiments.
-Combine **Geometry**, **Color** and **Paint**, change curve detail and height, or enable
+The Design browser opens with one large waveform. **Preset**, **Paint**, **Ribbons**
+(where applicable), and the range controls stay in the compact top strip. **Controls**
+reveals all the detailed rendering settings, **Evidence** shows or hides the aligned
+section metrics, and **Notes** opens the technical explanations. **Fill view** is the
+new default height; fixed 24, 48, 160 and 320px sizes remain under Controls. Changing
+these panels does not reset your rendering choices or the current time range.
+
+Under **Controls**, combine **Geometry**, **Color** and **Paint**, change curve detail and height, or enable
 **Compare presets** to see all ten together on one timeline. Sizes include slim 24-
 and 48-pixel versions. Sections and source entrances can be shown independently.
 RGB shows frequency balance; source colors identify stem layers; rainbow is decorative.
@@ -376,8 +417,9 @@ amplitude precisely.
 sustained stem participation, making dense arrangements larger even when compression
 keeps loudness nearly constant. Quieter stems receive gentler visual scaling so loud
 drums do not dominate as strongly. **Loudness** restores the previous sizing.
-**Section evidence** shows each section's measured RMS, estimated spectral coverage,
-and stem participation. These are experimental proxies: broadband drums and separation
+The evidence strip puts spectrum coverage and stem participation directly below each
+section on the waveform’s timeline, and follows its zoom and pan. Open **Section
+measurements · full table** for exact section values and measured RMS. These are experimental proxies: broadband drums and separation
 leakage can affect them, so they are useful comparisons rather than objective intensity scores.
 
 **Silk · stem ribbons** keeps each source in its own consistent color. **Ribbons**
