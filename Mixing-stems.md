@@ -198,7 +198,7 @@ fall on, and the beat lines come back as there is room for them.
 ## The tempo, and where bar 1 is
 
 **A song arrives gridded.** As soon as the stems are read, mix[flow] fits a tempo *and*
-a downbeat to the song, and the header shows both: the tempo beside **Auto-warp**, and
+a downbeat to the song, and the header shows both: the tempo beside **Analyze**, and
 next to that the share of the drumming that lands on a grid line — `91%`. That number is
 the one worth watching. High, and the ticks in the warp lane sit on the bar lines all the
 way to the end of the song. Low, and they won't.
@@ -213,16 +213,24 @@ Fitting the downbeat matters as much as fitting the tempo. If a song starts a qu
 a second into the file, every bar line is a quarter second late for the whole of it, and
 no tempo in the world fixes that.
 
-**Press Auto-warp to fit it again** — after you've changed the tempo by hand, or on a
-song you opened before. If there is nothing steady in the track to lock onto it says
-**no fit** and leaves your grid alone, rather than making something up.
+**Open Analyze → Beat grid to review or find the beats again.** It starts with your
+saved grid. Choose an algorithm and press **Find beats** to preview a new result, listen
+with a click, and compare Candidate with Saved. **Apply grid** keeps the result; opening
+the page or changing the algorithm does not overwrite your grid. A failed run leaves it
+alone. **Use saved grid** restores your starting point; **Straight grid** previews a
+uniform map that you can apply. Apply before leaving this view to keep a candidate.
+
+**Analyze → Stems & details** is also where you revisit the separation model and track
+metadata. New imports start here because they need stems first. Once separated, Analyze
+opens Beat grid by default; **Back to mix** returns without running another separation.
+The tiny reseparation button above the lanes has been replaced by this header entry.
 
 **Type a tempo in** to overrule it: click the number and type, or drag it. The lanes
 re-rule as you go.
 
 ### Setting the grid by hand
 
-The **⊹** button beside Auto-warp is for the songs a fit can't help with — a live take,
+The **Set grid by hand…** button in **Analyze → Beat grid** is for the songs a fit can't help with — a live take,
 a song that speeds up, or one where the fit locked onto the snare instead of the kick.
 An amber bar appears at the top of the lanes and stays there until you're done, because
 in this mode a click in the warp lane places a grid point instead of moving the playhead.
@@ -245,8 +253,9 @@ click.
 Drifting off means the tempo is wrong. Sitting beside them evenly means the downbeat is.
 
 **The grid is remembered per song**, along with the mix and where you left the playhead —
-so a song you've gridded by hand opens that way, and Auto-warp won't quietly re-take a
-decision you made.
+so a song you've gridded by hand opens that way, and reopening Analyze will not
+quietly replace your decision. **Edit beat markers…** returns to the mixer timeline,
+where you can zoom in and drag individual beats.
 
 ### Debugging and trying waveform designs
 
