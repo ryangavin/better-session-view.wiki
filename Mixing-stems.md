@@ -347,6 +347,16 @@ They all keep time moving left to right and work with the same whole-track, zoom
 section controls. Their ornament is expressive; the dimensions described above come from
 the decoded stems and current sections. None changes the track.
 
-In **Debug & experiments → Waveform rendering**, **Track stems** shows the song's actual
+**Debug & experiments → Waveform rendering** opens the **Design browser**. Start with
+**Collapsed RGB**, or browse seven vector adaptations of the waveform experiments.
+Combine **Geometry**, **Color** and **Paint**, change curve detail and height, or enable
+**Compare presets** to see all seven together on one timeline. Sizes include slim 24-
+and 48-pixel versions. Sections and source entrances can be shown independently.
+RGB shows frequency balance; source colors identify stem layers; rainbow is decorative.
+The measured RMS core in the collapsed mix is distinct from the peak outline. Stem
+layers use per-source scaling. These are design adaptations; the garden artwork remains
+in Waveform lab, and the browser does not replace the main app's waveforms.
+
+Under **Performance bench**, **Track stems** shows the song's actual
 stems in mixer order. Names and colors follow the source audio. **6-lane stress test**
 may repeat stems to measure drawing cost; these rows explicitly say **(copy)**.
