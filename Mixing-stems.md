@@ -358,8 +358,9 @@ The measured RMS core in the collapsed mix is distinct from the peak outline. St
 layers use per-source scaling. These are design adaptations; the garden artwork remains
 in Waveform lab, and the browser does not replace the main app's waveforms.
 
-**Melt · source pigment** is a softer flowing stack: six-second smoothing reveals larger
-phrases, and gradients connect source colors inside a crisp outline, without blur. Pink follows vocals, violet bass,
+**Melt · source pigment** is a softer flowing stack: two passes of eight-second smoothing reveal larger
+phrases. Colors stay solid within each layer, with narrow gradients at their smooth boundaries
+inside a crisp outline, without blur. Pink follows vocals, violet bass,
 gold drums and mint other. A shared scale retains relative stem levels, so louder sources
 occupy more space. The original detailed stack remains available through the other paints.
 
