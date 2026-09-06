@@ -463,7 +463,7 @@ the title, artist, BPM and key within the deck letter’s 24-pixel height.
 Four vertical decks stay side by side. Each deck’s launcher labels all four stem
 columns: Drums, Bass, Other and Vocals. Each level knob sits directly beneath their respective column, below its stop button. The same grid
 keeps clips, stops and controls aligned in compact and touch layouts. Lit cells show
-the current section for each stem. Below, High, Mid, Low and Filter sit beside the
+the current section for each stem. Below the launcher is a Filter/FX Send row, then Trim, High, Mid and Low beside the
 channel fader and output meter. Cue shares the bottom row with A/Thru/B assignment.
 
 Press a section name to launch all its
@@ -509,3 +509,9 @@ Deck and master output faders and meters now fill the height of the EQ area, wit
 wider tracks for visibility. The compact bottom row holds Cue and crossfader assignments;
 the center crossfader has no visible caption or value readout, while retaining its
 keyboard control and accessible label.
+
+
+Each deck and the master now have a **Filter / FX Send** row between the launcher and
+output section. Below it, **Trim, High, Mid, Low** align beside the fader and meter.
+Trim spans −12 to +12 dB and affects the illustrative meter before its fader. FX Send
+starts at zero; effects and EQ remain UI settings without audio processing in this study.
