@@ -454,6 +454,11 @@ compare their timing. Outlined loop regions show start and end boundaries and le
 (for example, bars 1–9 is an eight-bar loop). These are illustrative loop markers, not
 editable loops, and remain fixed when launching sections.
 
+The master strip sits between decks B and C. Run/Stop, tempo, the bar clock and launch
+timing live there, along with master High/Mid/Low EQ, master level, output meter and
+crossfader. Master EQ holds its settings for this silent UI study. Deck headers keep
+the title, artist, BPM and key in a compact block.
+
 Four vertical decks stay side by side. Each deck’s upper area puts four stem knobs
 beside an always-visible section launcher, with mute and solo stacked vertically next
 to each knob. All six section names are shown; D/B/O/V identify drums, bass, other and
