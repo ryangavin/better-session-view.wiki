@@ -488,3 +488,12 @@ the existing widget gestures. The compact layout uses aligned 24-pixel launcher 
 
 This first-pass play view uses clip launching and stopping instead of mute/solo
 buttons. To hear one stem alone, stop the other stems and launch the one you want.
+
+
+**Source · Full**, beside the stem knobs, switches a deck to the original unseparated
+track. Stem launch buttons, individual stops and stem levels gray out and are disabled.
+Use the section-name buttons to launch the full mix; deck Stop stops it. Deck EQ,
+level, crossfader assignment and master remain available. Turn Full off to return to
+the saved stem selections and levels. Enabling Full starts at the first selected stem
+section, or stays stopped if no stems were selected. The source switch is immediate;
+section launches retain Next bar/Immediate timing. Audio is still simulated in this study.
