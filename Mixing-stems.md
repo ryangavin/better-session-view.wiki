@@ -448,7 +448,8 @@ Four-deck mixer**. Start `npm run dev:widgets` and open [the widget bench](http:
 It uses fictional tracks and waveforms and is not yet a view in mix[flow].
 
 Four waveforms span the width above decks A, B, Master, C and D. They share a 32-bar
-ruler and smooth animated playheads. The wider center strip holds the global controls;
+ruler and smooth animated playheads. The wider center strip centers its global controls, with wider button groups, effect
+selectors and crossfader using the available space;
 its trim/EQ and output controls align with the decks. Collapse the bench sidebar with
 the top-left button to use the full browser width. The choice is remembered. Narrow
 panes scroll horizontally; the compact launcher uses 24-pixel rows.
