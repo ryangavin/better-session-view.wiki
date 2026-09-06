@@ -440,3 +440,25 @@ also available in Paint. Highlights are part of the surface, without a blur filt
 Under **Performance bench**, **Track stems** shows the song's actual
 stems in mixer order. Names and colors follow the source audio. **6-lane stress test**
 may repeat stems to measure drawing cost; these rows explicitly say **(copy)**.
+
+## Four-deck play-view study
+
+A silent, interactive preview of a future play view lives in the **widget bench → Play →
+Four-deck mixer**. Start it with `npm run dev:widgets` and open
+[the widget bench](http://localhost:5273). It uses fictional tracks and waveforms; it is
+not yet a view in mix[flow].
+
+Each of four decks has a section-by-stem grid. Press a section name to launch all its
+stems together, or a cell to choose a section for just that stem: keep drop drums while
+switching to a verse vocal. The numbers in cells are illustrative section lengths in bars.
+Run starts the preview clock. **Next bar** queues changes to the next bar boundary;
+**Immediate** applies them immediately. The clock symbol marks a pending launch.
+Individual stem stops use the same timing. Pause holds pending choices; Stop all clears
+the selections and pending choices.
+
+Below each grid are stem levels, mute and solo, then deck EQ, filter, headphone cue,
+level and crossfader assignment. Solo is local to its deck. A/Thru/B assigns the deck to
+either side of the crossfader or bypasses it. Levels, mute, solo and crossfading change
+illustrative meters; EQ, filter and cue are UI settings only. There is no audio output.
+**Reset tab** restores the example. Wider windows show four decks across; narrow windows
+show two per row.
