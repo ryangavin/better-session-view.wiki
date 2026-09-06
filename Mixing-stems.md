@@ -461,8 +461,7 @@ and meter match the deck output controls. Master EQ holds its settings for this 
 the title, artist, BPM and key within the deck letter’s 24-pixel height.
 
 Four vertical decks stay side by side. Each deck’s launcher labels all four stem
-columns: Drums, Bass, Other and Vocals. The level knob and side-by-side mute/solo button group
-sit directly beneath their respective column, below its stop button. The same grid
+columns: Drums, Bass, Other and Vocals. Each level knob sits directly beneath their respective column, below its stop button. The same grid
 keeps clips, stops and controls aligned in compact and touch layouts. Lit cells show
 the current section for each stem. Below, High, Mid, Low and Filter sit beside cue,
 the channel fader and output meter.
@@ -475,15 +474,17 @@ Individual stem stops and the **Stop** button at the start of each deck’s stop
 use the same timing. The deck Stop stops all four stems; ◷ Stop indicates it is queued. Pause holds pending choices; Stop all clears
 the selections and pending choices.
 
-Below each grid are stem levels, mute and solo, then deck EQ, filter, headphone cue,
-level and crossfader assignment. Solo is local to its deck. A/Thru/B assigns the deck to
-either side of the crossfader or bypasses it. Levels, mute, solo and crossfading change
+Below each grid are stem levels, then deck EQ, filter, headphone cue,
+level and crossfader assignment. A/Thru/B assigns the deck to
+either side of the crossfader or bypasses it. Levels and crossfading change
 illustrative meters; EQ, filter and cue are UI settings only. There is no audio output.
 **Reset tab** restores the example. All four decks stay on one row; very narrow panes scroll horizontally.
 
 In the play-view study, **Touch targets** in the master strip gives launch and stop buttons
-44-pixel targets. Mute and solo form a compact pair beneath each knob: each button
-is 22 pixels wide and 44 high in touch mode, or 16 by 24 in compact mode. It starts on for a coarse pointer (such as a
+44-pixel targets. It starts on for a coarse pointer (such as a
 touchscreen) and can also be toggled for desktop preview. The mixer scrolls horizontally
 when the larger deck widths need more room; the deck order is preserved. Knobs retain
 the existing widget gestures. The compact layout uses aligned 24-pixel launcher rows.
+
+This first-pass play view uses clip launching and stopping instead of mute/solo
+buttons. To hear one stem alone, stop the other stems and launch the one you want.
