@@ -462,8 +462,8 @@ the title, artist, BPM and key within the deck letter’s 24-pixel height.
 
 Four vertical decks stay side by side. Each launcher has Drums, Bass, Other and Vocals
 columns. Lit cells show the current section for each stem. Beneath the FX A / Filter /
-FX B row, the four stem levels stack vertically beside Trim/High/Mid/Low, with the
-channel fader and meter alongside. The footer contains Cue, A/Thru/B and Full, in that
+FX B row, the four stem levels stack on the left, the channel fader and meter occupy the
+middle, and Trim/High/Mid/Low sit on the right. Master output is left of its EQ too. The footer contains Cue, A/Thru/B and Full, in that
 order. The waveform header uses just its compact bar ruler to save vertical space.
 
 Press a section name to launch all its
