@@ -506,3 +506,7 @@ the applied change. Stem volumes and faders continue to show their current level
 Stem knob labels share the stem colors. FX A, Filter and FX B use turquoise, muted
 lavender and orchid labels and change arcs. Faders and meters omit visible captions
 while retaining their accessible names.
+
+The widget bench uses a local silver-blue primary accent for selected controls and
+window chrome while evaluating this palette. Other application windows keep their
+existing primary color.
