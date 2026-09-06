@@ -448,8 +448,9 @@ Four-deck mixer**. Start it with `npm run dev:widgets` and open
 [the widget bench](http://localhost:5273). It uses fictional tracks and waveforms; it is
 not yet a view in mix[flow].
 
-Four vertical decks stay side by side, with stem level knobs, stacked EQ and filter,
-cue, and a long channel fader beside its meter. Press **Sections** to reveal each
+Four vertical decks stay side by side, with four stem level knobs stacked beside
+High, Mid, Low and Filter. Each aligned row has the stem’s section and mute/solo
+buttons beside its knob. Cue sits below, then a long channel fader beside its meter. Press **Sections** to reveal each
 deck’s section-by-stem grid. Press a section name to launch all its
 stems together, or a cell to choose a section for just that stem: keep drop drums while
 switching to a verse vocal. Run starts the preview clock. **Next bar** queues changes to the next bar boundary;
