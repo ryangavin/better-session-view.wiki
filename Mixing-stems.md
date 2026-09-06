@@ -532,8 +532,8 @@ mixer settings; Reset tab restores the initial theme and mixer.
 
 The roles are Primary, Signal, Drums, Bass, Other, Vocals, Left decks and Right decks.
 Primary remains nearly neutral and supplies selection, fader, trim, EQ and FX colors.
-Signal stays green. Stem colors belong exclusively to their labels, launchers and level
-knobs. Manual edits that put a stem hue close to another role show a warning; presets
+Signal stays green. Stem colors belong exclusively to launcher buttons and level knobs. Labels above
+stem knobs and launcher columns use the standard muted gray caption color. Manual edits that put a stem hue close to another role show a warning; presets
 and randomization keep their hue families separated. Check the visual result as well:
 the warning measures hue proximity, not every possible perceptual clash.
 
