@@ -327,16 +327,18 @@ the main ruler, outside beat editing mode.
 
 ### Finding the sections
 
-Numbered markers on the timeline suggest sustained changes in vocals, instruments or
-energy. Choose **4-bar phrases** or **8-bar phrases** to place boundaries relative to bar 1.
+Numbered markers on the timeline suggest sustained changes in vocals, instruments,
+energy or tempo. A section starts on whatever beat the change is on: nothing is rounded
+to a four- or eight-bar grid, so a vocal that comes in on the third beat of bar 33 is
+offered at 33.3, and a record that changes speed is offered a section where it does.
 Select a marker, or choose it from **Review section change** when it is outside the visible
 range. **Listen to change** starts a second before it; **Inspect change** zooms into it on
 the same graph. **Dismiss change** removes that suggestion. These are starting points
 for your ears, not guaranteed verse/chorus detection.
 
 Your existing cuts and names stay intact by default. Check **Use these sections when
-applying** to replace them with numbered sections when you apply. Changing the grid or phrase
-spacing clears this choice so you can review the updated suggestions first. The algorithm
+applying** to replace them with numbered sections when you apply. Changing the grid
+clears this choice so you can review the updated suggestions first. The algorithm
 ignores very quiet activity and short fills; some musical changes will need your judgment.
 
 **Stems & track details** is below the waveform and section review on this same page.
