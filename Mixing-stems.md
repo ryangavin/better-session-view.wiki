@@ -494,11 +494,15 @@ The master FX selectors include their A/B labels inside the dropdown face (A · 
 B · Reverb), so both controls span the same width as the other master control groups.
 
 The preview uses blue for drums, mint for bass, lavender for other and rose for vocals.
-Waveforms and deck letters share a separate palette: A/B use darker and lighter petrol
-shades for the left pair, while C/D use darker and lighter olive shades for the right
+Waveforms and deck letters share a separate palette: A/B use light and dark straw
+shades for the left pair, while C/D use light and dark sage shades for the right
 pair. Colors follow physical deck positions, independently of crossfader assignments. Faders and
 trim are silver, output meters are green, and a short divider separates trim from EQ.
 EQ and selected global controls retain the primary accent. The control layout is unchanged.
 
 EQ rings are unfilled at 0 dB. Cuts and boosts draw a colored arc from zero, showing
 the applied change. Stem volumes and faders continue to show their current levels.
+
+Stem knob labels share the stem colors. FX A, Filter and FX B use turquoise, muted
+lavender and orchid labels and change arcs. Faders and meters omit visible captions
+while retaining their accessible names.
