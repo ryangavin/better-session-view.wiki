@@ -460,11 +460,12 @@ output meter and crossfader. Master EQ lines up with the deck EQ rows, and its f
 and meter match the deck output controls. Master EQ holds its settings for this silent UI study. Deck headers keep
 the title, artist, BPM and key within the deck letter’s 24-pixel height.
 
-Four vertical decks stay side by side. Each deck’s upper area puts four stem knobs
-beside an always-visible section launcher, with mute and solo stacked vertically next
-to each knob. All six section names are shown; D/B/O/V identify drums, bass, other and
-vocals. Lit cells show the current section for each stem. Below, High, Mid, Low and
-Filter sit beside cue, the channel fader and output meter.
+Four vertical decks stay side by side. Each deck’s launcher labels all four stem
+columns: Drums, Bass, Other and Vocals. The level knob and stacked mute/solo buttons
+sit directly beneath their respective column, below its stop button. The same grid
+keeps clips, stops and controls aligned in compact and touch layouts. Lit cells show
+the current section for each stem. Below, High, Mid, Low and Filter sit beside cue,
+the channel fader and output meter.
 
 Press a section name to launch all its
 stems together, or a cell to choose a section for just that stem: keep drop drums while
