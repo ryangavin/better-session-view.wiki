@@ -443,78 +443,48 @@ may repeat stems to measure drawing cost; these rows explicitly say **(copy)**.
 
 ## Four-deck play-view study
 
-A silent, interactive preview of a future play view lives in the **widget bench → Play →
-Four-deck mixer**. Start it with `npm run dev:widgets` and open
-[the widget bench](http://localhost:5273). It uses fictional tracks and waveforms; it is
-not yet a view in mix[flow].
+A silent, interactive preview of a future play view lives in **widget bench → Play →
+Four-deck mixer**. Start `npm run dev:widgets` and open [the widget bench](http://localhost:5273).
+It uses fictional tracks and waveforms and is not yet a view in mix[flow].
 
-Above the mixer, the four deck waveforms are stacked vertically across the available
-width. A shared 32-bar ruler, four-bar grid lines and aligned preview playheads let you
-compare their timing. Outlined loop regions show start and end boundaries and lengths
-(for example, bars 1–9 is an eight-bar loop). These are illustrative loop markers, not
-editable loops, and remain fixed when launching sections.
+Four waveforms span the width above decks A, B, Master, C and D. They share a 32-bar
+ruler and smooth animated playheads. The wider center strip holds the global controls;
+its trim/EQ and output controls align with the decks. Collapse the bench sidebar with
+the top-left button to use the full browser width. The choice is remembered. Narrow
+panes scroll horizontally; the compact launcher uses 24-pixel rows.
 
-The master strip sits between decks B and C. Run/Stop, tempo, the bar clock and launch
-timing live there, along with master High/Mid/Low EQ, a vertical master level fader,
-output meter and crossfader. Master EQ lines up with the deck EQ rows, and its fader
-and meter match the deck output controls. Master EQ holds its settings for this silent UI study. Deck headers keep
-the title, artist, BPM and key within the deck letter’s 24-pixel height.
+Press a section name to launch all four stems, or a cell to launch just that stem.
+For example, keep drop drums while switching to a verse vocal. Lit cells show selected
+sections. The deck Stop stops all its stems; individual stop buttons affect one stem.
+There are no mute/solo buttons: stop the other stems to play one alone.
 
-Four vertical decks stay side by side. Each launcher has Drums, Bass, Other and Vocals
-columns. Lit cells show the current section for each stem. Beneath the FX A / Filter /
-FX B row, the four stem levels stack on the left, the channel fader and meter occupy the
-middle, and Trim/High/Mid/Low sit on the right. Master output is left of its EQ too. The footer contains Cue, A/Thru/B and Full, in that
-order. The waveform header uses just its compact bar ruler to save vertical space.
+The master controls provide:
 
-Press a section name to launch all its
-stems together, or a cell to choose a section for just that stem: keep drop drums while
-switching to a verse vocal. Run starts the preview clock. **Next bar** queues changes to the next bar boundary;
-**Immediate** applies them immediately. The clock symbol marks a pending launch.
-Individual stem stops and the **Stop** button at the start of each deck’s stop row
-use the same timing. The deck Stop stops all four stems; ◷ Stop indicates it is queued. Pause holds pending choices; Stop all clears
-the selections and pending choices.
+- **Run/Pause** and **Stop**. Pause holds position and pending choices; Stop clears
+  selections, queued changes and the global loop, and resets the clock.
+- **BPM** and **1 bar / Now** together. While running, 1 bar queues launches and deck
+  stops for the next four-beat boundary. Now applies them immediately. Pending changes
+  show a clock symbol. Switching to Now applies any pending choices.
+- **FX A / FX B** selectors, defaulting to Delay and Reverb. Echo, Chorus and Flanger
+  are also available. These select UI settings only; no audio effects are processed.
+- **In / Out** for a global preview loop. In marks the current beat; Out marks a later
+  beat and engages the loop. Its region appears across all four waveforms. Exit loop
+  resumes progression; Reloop returns to the saved start and loops again.
 
-Below each grid are stem levels, then deck EQ, filter, headphone cue,
-level and crossfader assignment. A/Thru/B assigns the deck to
-either side of the crossfader or bypasses it. Levels and crossfading change
-illustrative meters; EQ, filter and cue are UI settings only. There is no audio output.
-**Reset tab** restores the example. All four decks stay on one row; very narrow panes scroll horizontally.
+Playheads and output meters update on animation frames, while the master clock displays
+whole beats and measures. Meters have smooth attack and release. This is simulated
+motion and output, with no audio playback.
 
-In the play-view study, **Touch targets** in the master strip gives launch and stop buttons
-44-pixel targets. It starts on for a coarse pointer (such as a
-touchscreen) and can also be toggled for desktop preview. The mixer scrolls horizontally
-when the larger deck widths need more room; the deck order is preserved. Knobs retain
-the existing widget gestures. The compact layout uses aligned 24-pixel launcher rows.
+Each strip has FX A / Filter / FX B knobs. Below them, each deck places stem volumes
+on the left, a wide fader and output meter in the middle, and Trim/High/Mid/Low on the
+right. Master output sits beside the matching trim/EQ controls. Trim spans −12 to +12dB.
+Levels, trim and crossfading affect the illustrative meters; sends, EQ, filter and Cue
+retain settings for exploring the layout.
 
-This first-pass play view uses clip launching and stopping instead of mute/solo
-buttons. To hear one stem alone, stop the other stems and launch the one you want.
-
-
-**Full**, at the right of the deck footer, switches a deck to the original unseparated
-track. Stem launch buttons, individual stops and stem levels gray out and are disabled.
-Use the section-name buttons to launch the full mix; deck Stop stops it. Deck EQ,
-level, crossfader assignment and master remain available. Turn Full off to return to
-the saved stem selections and levels. Enabling Full starts at the first selected stem
-section, or stays stopped if no stems were selected. The source switch is immediate;
-section launches retain Next bar/Immediate timing. Audio is still simulated in this study.
-
-
-The widget bench sidebar can be collapsed with its top-left toggle. The menu button
-beside the experiment tab brings it back; the choice is remembered. Collapse it to
-inspect the play view at the full browser width. Each deck’s Cue button now sits beside
-its A/Thru/B crossfader assignment in the compact bottom row.
-
-
-Deck and master output faders and meters now fill the height of the EQ area, with
-wider tracks for visibility. The compact bottom row holds Cue and crossfader assignments;
-the center crossfader has no visible caption or value readout, while retaining its
-keyboard control and accessible label.
-
-
-Each deck and the master now have a **FX A / Filter / FX B** row between the launcher and
-output section. Below it, **Trim, High, Mid, Low** align beside the fader and meter.
-Trim spans −12 to +12 dB and affects the illustrative meter before its fader. Both sends
-start at zero; effects and EQ remain UI settings without audio processing in this study.
-
-The effects row uses two independent sends flanking Filter. All three retain the
-standard widget knob size, including Filter.
+The footer groups Cue, A/Thru/B assignment and Full. A and B assign the deck to a side
+of the center crossfader; Thru bypasses it. **Full** selects the original unseparated
+track and disables and dims stem launchers, stops and volumes. Use section-name buttons
+to select its section and deck Stop to stop it. Enabling Full takes the first selected
+stem section, or remains stopped if none is selected. Turning it off restores the saved
+stem selections and levels. Source changes are immediate; section launches retain the
+chosen timing. **Reset tab** restores the whole example.
