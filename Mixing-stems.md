@@ -98,6 +98,11 @@ the BPM in either mix[flow] or Live changes the shared tempo; the stems actually
 to that tempo. Warp stays on while linked. Loading another song does not change the
 session tempo, and disconnecting keeps the last shared tempo.
 
+**Timing pins** beside Link Audio defaults to **4 bars**. Choose **8 bars**,
+**16 bars**, or **Sections** for looser timing. Section boundaries always align,
+and the original push and pull stays intact between pins. This choice also sets
+the pin spacing for export and lasts for this window session.
+
 **Play** waits for the next matching bar position, using a four-beat quantum. The header
 says **waiting for bar** while it is queued. Pickups before the first downbeat retain
 their timing, so alignment depends on the song's beat grid being correct. Use **Edit
