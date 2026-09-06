@@ -583,3 +583,8 @@ for both pairs. Strength controls how much deck color appears in all waveform fi
 **Reset variation** restores warmth 8, saturation/lightness offsets 0, and strength 65%.
 Changing presets or rolling role colors preserves these variation settings; Reset tab
 resets everything. Variation settings remain temporary.
+
+The bench now renders a reusable, controlled mixer face through a separate preview
+adapter. The layout and interactions are unchanged: it still uses fictional audio data
+and produces no sound. Playback simulation and theme editing stay in the bench; this
+prepares the UI for a future mix playback adapter without adding a Play view to mix yet.
