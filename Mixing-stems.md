@@ -463,8 +463,8 @@ the title, artist, BPM and key within the deck letter’s 24-pixel height.
 Four vertical decks stay side by side. Each deck’s launcher labels all four stem
 columns: Drums, Bass, Other and Vocals. Each level knob sits directly beneath their respective column, below its stop button. The same grid
 keeps clips, stops and controls aligned in compact and touch layouts. Lit cells show
-the current section for each stem. Below, High, Mid, Low and Filter sit beside cue,
-the channel fader and output meter.
+the current section for each stem. Below, High, Mid, Low and Filter sit beside the
+channel fader and output meter. Cue shares the bottom row with A/Thru/B assignment.
 
 Press a section name to launch all its
 stems together, or a cell to choose a section for just that stem: keep drop drums while
@@ -497,3 +497,9 @@ level, crossfader assignment and master remain available. Turn Full off to retur
 the saved stem selections and levels. Enabling Full starts at the first selected stem
 section, or stays stopped if no stems were selected. The source switch is immediate;
 section launches retain Next bar/Immediate timing. Audio is still simulated in this study.
+
+
+The widget bench sidebar can be collapsed with its top-left toggle. The menu button
+beside the experiment tab brings it back; the choice is remembered. Collapse it to
+inspect the play view at the full browser width. Each deck’s Cue button now sits beside
+its A/Thru/B crossfader assignment in the compact bottom row.
