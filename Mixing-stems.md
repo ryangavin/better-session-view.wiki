@@ -460,11 +460,11 @@ output meter and crossfader. Master EQ lines up with the deck EQ rows, and its f
 and meter match the deck output controls. Master EQ holds its settings for this silent UI study. Deck headers keep
 the title, artist, BPM and key within the deck letter’s 24-pixel height.
 
-Four vertical decks stay side by side. Each deck’s launcher labels all four stem
-columns: Drums, Bass, Other and Vocals. Each level knob sits directly beneath their respective column, below its stop button. The same grid
-keeps clips, stops and controls aligned in compact and touch layouts. Lit cells show
-the current section for each stem. Below the launcher is a FX A / Filter / FX B row, then Trim, High, Mid and Low beside the
-channel fader and output meter. Cue shares the bottom row with A/Thru/B assignment.
+Four vertical decks stay side by side. Each launcher has Drums, Bass, Other and Vocals
+columns. Lit cells show the current section for each stem. Beneath the FX A / Filter /
+FX B row, the four stem levels stack vertically beside Trim/High/Mid/Low, with the
+channel fader and meter alongside. The footer contains Cue, A/Thru/B and Full, in that
+order. The waveform header uses just its compact bar ruler to save vertical space.
 
 Press a section name to launch all its
 stems together, or a cell to choose a section for just that stem: keep drop drums while
@@ -490,7 +490,7 @@ This first-pass play view uses clip launching and stopping instead of mute/solo
 buttons. To hear one stem alone, stop the other stems and launch the one you want.
 
 
-**Source · Full**, beside the stem knobs, switches a deck to the original unseparated
+**Full**, at the right of the deck footer, switches a deck to the original unseparated
 track. Stem launch buttons, individual stops and stem levels gray out and are disabled.
 Use the section-name buttons to launch the full mix; deck Stop stops it. Deck EQ,
 level, crossfader assignment and master remain available. Turn Full off to return to
