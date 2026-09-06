@@ -458,7 +458,7 @@ The master strip sits between decks B and C. Run/Stop, tempo, the bar clock and 
 timing live there, along with master High/Mid/Low EQ, a vertical master level fader,
 output meter and crossfader. Master EQ lines up with the deck EQ rows, and its fader
 and meter match the deck output controls. Master EQ holds its settings for this silent UI study. Deck headers keep
-the title, artist, BPM and key in a compact block.
+the title, artist, BPM and key within the deck letter’s 24-pixel height.
 
 Four vertical decks stay side by side. Each deck’s upper area puts four stem knobs
 beside an always-visible section launcher, with mute and solo stacked vertically next
@@ -478,3 +478,9 @@ level and crossfader assignment. Solo is local to its deck. A/Thru/B assigns the
 either side of the crossfader or bypasses it. Levels, mute, solo and crossfading change
 illustrative meters; EQ, filter and cue are UI settings only. There is no audio output.
 **Reset tab** restores the example. All four decks stay on one row; very narrow panes scroll horizontally.
+
+In the play-view study, **Touch targets** in the master strip gives launch, stop,
+mute and solo buttons 44-pixel targets. It starts on for a coarse pointer (such as a
+touchscreen) and can also be toggled for desktop preview. The mixer scrolls horizontally
+when the larger deck widths need more room; the deck order is preserved. Knobs retain
+the existing widget gestures. The compact layout uses aligned 24-pixel launcher rows.
