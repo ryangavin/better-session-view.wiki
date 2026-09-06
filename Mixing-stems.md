@@ -489,3 +489,6 @@ to select its section and deck Stop to stop it. Enabling Full takes the first se
 stem section, or remains stopped if none is selected. Turning it off restores the saved
 stem selections and levels. Source changes are immediate; section launches retain the
 chosen timing. **Reset tab** restores the whole example.
+
+The master FX selectors include their A/B labels inside the dropdown face (A · Delay,
+B · Reverb), so both controls span the same width as the other master control groups.
