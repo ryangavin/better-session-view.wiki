@@ -64,6 +64,34 @@ The lanes share the height of the window between them, so four stems fill the sa
 six would. Opening a track lays the lanes out straight away and each waveform appears as
 its stem is read.
 
+## Receiving stems in Ableton Live
+
+Enable **Link Audio** in mix[flow]'s header to share the loaded stems over the local
+network, including between apps on the same computer. In Live 12.4 or later, enable
+both **Link** and **Link Audio**, create an audio track, choose **mix[flow]** as its Link
+peer input, and choose the stem in the input channel chooser. Repeat on separate tracks
+for Vocals, Drums, Bass and Other; six-stem songs also offer Guitar and Piano.
+
+These are separate stereo feeds after mix[flow]'s EQ, faders, mute and solo controls.
+Warped playback is shared as you hear it. Arm Live's receiving tracks to record, or set
+monitoring to **In** to hear them through Live. Enabling Link Audio automatically turns
+**Local audio** off in mix[flow], so you hear Live without a second copy from the app.
+You can turn **Local audio** back on at any time; this controls only the computer's
+speaker output and leaves the Link feeds unchanged. Disabling Link Audio, or a sharing
+failure, restores local audio. If you choose to listen locally while recording in Live,
+leave monitoring **Off** on Live's receiving tracks to avoid hearing both paths.
+
+The text beside the switch reports connected peers. **0 peers** means sharing is on
+but no other Link peers have been discovered. **gaps** means the sender could not keep
+up; its tooltip shows the dropped block count. **unavailable** has an error in its
+tooltip; toggle sharing again after resolving it. Sharing starts off after a reload.
+
+Changing to another song with the same stem layout preserves the channel identities.
+Changing between four and six stems recreates the inputs, so check Live's routing.
+Audio sharing does not enable Warp or synchronize mix[flow]'s play/stop buttons and
+tempo controls with Live. The four-deck Play view is still a silent prototype and does
+not yet publish deck or master audio.
+
 ## The mixer
 
 Each lane carries its stem's colour as a stripe down the left of its head, and the
