@@ -519,3 +519,16 @@ EQ rings are unfilled at 0dB and show cuts/boosts from zero, like trim and filte
 Stem levels and faders always show their level. Output meters are green. Faders and
 meters have accessible names without visible captions. Theme settings are temporary
 and reset when leaving the Play room or resetting the tab; other apps are unaffected.
+
+The theme editor also has **Roll hue**, **Roll sat**, and **Roll light** for the selected
+role. Each changes only that component. Hue rolls seek a separated hue family; primary
+stays nearly neutral and signal stays green. Saturation and lightness rolls use restrained
+ranges; manual fields remain available for wider experimentation.
+
+Four live sliders control deck variation: **B/D warmth offset** (negative cooler,
+positive warmer), **B/D saturation offset**, **B/D lightness offset**, and **Waveform
+color strength**. The first three change B/D relative to the A/C base colors, together
+for both pairs. Strength controls how much deck color appears in all waveform fills.
+**Reset variation** restores warmth 8, saturation/lightness offsets 0, and strength 65%.
+Changing presets or rolling role colors preserves these variation settings; Reset tab
+resets everything. Variation settings remain temporary.
