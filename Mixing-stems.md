@@ -463,7 +463,7 @@ the title, artist, BPM and key within the deck letter’s 24-pixel height.
 Four vertical decks stay side by side. Each deck’s launcher labels all four stem
 columns: Drums, Bass, Other and Vocals. Each level knob sits directly beneath their respective column, below its stop button. The same grid
 keeps clips, stops and controls aligned in compact and touch layouts. Lit cells show
-the current section for each stem. Below the launcher is a Filter/FX Send row, then Trim, High, Mid and Low beside the
+the current section for each stem. Below the launcher is a FX A / Filter / FX B row, then Trim, High, Mid and Low beside the
 channel fader and output meter. Cue shares the bottom row with A/Thru/B assignment.
 
 Press a section name to launch all its
@@ -511,7 +511,10 @@ the center crossfader has no visible caption or value readout, while retaining i
 keyboard control and accessible label.
 
 
-Each deck and the master now have a **Filter / FX Send** row between the launcher and
+Each deck and the master now have a **FX A / Filter / FX B** row between the launcher and
 output section. Below it, **Trim, High, Mid, Low** align beside the fader and meter.
-Trim spans −12 to +12 dB and affects the illustrative meter before its fader. FX Send
-starts at zero; effects and EQ remain UI settings without audio processing in this study.
+Trim spans −12 to +12 dB and affects the illustrative meter before its fader. Both sends
+start at zero; effects and EQ remain UI settings without audio processing in this study.
+
+The effects row uses two independent sends flanking Filter. All three retain the
+standard widget knob size, including Filter.
