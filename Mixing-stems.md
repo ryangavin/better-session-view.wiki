@@ -492,3 +492,8 @@ chosen timing. **Reset tab** restores the whole example.
 
 The master FX selectors include their A/B labels inside the dropdown face (A · Delay,
 B · Reverb), so both controls span the same width as the other master control groups.
+
+The preview uses blue for drums, mint for bass, lavender for other and rose for vocals.
+Waveforms are neutral so their colors do not compete with stem identities. Faders and
+trim are silver, output meters are green, and a short divider separates trim from EQ.
+EQ and selected global controls retain the primary accent. The control layout is unchanged.
