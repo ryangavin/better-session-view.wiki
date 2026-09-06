@@ -499,3 +499,6 @@ shades for the left pair, while C/D use darker and lighter olive shades for the 
 pair. Colors follow physical deck positions, independently of crossfader assignments. Faders and
 trim are silver, output meters are green, and a short divider separates trim from EQ.
 EQ and selected global controls retain the primary accent. The control layout is unchanged.
+
+EQ rings are unfilled at 0 dB. Cuts and boosts draw a colored arc from zero, showing
+the applied change. Stem volumes and faders continue to show their current levels.
