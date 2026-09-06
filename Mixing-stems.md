@@ -448,6 +448,12 @@ Four-deck mixer**. Start it with `npm run dev:widgets` and open
 [the widget bench](http://localhost:5273). It uses fictional tracks and waveforms; it is
 not yet a view in mix[flow].
 
+Above the mixer, the four deck waveforms are stacked vertically across the available
+width. A shared 32-bar ruler, four-bar grid lines and aligned preview playheads let you
+compare their timing. Outlined loop regions show start and end boundaries and lengths
+(for example, bars 1–9 is an eight-bar loop). These are illustrative loop markers, not
+editable loops, and remain fixed when launching sections.
+
 Four vertical decks stay side by side. Each deck’s upper area puts four stem knobs
 beside an always-visible section launcher, with mute and solo stacked vertically next
 to each knob. All six section names are shown; D/B/O/V identify drums, bass, other and
