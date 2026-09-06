@@ -493,20 +493,27 @@ chosen timing. **Reset tab** restores the whole example.
 The master FX selectors include their A/B labels inside the dropdown face (A · Delay,
 B · Reverb), so both controls span the same width as the other master control groups.
 
-The preview uses blue for drums, mint for bass, lavender for other and rose for vocals.
-Waveforms and deck letters share a separate palette: A/B use light and dark straw
-shades for the left pair, while C/D use light and dark sage shades for the right
-pair. Colors follow physical deck positions, independently of crossfader assignments. Faders and
-trim are silver, output meters are green, and a short divider separates trim from EQ.
-EQ and selected global controls retain the primary accent. The control layout is unchanged.
+### Theme experiments
 
-EQ rings are unfilled at 0 dB. Cuts and boosts draw a colored arc from zero, showing
-the applied change. Stem volumes and faders continue to show their current levels.
+Use **Theme** beside the experiment tab to open the live theme editor. Choose
+**Soft studio**, **Night stage** or **Porcelain**, or press **Randomize** for a related
+palette with distinct role families. Select a role and drag or type its Hue, Saturation
+and Lightness values. Edited palettes appear as Custom. Theme changes preserve the
+mixer settings; Reset tab restores the initial theme and mixer.
 
-Stem knob labels share the stem colors. FX A, Filter and FX B use turquoise, muted
-lavender and orchid labels and change arcs. Faders and meters omit visible captions
-while retaining their accessible names.
+The roles are Primary, Signal, Drums, Bass, Other, Vocals, Left decks and Right decks.
+Primary remains nearly neutral and supplies selection, fader, trim, EQ and FX colors.
+Signal stays green. Stem colors belong exclusively to their labels, launchers and level
+knobs. Manual edits that put a stem hue close to another role show a warning; presets
+and randomization keep their hue families separated. Check the visual result as well:
+the warning measures hue proximity, not every possible perceptual clash.
 
-The widget bench uses a local silver-blue primary accent for selected controls and
-window chrome while evaluating this palette. Other application windows keep their
-existing primary color.
+Each deck pair shares a hue, with brighter A/C and darker B/D. Waveforms use quiet tints;
+deck letters and narrow identifying edges carry the stronger color. These identities
+follow physical positions rather than crossfader assignment. FX uses subdued labels
+and the primary accent for changes, with no separate identity colors.
+
+EQ rings are unfilled at 0dB and show cuts/boosts from zero, like trim and filter.
+Stem levels and faders always show their level. Output meters are green. Faders and
+meters have accessible names without visible captions. Theme settings are temporary
+and reset when leaving the Play room or resetting the tab; other apps are unaffected.
