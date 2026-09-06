@@ -88,9 +88,26 @@ tooltip; toggle sharing again after resolving it. Sharing starts off after a rel
 
 Changing to another song with the same stem layout preserves the channel identities.
 Changing between four and six stems recreates the inputs, so check Live's routing.
-Audio sharing does not enable Warp or synchronize mix[flow]'s play/stop buttons and
-tempo controls with Live. The four-deck Play view is still a silent prototype and does
-not yet publish deck or master audio.
+The four-deck Play view is still a silent prototype and does not yet publish deck or
+master audio.
+
+### Tempo and synchronized playback
+
+With Link Audio enabled, mix[flow]'s playback BPM follows the Link session. Changing
+the BPM in either mix[flow] or Live changes the shared tempo; the stems actually stretch
+to that tempo. Warp stays on while linked. Loading another song does not change the
+session tempo, and disconnecting keeps the last shared tempo.
+
+**Play** waits for the next matching bar position, using a four-beat quantum. The header
+says **waiting for bar** while it is queued. Pickups before the first downbeat retain
+their timing, so alignment depends on the song's beat grid being correct. Use **Edit
+beat grid** to correct it when needed. A failed time stretcher reports an error instead
+of starting at the wrong speed.
+
+**Pause** and **Stop** act immediately and cancel any queued start. Enable **Start Stop
+Sync** in Live as well to exchange play/stop commands in both directions. Joining a
+session that is already playing leaves mix[flow] stopped until you press Play or a peer
+sends a new start command. Changing songs or opening analysis stops only mix[flow].
 
 ## The mixer
 
