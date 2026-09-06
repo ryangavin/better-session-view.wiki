@@ -503,3 +503,9 @@ The widget bench sidebar can be collapsed with its top-left toggle. The menu but
 beside the experiment tab brings it back; the choice is remembered. Collapse it to
 inspect the play view at the full browser width. Each deck’s Cue button now sits beside
 its A/Thru/B crossfader assignment in the compact bottom row.
+
+
+Deck and master output faders and meters now fill the height of the EQ area, with
+wider tracks for visibility. The compact bottom row holds Cue and crossfader assignments;
+the center crossfader has no visible caption or value readout, while retaining its
+keyboard control and accessible label.
