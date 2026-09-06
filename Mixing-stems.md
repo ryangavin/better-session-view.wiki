@@ -496,7 +496,7 @@ B · Reverb), so both controls span the same width as the other master control g
 ### Theme experiments
 
 Use **Theme** beside the experiment tab to open the live theme editor. Choose
-**Soft studio**, **Night stage** or **Porcelain**, or press **Randomize** to reroll the entire
+**Current favorite**, **Soft studio**, **Night stage** or **Porcelain**, or press **Randomize** to reroll the entire
 palette, assigning fresh hue families to stems and deck pairs while reserving green
 for signal. Select a role and drag or type its Hue, Saturation
 and Lightness values. Edited palettes appear as Custom. Theme changes preserve the
@@ -509,7 +509,8 @@ knobs. Manual edits that put a stem hue close to another role show a warning; pr
 and randomization keep their hue families separated. Check the visual result as well:
 the warning measures hue proximity, not every possible perceptual clash.
 
-Each deck pair shares a hue, with darker A/C and brighter B/D. Waveforms use quiet tints;
+Each deck pair shares lightness and saturation, with B/D shifting gently warmer
+than A/C. Current favorite preserves the manually chosen role colors exactly. Waveforms use quiet tints;
 deck letters and narrow identifying edges carry the stronger color. These identities
 follow physical positions rather than crossfader assignment. FX uses subdued labels
 and the primary accent for changes, with no separate identity colors.
