@@ -604,3 +604,7 @@ Mix remembers the complete theme, including deck variation, across reloads. Them
 changes preserve the loaded track and playback settings. The bench remains a separate,
 temporary preview: its edits do not overwrite mix's saved theme. Choosing Current
 favorite in mix restores the original palette and its variation.
+
+Guitar and Piano remain editable even when the loaded track has only four stems.
+Deck variation controls the paired colors in the four-deck layout; it does not change
+the stem lanes in mix's current preparation view.
