@@ -588,7 +588,8 @@ outgoing view locally and releases its Link connection; it never automatically s
 the incoming view. Returning retains loaded decks and settings until the window reloads
 or the library folder changes. Tab in editable controls/dialogs keeps normal navigation.
 
-Drag library tracks onto deck strips or waveform rows. Loading and replacement are
+Drag library tracks onto deck strips or waveform rows. These internal drags do not
+show the separate file-import overlay. Loading and replacement are
 **drag-and-drop only**, and never start playback. Each deck loads independently. Errors
 appear below its launcher; another drop retries. Reload a deck after changing saved
 sections or its beat grid in Prep. Unseparated tracks start in **Full** mode. Six-source
@@ -650,7 +651,12 @@ The four waveform rows expand with the window and scroll under aligned playheads
 display refresh rate, normally 60 Hz. They show eight bars around the current position,
 real source time and loop bounds. Meters read real audio; the header counts beats.
 When stems play different sections, the first enabled stem supplies the track-position
-reference, and the waveform remains the original track rather than a rendered stem sum.
+reference, and the waveform remains the original full track rather than a rendered stem sum.
+The waveform includes audio before the first downbeat. Frequency shading shows low
+frequencies in red, mids in green and highs in blue, with mixtures blending those colors.
+This reads the original stereo audio before mixer controls; deck identity remains on
+the colored label and edge. The scrolling waveform and playhead use the same saved
+beat map, including its lead-in and any tempo changes.
 
 Link Audio in Play shares loaded deck outputs, Master and Phones and follows shared
 tempo/transport. Enable Sync on decks that should follow the beat. Local audio remains
