@@ -691,3 +691,16 @@ Master uses output channels 1/2; separate headphones use 3/4 on a multichannel i
 These controls configure the app's processing, not every Core Audio driver option.
 Exact hardware buffer sizes, hardware clock source and aggregate devices remain in
 macOS Audio MIDI Setup or your interface's driver.
+
+### Spectral waveform themes
+
+Open **Theme** to choose **Waveform style: Spectral** or **Deck color**. Spectral mode
+has **RGB**, **Warm** and **Ice** palettes. Select **Low**, **Mid** or **High** to edit
+that frequency band's hue, saturation and lightness, or roll each value individually.
+**Spectral color strength** makes the colors gentler without changing waveform height.
+Deck color mode uses the existing deck tint and its Waveform color strength control.
+
+Changes apply immediately to loaded waveforms, even while paused, and are saved with
+the app theme. Existing saved themes retain their palette and default to RGB. Spectral
+colors describe frequencies, not stem identities; the identity Randomize button leaves
+the spectral settings alone. These settings currently affect Play's full-track waveforms.
