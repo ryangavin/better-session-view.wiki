@@ -240,7 +240,7 @@ beats so you always know which is which.
 
 ## Where the grid comes into it
 
-Zooming in is what makes the transient strip worth reading. Editable beat markers appear only in **Edit beat grid** mode. The bar lines are the grid's claim
+Zooming in is what makes the transient strip worth reading. Editable beat markers appear only while **Grid** is open. The bar lines are the grid's claim
 and the ticks under them are what the audio actually did; a tempo a fraction out is
 invisible at bar 2 and unmistakable by bar 60. At whole-song width the ticks either side
 of a bar line are the same pixel — zoomed in, you can see which side of the line they
@@ -249,10 +249,10 @@ fall on, and the beat lines come back as there is room for them.
 ## The tempo, and where bar 1 is
 
 **A song arrives gridded.** As soon as the stems are read, mix[flow] fits a tempo *and*
-a downbeat to the song, and the header shows both: the tempo beside **Analyze**, and
-next to that the share of the drumming that lands on a grid line — `91%`. That number is
-the one worth watching. High, and the ticks in the warp lane sit on the bar lines all the
-way to the end of the song. Low, and they won't.
+a downbeat to the song, and the header shows the tempo beside **Grid** — a range, like
+`128–140`, where the record moves. Whether the grid is right is a thing you hear and
+see rather than a number: open Grid, press Listen with click, and watch whether the
+ticks in the warp lane sit on the bar lines all the way to the end of the song.
 
 **It listens to the kick, not to the whole kit.** Separating the song is what makes that
 possible: the drums arrive on their own track, and filtering everything above 120 Hz off
@@ -264,88 +264,55 @@ Fitting the downbeat matters as much as fitting the tempo. If a song starts a qu
 a second into the file, every bar line is a quarter second late for the whole of it, and
 no tempo in the world fixes that.
 
-**Open Analyze to check the song before mixing.** One zoomable timeline shows all
-individual stems, with numbered section suggestions along the top. Your saved grid opens
-exactly as you left it; opening this page does not replace it. Turn off **Individual stems**
-for the colored mix overview (pink marks vocal activity); close-up detail then shows drums.
-At wide zoom, each stem scales to its own strongest RMS for readability. Close-up sample
-heights use the original audio level.
+**Press Grid to check the song before mixing.** The grid opens as a mode over the
+lanes you mix on — an amber toolbar above the stems, and the beat markers become
+handles. Nothing changes until you press **Done**; **Cancel** or Escape puts the saved
+grid back.
 
-Use **Zoom in/out** around the listening cursor, or Shift-scroll around your pointer.
-Scroll to pan, and press **Whole song** to return to the full track. All lanes stay aligned.
+### Checking and correcting the grid
 
-### Inspecting automatic analysis
+1. Press **First downbeat**. It zooms to four seconds around bar 1. Check that it sits
+   on the beat you expect to start counting from.
+2. Press **Listen with click**. Four bars of drums play at the recording's original
+   speed from the playhead, with a click on every beat and a higher one on each bar.
+   Main playback or any correction stops it.
+3. Scroll along the song and listen again in the middle and near the end. A good start
+   alone doesn't tell you whether the grid stays with the song.
+4. Drag a beat marker to its hit. Option bypasses snapping to nearby hits. A focused
+   marker also moves with the arrow keys: 10 ms, or 1 ms with Shift.
+5. **Set bar 1 at playhead** shifts the whole grid to the playhead. **One beat
+   earlier/later** changes the count while preserving the beat positions.
+   **−10 ms / +10 ms** nudges every beat together.
+6. **Find beats** finds the beats again on the drums, the way an import does, and draws
+   them over the saved grid. If you preferred what you had, **Undo**.
+7. **Replace with a steady grid** deliberately replaces tempo variation with evenly
+   spaced beats at the BPM you enter. The header tempo remains playback speed.
 
-1. Press **First downbeat**. Its line is labeled **Bar 1 · first downbeat** on the drum
-   waveform. Check that it sits on the beat you expect to start counting from.
-2. Press **Listen for 4 bars** with **Metronome** on. Choose the full song or any individual stem.
-   The higher click marks each bar's first beat. Playback starts exactly at the white
-   cursor, at the recording's original speed; **Stop** ends both the music and clicks.
-3. Check **Middle** and **Near end** too. A good start alone doesn't tell you whether the
-   grid stays with the song.
-4. To move the listening position, click or drag the white cursor directly on the drum
-   waveform. **Listen from** shows its exact time. Arrow keys move it by 10 ms; hold
-   Shift for 100 ms. This moves the listening position without changing the grid.
-5. Fine-tuning belongs in the main view. **Back to mix** returns without applying
-   a detection preview; choose **Edit beat grid** there to make manual corrections.
-
-**Beat algorithm** offers **Transient follower** (the usual detector), **Steady tempo**
-(a fitted constant grid), and **Spectral flux follower** (frequency-change onsets with
-adaptive following). Choosing one does nothing until you press **Run beat analysis**.
-The result is a preview; your saved timing remains intact. **Compare saved grid** overlays
-cyan dashed saved bars against proposed gold bars at close zoom. The metronome follows
-the proposed result. **Discard beat preview** restores the saved grid.
-
-**Apply analysis & return** replaces the saved beat map with the proposal, including any
-manual timing corrections. The preview explains this before applying. Existing sections
-stay unless you explicitly choose the suggested sections. A failed analysis leaves the
-current result intact. Algorithm selection does not change the default used on import.
-
-### Editing the beat grid in the main view
-
-Press **Edit beat grid** in the mixer header. An amber editing toolbar appears above the
-stem waveforms, and the beat markers become editable. During ordinary mixing the handles
-are hidden; **Warp** controls stretched playback independently of editing.
-
-- **First downbeat** zooms to four seconds around bar 1. Scroll over the main lanes to
-  zoom further, or Shift-scroll to pan. Waveform clicks move the playhead.
-- Drag a beat marker to its hit. Option bypasses snapping to nearby hits. A focused
-  marker also moves with the arrow keys: 10 ms, or 1 ms with Shift.
-- **Set bar 1 at playhead** shifts the whole grid to that listening position.
-  **One beat earlier/later** changes the count while preserving the beat positions.
-  **−10 ms / +10 ms** nudges every beat together.
-- **Replace with a steady grid** deliberately replaces tempo variation with evenly
-  spaced beats at the BPM you enter. The header tempo remains playback speed.
-- **Listen with click** checks four bars of drums against the draft at original speed.
-  Main playback or a timing correction stops that check.
-- **Undo** or Command/Ctrl-Z restores the previous action; a complete drag is one action.
-  **Done** saves the timing edits. **Cancel** or Escape restores the original map.
-
-Unfinished edits stay temporary, including across autosave. Switching tracks or reloading
-abandons them. Analyze, Export and section mutation are unavailable until Done or Cancel;
-normal playback and stem controls remain available. Section placement and naming stay on
-the main ruler, outside beat editing mode.
+**Undo** or Command/Ctrl-Z restores the previous action; a complete drag is one action.
+**Done** saves the timing edits. **Cancel** or Escape restores the original map.
+Unfinished edits stay temporary, including across autosave; switching tracks or
+reloading abandons them. Export is unavailable until Done or Cancel.
 
 ### Finding the sections
 
-Numbered markers on the timeline suggest sustained changes in vocals, instruments,
-energy or tempo. A section starts on whatever beat the change is on: nothing is rounded
-to a four- or eight-bar grid, so a vocal that comes in on the third beat of bar 33 is
-offered at 33.3, and a record that changes speed is offered a section where it does.
-Select a marker, or choose it from **Review section change** when it is outside the visible
-range. **Listen to change** starts a second before it; **Inspect change** zooms into it on
-the same graph. **Dismiss change** removes that suggestion. These are starting points
-for your ears, not guaranteed verse/chorus detection.
+While the grid is open, dashed marks on the ruler are section changes the stems
+suggest: vocals entering or receding, an instrument arriving, the energy rising or
+dropping, the tempo moving. Hover one to read why. A section starts on whatever beat
+the change is on — nothing is rounded to a four- or eight-bar grid, so a vocal that
+comes in on the third beat of bar 33 is offered at 33.3, and a record that changes
+speed is offered a section where it does. Click a mark to cut there; leave it and it
+is nothing. Your existing cuts stay as they are.
 
-Your existing cuts and names stay intact by default. Check **Use these sections when
-applying** to replace them with numbered sections when you apply. Changing the grid
-clears this choice so you can review the updated suggestions first. The algorithm
-ignores very quiet activity and short fills; some musical changes will need your judgment.
+Cutting, dragging and naming sections work exactly as they do outside the mode:
+double-click the ruler to cut, drag a cut to move it, double-click a name to rename it.
+The suggestions ignore very quiet activity and short fills; some musical changes will
+need your judgment.
 
-**Stems & track details** is below the waveform and section review on this same page.
-You can edit metadata or choose a separation model without leaving the analysis preview. Track
-details save immediately; **Separate again** explicitly runs separation. New imports show
-this setup first because they need stems before the beat review can appear. The **bug button** has the experimental beat algorithms and deeper diagnostics.
+### The track's details
+
+**Details** beside the title in the header opens the track's name, artist, album and
+cover, with the model that made its stems and **Separate again**. Fields save as you
+leave them. Starting a separation closes the dialog and shows the job's progress.
 
 ### Debugging and trying waveform designs
 
