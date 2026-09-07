@@ -66,7 +66,7 @@ its stem is read.
 
 ## Receiving stems in Ableton Live
 
-Enable **Link Audio** — the two-rings button in mix[flow]'s header — to share the loaded stems over the local
+Enable **Link Audio** — the two-rings button at the right-hand end of the playback controls — to share the loaded stems over the local
 network, including between apps on the same computer. In Live 12.4 or later, enable
 both **Link** and **Link Audio**, create an audio track, choose **mix[flow]** as its Link
 peer input, and choose the stem in the input channel chooser. Repeat on separate tracks
