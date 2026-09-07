@@ -267,9 +267,9 @@ a second into the file, every bar line is a quarter second late for the whole of
 no tempo in the world fixes that.
 
 **Press Grid to check the song before mixing.** The grid opens as a mode over the
-lanes you mix on — an amber toolbar above the stems, and the beat markers become
-handles. Nothing changes until you press **Done**; **Cancel** or Escape puts the saved
-grid back.
+lanes you mix on — an amber toolbar above the stems, grouped **find**, **bar 1**,
+**tempo** and **check**, and the beat markers become handles. Nothing changes until you
+press **Done** or Enter; **Cancel** or Escape puts the saved grid back.
 
 ### Checking and correcting the grid
 
@@ -294,15 +294,15 @@ grid back.
    to move every beat together, for when the whole grid is off by a constant. Option
    bypasses snapping to nearby hits. A focused marker also moves with the arrow keys:
    10 ms, or 1 ms with Shift.
-5. **Bar 1 here** makes the beat nearest the playhead bar 1, and lands it on the kick
-   or snare it is nearest first, when one is within a quarter of a beat; the other beats
-   stay where they are. Hold Option to renumber without moving it. **One beat
-   earlier/later** renumbers one beat at a time.
-6. **Find beats** finds the beats again on the drums with the algorithm chosen beside
-   it — the first is what an import uses — and draws them over the saved grid. If you
-   preferred what you had, **Undo**. **Advanced…** opens the full beat analysis, with
-   every algorithm side by side, the transients and the sweeps.
-7. To type a steady tempo, click the tempo in the reading beside **Grid**. It becomes a
+5. **Here**, under **bar 1**, makes the beat nearest the playhead bar 1, and lands it
+   on the kick or snare it is nearest first, when one is within a quarter of a beat; the
+   other beats stay where they are. Hold Option to renumber without moving it. **‹** and
+   **›** beside it renumber one beat at a time.
+6. **Find beats** finds the beats again on the drums and draws them over the saved grid.
+   If you preferred what you had, **Undo**. The **▾** beside it lists the algorithms —
+   the first is what an import uses — with **Advanced…** at the end, which opens the full
+   beat analysis, every algorithm side by side, the transients and the sweeps.
+7. To type a steady tempo, click the tempo under **tempo** in the toolbar. It becomes a
    field; type a BPM and press Enter, and every beat is laid evenly at it from bar 1,
    deliberately replacing whatever tempo variation was detected. Escape or clicking away
    brings the reading back. The header tempo remains playback speed.
@@ -312,16 +312,16 @@ grid back.
    share of beats on a hit tells you straight away whether the new count is the right
    one. **Undo** steps back.
 
-**The reading beside Grid says whether it is right.** It is the grid you are editing, not
+**The reading under tempo says whether it is right.** It is the grid you are editing, not
 the saved one: its tempo — `97.61`, or `126–131` where it bends — and how many of its beats
-have a kick or a snare within 25 ms, `82% of beats on a hit`, counted over the part of the
+have a kick or a snare within 25 ms, `82% on a hit`, counted over the part of the
 song that has drums. A kick between the beats costs nothing; that is the music, not the
 grid. Drag a marker, renumber or find the beats again and both numbers move. A whole
 song's ticks drifting off the bar lines is a tempo that is wrong; ticks sitting beside
 them evenly is a downbeat that is.
 
 **Undo** or Command/Ctrl-Z restores the previous action; a complete drag is one action.
-**Done** saves the timing edits. **Cancel** or Escape restores the original map.
+**Done** or Enter saves the timing edits. **Cancel** or Escape restores the original map.
 Unfinished edits stay temporary, including across autosave; switching tracks or
 reloading abandons them. Export is unavailable until Done or Cancel.
 
