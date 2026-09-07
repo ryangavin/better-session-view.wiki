@@ -535,7 +535,7 @@ right. Master output sits beside the matching trim/EQ controls. Trim spans −12
 Levels, trim and crossfading affect the illustrative meters; sends, EQ, filter and Cue
 retain settings for exploring the layout.
 
-The footer groups Cue, A/Thru/B assignment and Full. A and B assign the deck to a side
+The routing row groups Phones (headphone monitoring), A/Thru/B assignment and Full. A and B assign the deck to a side
 of the center crossfader; Thru bypasses it. **Full** selects the original unseparated
 track and disables and dims stem launchers, stops and volumes. Use section-name buttons
 to select its section and deck Stop to stop it. Enabling Full takes the first selected
@@ -626,6 +626,11 @@ load it again to pick up its newly saved sections and grid.
 Six-stem tracks include guitar and piano; unavailable stems are disabled. Tracks without
 stems start in Full mode. Longer section lists scroll inside the launcher. Deck assignments
 and settings last until the window reloads or the library folder changes.
+
+Square **Play/Pause** and **Cue** buttons sit below each deck's routing row. Cue here
+is the deck transport control, distinct from **Phones** for headphone monitoring.
+These buttons are reserved for the future playback connection and are currently disabled.
+The master has no deck transport pair; its slim crossfader sits along the bottom.
 
 **Play is currently a UI preview.** Its controls hold settings and section choices, but
 four-deck audio is not connected. Run, quantized launch timing and loop capture are disabled;
