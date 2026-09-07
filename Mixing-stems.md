@@ -627,7 +627,7 @@ Six-stem tracks include guitar and piano; unavailable stems are disabled. Tracks
 stems start in Full mode. Longer section lists scroll inside the launcher. Deck assignments
 and settings last until the window reloads or the library folder changes.
 
-Square **Play/Pause** and **Cue** buttons sit below each deck's routing row. Cue here
+Square **Play/Pause**, **Cue** and **Sync** buttons sit below each deck's routing row. Cue here
 is the deck transport control, distinct from **Phones** for headphone monitoring.
 These buttons are reserved for the future playback connection and are currently disabled.
 The master has no deck transport pair; its slim crossfader sits along the bottom.
@@ -637,9 +637,12 @@ four-deck audio is not connected and meters stay at zero. The same header transp
 Tempo, Link Audio and Local audio controls remain available in both views, controlling
 the existing single-track playback. Editing and analysis controls stay in Prep.
 
-The master contains effect slots A and B, each with two knobs that change with the
+The master contains effect slots A and B, each in a padded, shaded group with its selector
+and two knobs that change with the
 selected effect: Delay/Echo have Feedback and Tone, Reverb has Decay and Tone, Chorus
 has Rate and Depth, and Flanger has Rate and Feedback. Settings are remembered separately
 for each slot and effect until the window reloads or the library changes. These are
 preview settings and do not process audio yet. Deck loop In/Out remains disabled.
-Launcher messages appear at the bottom, keeping the column headings aligned.
+Launcher messages appear at the bottom, keeping the column headings aligned. Section
+buttons fill their column. The MASTER heading and numbered waveform ruler are omitted
+to leave more space inside the effect groups; waveform grid lines remain visible.
