@@ -618,7 +618,8 @@ tracks include guitar and piano; unavailable stems stay disabled.
 **Phones** is separate from transport Cue. It monitors before the channel fader and
 crossfader. A multichannel output uses channels 1/2 for master and 3/4 for headphones;
 Link Audio also exposes Phones as a named feed. Stereo-only hardware reports that
-separate headphone routing is unavailable. There is no separate-device output picker.
+separate headphone routing is unavailable. The Audio settings dialog selects the shared interface; headphones use that same
+interface rather than a second device.
 
 ### Effects and loops
 
@@ -650,3 +651,27 @@ end-to-end device validation.
 
 Cue behavior follows [AlphaTheta's player conventions](https://downloads.support.alphatheta.com/manuals/all-in-one-dj-systems/XDJ-AZ/html/en/000COV_en/Cueing/Cueing.htm).
 The stem/section launcher remains mix[flow]'s own workflow.
+
+
+## Audio settings
+
+Click **Audio** in the header in either Prep or Play to choose the output interface,
+processing sample rate (device default, 44.1, 48, 88.2 or 96 kHz), and latency preference.
+Low favors performance; Balanced and Stable favor more buffering. The dialog shows the
+active engine's actual processing rate, output channels and reported latency.
+
+**Apply & restart audio** saves the settings for this machine, pauses both views and
+disconnects Link Audio. Loaded tracks, positions and mixer controls are kept. Press Play
+and reconnect Link Audio when ready. Wait for a Prep track to finish loading before
+applying; a deck still loading during restart needs to be dropped again. Closing the
+dialog without Apply leaves the current settings alone. **Use defaults** changes the
+choices in the dialog; Apply commits them.
+
+**Refresh devices** checks for connected interfaces. Some browser hosts expose only the
+system output; where available, **Choose device…** opens the browser's output permission
+chooser. An unavailable device reports an error before current playback is changed.
+Master uses output channels 1/2; separate headphones use 3/4 on a multichannel interface.
+
+These controls configure the app's processing, not every Core Audio driver option.
+Exact hardware buffer sizes, hardware clock source and aggregate devices remain in
+macOS Audio MIDI Setup or your interface's driver.
