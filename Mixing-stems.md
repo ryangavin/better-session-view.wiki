@@ -98,10 +98,11 @@ the BPM in either mix[flow] or Live changes the shared tempo; the stems actually
 to that tempo. Warp stays on while linked. Loading another song does not change the
 session tempo, and disconnecting keeps the last shared tempo.
 
-**Timing pins** beside Link Audio defaults to **4 bars**. Choose **8 bars**,
-**16 bars**, or **Sections** for looser timing. Section boundaries always align,
-and the original push and pull stays intact between pins. This choice also sets
-the pin spacing for export and lasts for this window session.
+**Link pins** beside Link Audio defaults to **4 bars**. Choose **8 bars**,
+**16 bars**, or **Sections** for looser timing while linked. Section boundaries
+always align, and the original push and pull stays intact between pins. This is
+about following Live while linked; what you export is chosen on the export
+dialog and is separate. The choice lasts for this window session.
 
 **Play** waits for the next matching bar position, using a four-beat quantum. The header
 says **waiting for bar** while it is queued. Pickups before the first downbeat retain
@@ -554,12 +555,12 @@ for signal. Select a role and drag or type its Hue, Saturation
 and Lightness values. Edited palettes appear as Custom. Theme changes preserve the
 mixer settings; Reset tab restores the initial theme and mixer.
 
-The roles are Primary, Signal, Drums, Bass, Other, Vocals, Left decks and Right decks.
+The roles are Primary, Signal, Drums, Bass, Other, Vocals, Guitar, Piano, Left decks and Right decks.
 Primary remains nearly neutral and supplies selection, fader, trim, EQ and FX colors.
 Signal stays green. Stem colors belong exclusively to launcher buttons and level knobs. Labels above
 stem knobs and launcher columns use a muted tint (45% stem ink blended with the caption gray), preserving identity
-without the brightness of the control fill. Manual edits that put a stem hue close to another role show a warning; presets
-and randomization keep their hue families separated. Check the visual result as well:
+without the brightness of the control fill. Manual edits that put a stem hue close to another role show a warning; randomization spaces the base hue families apart. Saved presets preserve the chosen colors,
+even where a warning flags a close pair. Check the visual result as well:
 the warning measures hue proximity, not every possible perceptual clash.
 
 Each deck pair shares lightness and saturation, with B/D shifting gently warmer
@@ -583,10 +584,23 @@ positive warmer), **B/D saturation offset**, **B/D lightness offset**, and **Wav
 color strength**. The first three change B/D relative to the A/C base colors, together
 for both pairs. Strength controls how much deck color appears in all waveform fills.
 **Reset variation** restores warmth 8, saturation/lightness offsets 0, and strength 65%.
-Changing presets or rolling role colors preserves these variation settings; Reset tab
-resets everything. Variation settings remain temporary.
+Presets now include variation: selecting one restores its saved offsets and strength.
+Rolling role colors preserves variation; Reset tab resets everything in the bench.
 
 The bench now renders a reusable, controlled mixer face through a separate preview
 adapter. The layout and interactions are unchanged: it still uses fictional audio data
-and produces no sound. Playback simulation and theme editing stay in the bench; this
+and produces no sound. Playback simulation stays in the bench; this
 prepares the UI for a future mix playback adapter without adding a Play view to mix yet.
+
+
+### App-wide themes
+
+The **Theme** button in mix's library footer opens the same role editor used by the
+widgets bench. The initial **Current favorite** palette is shared with that mixer
+example. Selecting a preset or editing a role updates library badges, stem controls,
+waveforms and app selection states together, including paused waveforms.
+
+Mix remembers the complete theme, including deck variation, across reloads. Theme
+changes preserve the loaded track and playback settings. The bench remains a separate,
+temporary preview: its edits do not overwrite mix's saved theme. Choosing Current
+favorite in mix restores the original palette and its variation.
