@@ -617,10 +617,10 @@ in place, and returning to either view retains its settings. Tab in text fields,
 menus or dialogs keeps normal focus navigation; Shift+Tab also keeps focus navigation.
 
 Drag a library track onto a deck or its waveform row to load it. The target highlights.
-You can also use **Load track…** on each deck. Loads use real track metadata, saved
+Loading and replacement are drag-and-drop only. Loads use real track metadata, saved
 sections and the original waveform aligned to the first 32 bars of the saved grid.
 A newer drop replaces an earlier load on that deck. Missing grids and load failures are
-shown on the deck; another drop or picker choice retries. After editing a track in Prep,
+shown on the deck; another drop retries. After editing a track in Prep,
 load it again to pick up its newly saved sections and grid.
 
 Six-stem tracks include guitar and piano; unavailable stems are disabled. Tracks without
