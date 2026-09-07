@@ -253,7 +253,8 @@ fall on, and the beat lines come back as there is room for them.
 a downbeat to the song, and the header shows the tempo beside **Grid** — a range, like
 `128–140`, where the record moves. Whether the grid is right is a thing you hear and
 see rather than a number: open Grid, press Listen with click, and watch whether the
-ticks in the warp lane sit on the bar lines all the way to the end of the song.
+ticks in the warp lane sit on the bar lines all the way to the end of the song. Open Grid and the reading beside it says how much of the kit the grid
+holds — see below.
 
 **It listens to the kick, not to the whole kit.** Separating the song is what makes that
 possible: the drums arrive on their own track, and filtering everything above 120 Hz off
@@ -291,6 +292,14 @@ grid back.
    every algorithm side by side, the transients and the sweeps.
 7. **Replace with a steady grid** deliberately replaces tempo variation with evenly
    spaced beats at the BPM you enter. The header tempo remains playback speed.
+
+**The reading beside Grid says whether it is right.** It is the grid you are editing, not
+the saved one: its tempo — `97.61`, or `126–131` where it bends — and how many of its beats
+have a kick or a snare within 25 ms, `82% of beats on a hit`, counted over the part of the
+song that has drums. A kick between the beats costs nothing; that is the music, not the
+grid. Drag a marker, renumber or find the beats again and both numbers move. A whole
+song's ticks drifting off the bar lines is a tempo that is wrong; ticks sitting beside
+them evenly is a downbeat that is.
 
 **Undo** or Command/Ctrl-Z restores the previous action; a complete drag is one action.
 **Done** saves the timing edits. **Cancel** or Escape restores the original map.
