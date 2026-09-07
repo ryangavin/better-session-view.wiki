@@ -625,6 +625,9 @@ tracks include guitar and piano; unavailable stems stay disabled.
 
 ### Playing and mixing
 
+The Play header centers playback, tempo and position across the window. The logo and
+Link controls sit on the left; **Audio** sits on the right.
+
 - Each deck has **Play/Pause**, **Cue** and **Sync** at the bottom. Play resumes from the
   current position. Cue during playback returns to the stored cue and pauses. While
   paused elsewhere, Cue sets that position; at the cue point, hold to audition, release
