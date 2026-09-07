@@ -88,8 +88,9 @@ tooltip; toggle sharing again after resolving it. Sharing starts off after a rel
 
 Changing to another song with the same stem layout preserves the channel identities.
 Changing between four and six stems recreates the inputs, so check Live's routing.
-The four-deck Play view is still a silent prototype and does not yet publish deck or
-master audio.
+The four-deck Play view publishes loaded deck outputs, Master and Phones through the
+same Link Audio connection. Switching Prep/Play releases the outgoing view’s publisher.
+Deck Sync is explicit; only synced decks follow shared tempo and beat phase.
 
 ### Tempo and synchronized playback
 
@@ -557,7 +558,7 @@ Rolling role colors preserves variation; Reset tab resets everything in the benc
 The bench now renders a reusable, controlled mixer face through a separate preview
 adapter. The layout and interactions are unchanged: it still uses fictional audio data
 and produces no sound. Playback simulation stays in the bench; this
-also runs inside mix as the Play view described below. Four-deck audio remains a separate step.
+also runs inside mix as the Play view described below, driven there by real audio.
 
 
 ### App-wide themes
@@ -579,37 +580,73 @@ Deck variation controls the paired colors in Play; it does not change the stem l
 ## Prep and Play
 
 Click **mix[flow]** or press **Tab** to switch between the single-song editor (Prep)
-and the four-deck mixer layout (Play). The logo fills in Play. The library sidebar stays
-in place, and returning to either view retains its settings. Tab in text fields, sliders,
-menus or dialogs keeps normal focus navigation; Shift+Tab also keeps focus navigation.
+and the four-deck mixer (Play). The library sidebar stays in place. Switching pauses the
+outgoing view locally and releases its Link connection; it never automatically starts
+the incoming view. Returning retains loaded decks and settings until the window reloads
+or the library folder changes. Tab in editable controls/dialogs keeps normal navigation.
 
-Drag a library track onto a deck or its waveform row to load it. The target highlights.
-Loading and replacement are drag-and-drop only. Loads use real track metadata, saved
-sections and the original waveform aligned to the first 32 bars of the saved grid.
-A newer drop replaces an earlier load on that deck. Missing grids and load failures are
-shown on the deck; another drop retries. After editing a track in Prep,
-load it again to pick up its newly saved sections and grid.
+Drag library tracks onto deck strips or waveform rows. Loading and replacement are
+**drag-and-drop only**, and never start playback. Each deck loads independently. Errors
+appear below its launcher; another drop retries. Reload a deck after changing saved
+sections or its beat grid in Prep. Unseparated tracks start in **Full** mode. Six-source
+tracks include guitar and piano; unavailable stems stay disabled.
 
-Six-stem tracks include guitar and piano; unavailable stems are disabled. Tracks without
-stems start in Full mode. Longer section lists scroll inside the launcher. Deck assignments
-and settings last until the window reloads or the library folder changes.
+### Playing and mixing
 
-Square **Play/Pause**, **Cue** and **Sync** buttons sit below each deck's routing row. Cue here
-is the deck transport control, distinct from **Phones** for headphone monitoring.
-These buttons are reserved for the future playback connection and are currently disabled.
-The master has no deck transport pair; its slim crossfader sits along the bottom.
+- Each deck has **Play/Pause**, **Cue** and **Sync** at the bottom. Play resumes from the
+  current position. Cue during playback returns to the stored cue and pauses. While
+  paused elsewhere, Cue sets that position; at the cue point, hold to audition, release
+  to return. Press Play while holding Cue to continue.
+- **Sync** matches the shared tempo and beat phase without changing pitch. It needs a
+  saved beat grid; an unsynced deck plays at its recorded speed. Phrase position remains
+  yours to choose. Header tempo changes affect synced decks.
+- The header **Play/Pause** (or Space) controls all loaded decks. **Stop** stops them,
+  returns them to the beginning and clears section selections and captured loops.
+- A **section name** launches all sources; a **stem cell** launches just that stem.
+  Saved sections loop to the next section boundary. Without sections, **Track** plays
+  the whole source once. Synced launches during playback wait for the next bar and
+  show a queued indication. Stop cells are immediate; the first-column Stop stops the deck.
+- **Full** switches between the original track and separated stems at the current
+  source position. It stops the previous sources rather than layering both versions.
+- Stem volumes and channel/master faders default to **100% = unity gain**. Zero is
+  silence. Use **Trim** for boost. EQ rests at 0 dB; Filter is neutral at center,
+  low-pass to the left and high-pass to the right.
+- Crossfader assignments **A / Thru / B** choose left side, bypass, or right side.
+  Both sides are audible at center. The meters show actual output; manage headroom
+  with trim when summing tracks. There is no automatic gain matching or limiter.
 
-**Play is currently a UI preview.** Its controls hold settings and section choices, but
-four-deck audio is not connected and meters stay at zero. The same header transport,
-Tempo, Link Audio and Local audio controls remain available in both views, controlling
-the existing single-track playback. Editing and analysis controls stay in Prep.
+**Phones** is separate from transport Cue. It monitors before the channel fader and
+crossfader. A multichannel output uses channels 1/2 for master and 3/4 for headphones;
+Link Audio also exposes Phones as a named feed. Stereo-only hardware reports that
+separate headphone routing is unavailable. There is no separate-device output picker.
 
-The master contains effect slots A and B, each in a padded, shaded group with its selector
-and two knobs that change with the
-selected effect: Delay/Echo have Feedback and Tone, Reverb has Decay and Tone, Chorus
-has Rate and Depth, and Flanger has Rate and Feedback. Settings are remembered separately
-for each slot and effect until the window reloads or the library changes. These are
-preview settings and do not process audio yet. Deck loop In/Out remains disabled.
-Launcher messages appear at the bottom, keeping the column headings aligned. Section
-buttons fill their column. The MASTER heading and numbered waveform ruler are omitted
-to leave more space inside the effect groups; waveform grid lines remain visible.
+### Effects and loops
+
+FX A and B are shared wet returns. Each selector and its two knobs form a lightly shaded
+group: Delay/Echo use Feedback and Tone; Reverb uses Decay and Tone; Chorus uses Rate
+and Depth; Flanger uses Rate and Feedback. The channel FX A/B knobs send post-fader
+sound to those returns. The master sends use the dry combined deck signal. Delay is one
+beat and Echo a dotted eighth. Settings are retained per slot/effect for this window;
+changing effect replaces its previous tail.
+
+**In** captures current source positions across the playing decks. **Out** marks later
+positions and engages the loop. **Exit** continues onward; **Reloop** returns to the
+retained bounds. Capture a loop before the source section wraps. The header Loop switch
+uses captured bounds when available, otherwise whole tracks. Individual section loops
+remain in place when the global loop is released.
+
+The four waveform rows expand with the window and scroll under aligned playheads at
+display refresh rate, normally 60 Hz. They show eight bars around the current position,
+real source time and loop bounds. Meters read real audio; the header counts beats.
+When stems play different sections, the first enabled stem supplies the track-position
+reference, and the waveform remains the original track rather than a rendered stem sum.
+
+Link Audio in Play shares loaded deck outputs, Master and Phones and follows shared
+tempo/transport. Enable Sync on decks that should follow the beat. Local audio remains
+independent and is muted when sharing is enabled to avoid doubling the monitored sound.
+Changing the set of published decks recreates the feeds, so check the receiver routing.
+Live peer routing, four-channel headphone hardware and physical iPad dragging still need
+end-to-end device validation.
+
+Cue behavior follows [AlphaTheta's player conventions](https://downloads.support.alphatheta.com/manuals/all-in-one-dj-systems/XDJ-AZ/html/en/000COV_en/Cueing/Cueing.htm).
+The stem/section launcher remains mix[flow]'s own workflow.
