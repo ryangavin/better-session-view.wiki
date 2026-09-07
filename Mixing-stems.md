@@ -811,3 +811,5 @@ arrow leaving a tray opens **Export**, and the gear opens **Settings**. Controls
 one height and even spacing above and below. Track names, tempos and positions stay readable
 as text; playback remains centered across the window in both Prep and Play. Debug and Settings
 share a joined button group on the right.
+
+Native-speed loops smooth their wrap with a short crossfade while retaining the loop length. The blend uses up to 4 ms of neighboring audio on each side of the boundary; it does not move your loop markers.
