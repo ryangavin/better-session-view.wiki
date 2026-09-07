@@ -11,13 +11,13 @@ you can also drag audio files anywhere onto the mix[flow] window. The dashed tar
 you when the drop will be accepted. Either way, mix[flow] copies the files into the
 library; moving or deleting the originals later does not break it.
 
-For a YouTube video, paste its URL into the second field in the library rail and press
-**Fetch**. mix[flow] uses its own pinned copy of yt-dlp to fetch the best available
+For a YouTube video, drag its link from your browser onto the library or anywhere in
+the mix[flow] window. mix[flow] uses its own pinned copy of yt-dlp to fetch the best available
 audio-only stream, then imports that file exactly like a local one. You do not need to
 install yt-dlp, Python or Homebrew, and a YouTube import does not wait for the separation
 engine to be installed.
 
-Fetch imports one video, not a playlist, and refuses live streams. Use it only for audio
+A dropped link imports one video, not a playlist, and refuses live streams. Use it only for audio
 you have permission to download. Playlist, radio, timestamp and tracking parameters on a
 video link are ignored; only its video id is handed to the downloader.
 
@@ -595,7 +595,10 @@ also runs inside mix as the Play view described below, driven there by real audi
 ### App-wide themes
 
 Open **Settings** in the header and choose **Theme** for the same role editor used by
-the widgets bench. Theme edits apply and save immediately; no audio restart is needed. The initial **Current favorite** palette is shared with that mixer
+the widgets bench. The wider Theme section puts palette/color editing on the left and
+waveform/deck variation on the right, fitting desktop windows without scrolling. Theme
+edits apply and save immediately; no audio restart is needed. Color-conflict callouts
+use a distinct info color. The initial **Current favorite** palette is shared with that mixer
 example. Selecting a preset or editing a role updates library badges, stem controls,
 waveforms and app selection states together, including paused waveforms.
 
@@ -703,19 +706,25 @@ The stem/section launcher remains mix[flow]'s own workflow.
 ## Audio settings
 
 Click **Settings** in the header in either Prep or Play. Its **Audio** section chooses the output interface,
-processing sample rate (device default, 44.1, 48, 88.2 or 96 kHz), and latency preference.
-Low favors performance; Balanced and Stable favor more buffering. The dialog shows the
-active engine's actual processing rate, output channels and reported latency.
+processing sample rate, and latency preference. The sample-rate menu lists the rates
+reported by the selected interface, including higher rates where available; a device
+reporting a continuous range offers an editable Hz value. Device default remains an option.
+If the interface cannot be identified, Settings says so rather than inventing its rates.
+A rate supported by the interface can still be rejected by the app’s audio engine at Apply.
+
+Low favors performance; Balanced and Stable favor more buffering. The dropdowns show
+active sample rate, output channels and reported latency alongside their choices. Hover
+over Output interface or Latency for routing and the processing/output latency split.
 
 **Apply & restart audio** saves the settings for this machine, pauses both views and
 disconnects Link Audio. Loaded tracks, positions and mixer controls are kept. Press Play
 and reconnect Link Audio when ready. Wait for a Prep track to finish loading before
 applying; a deck still loading during restart needs to be dropped again. Closing the
 dialog without Apply leaves audio settings alone. Switching to Theme preserves draft
-audio choices; theme edits save immediately. **Use defaults** changes the
+audio choices; theme edits save immediately. **Use defaults**, at the right of the bottom action row, changes the
 choices in the dialog; Apply commits them.
 
-**Refresh devices** checks for connected interfaces. Some browser hosts expose only the
+The refresh icon beside **Output interface** checks for connected interfaces. Some browser hosts expose only the
 system output; where available, **Choose device…** opens the browser's output permission
 chooser. An unavailable device reports an error before current playback is changed.
 Master uses output channels 1/2; separate headphones use 3/4 on a multichannel interface.
