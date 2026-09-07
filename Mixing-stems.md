@@ -813,3 +813,5 @@ as text; playback remains centered across the window in both Prep and Play. Debu
 share a joined button group on the right.
 
 Native-speed loops smooth their wrap with a short crossfade while retaining the loop length. The blend uses up to 4 ms of neighboring audio on each side of the boundary; it does not move your loop markers.
+
+In the waveform source menu, **Full track (original)** displays the original mix even while stems are playing. It does not switch the audio to Full mode. Positioning and Play/Cue still follow the focused stem named in the menu. Choose a stem to return to its waveform; **Fit** independently shows the entire duration. Secondary stem markers appear only when their positions differ and are visible, with separate labels.
