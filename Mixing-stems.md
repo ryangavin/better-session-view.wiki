@@ -281,11 +281,14 @@ grid back.
    alone doesn't tell you whether the grid stays with the song.
 4. Drag a beat marker to its hit. Option bypasses snapping to nearby hits. A focused
    marker also moves with the arrow keys: 10 ms, or 1 ms with Shift.
-5. **Set bar 1 at playhead** shifts the whole grid to the playhead. **One beat
-   earlier/later** changes the count while preserving the beat positions.
-   **−10 ms / +10 ms** nudges every beat together.
-6. **Find beats** finds the beats again on the drums, the way an import does, and draws
-   them over the saved grid. If you preferred what you had, **Undo**.
+5. **Bar 1 here** makes the beat nearest the playhead bar 1. The beats stay exactly
+   where they are; only the count changes. **One beat earlier/later** does the same one
+   beat at a time. **−10 ms / +10 ms** nudges every beat together, for when the whole
+   grid really is off by a constant.
+6. **Find beats** finds the beats again on the drums with the algorithm chosen beside
+   it — the first is what an import uses — and draws them over the saved grid. If you
+   preferred what you had, **Undo**. **Advanced…** opens the full beat analysis, with
+   every algorithm side by side, the transients and the sweeps.
 7. **Replace with a steady grid** deliberately replaces tempo variation with evenly
    spaced beats at the BPM you enter. The header tempo remains playback speed.
 
