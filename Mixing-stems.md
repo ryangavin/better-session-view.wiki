@@ -642,10 +642,11 @@ Link controls sit on the left; **Settings** sits on the right.
   returns them to the beginning and clears section selections and captured loops.
 - A **section name** acts as a hot cue for all sources and continues playing. A
   **stem cell** loops only that stem to the next section boundary. Without sections, **Track** plays
-  the whole source once. Synced launches during playback wait for the next bar and
-  show a queued indication. Stop cells are immediate; the first-column Stop stops the deck.
+  the whole source once. Launch timing explicitly chooses Now, Next beat or Next bar,
+  independently of Sync, and shows a queued indication. Stop cells are immediate; the first-column Stop stops the deck.
 - **Full** switches between the original track and separated stems at the current
-  source position. It stops the previous sources rather than layering both versions.
+  source group. It pauses playback and preserves each group’s independent positions,
+  loops and Cue checkpoints; the original starts from focus only on its first use.
 - Stem volumes and channel/master faders default to **100% = unity gain**. Zero is
   silence. Use **Trim** for boost. EQ rests at 0 dB; Filter is neutral at center,
   low-pass to the left and high-pass to the right.
@@ -666,31 +667,44 @@ group: Delay/Echo use Feedback and Tone; Reverb uses Decay and Tone; Chorus uses
 and Depth; Flanger uses Rate and Feedback. The channel FX A/B knobs send post-fader
 sound to those returns. The master sends use the dry combined deck signal. Delay is one
 beat and Echo a dotted eighth. Settings are retained per slot/effect for this window;
-changing effect replaces its previous tail.
+changing effect lets its previous tail decay. Group and individual FX switches stop new
+send input while retaining settings and existing tails. The group indicates remaining
+tails; Clear tails explicitly cuts them while the group is off.
 
-**In**, **Out** and **Exit loop / Reloop** live below each deck's launcher, with
-status messages above them so the buttons align across decks.
-In marks the playing track's current positions, releasing any existing loops on that
-deck. Out marks the end and repeats. Exit loop releases both custom loops and stem
-section loops, continuing from the current positions without affecting the other decks.
-Reloop returns to the saved regions. The master and Play header no longer control loops.
+Choose **Loops: Active stems / Focus only** to address the combination or one source.
+**In** works paused or playing, sets Cue and marks a new loop start. **Out** marks the end
+and repeats. **Q** snaps Cue and manual markers to a chosen saved-grid division; it is
+separate from launch timing. Quick loop uses the chosen beat length: **16 beats = four
+bars in 4/4**. Half/double retain In; move shifts the region by its length; In/Out ± edit
+the boundaries. Invalid regions are rejected together. Loop edits leave Cue unchanged.
+**Exit loop** continues from each audible position and keeps the region for **Reloop**.
+Reloop returns to In and stays paused if paused. With **Slip loops**, each source’s hidden
+position keeps advancing during looping and Exit rejoins it. Pause, Cue, Stop or Full
+switching ends that background history. Slip applies only to loops.
 
-Click a **section name** to use it as a hot cue: all sources jump to its beginning and
-continue through the rest of the track. This also clears that deck's old loop regions.
-Click a **stem pad** to loop only that stem within the section. In Full mode, section
-names jump the original track. Sync keeps the existing next-bar launch timing; unsynced
-launches are immediate.
+A section-name hot cue clears old loop regions and launches all sources. Stem pads remain
+independent: drums can loop one section while vocals and bass play other sections.
 
-The four waveform rows expand with the window and scroll under aligned playheads at
-display refresh rate, normally 60 Hz. They show eight bars around the current position,
-real source time and loop bounds. Meters read real audio; the header counts beats.
-When stems play different sections, the first enabled stem supplies the track-position
-reference, and the waveform remains the original full track rather than a rendered stem sum.
-The waveform includes audio before the first downbeat. Frequency shading shows low
-frequencies in red, mids in green and highs in blue, with mixtures blending those colors.
-This reads the original stereo audio before mixer controls; deck identity remains on
-the colored label and edge. The scrolling waveform and playhead use the same saved
-beat map, including its lead-in and any tempo changes.
+The waveform **Focus** selector chooses the displayed source and focused Play/Cue controls.
+It defaults to drums and stays where you put it. Pause focus to drag relatively; pointer-down
+does not jump. **Move active stems** explicitly moves the paused combination by the same
+beat distance, retaining offsets. Escape or a cancelled drag restores the starting state.
+Arrow keys move 1/8 beat; Shift+Arrow moves one beat. Zoom changes the visible span.
+Dragging exits addressed loops but preserves saved regions and Cue.
+
+Deck Cue remembers the combination’s separate positions, playing participants and loops,
+without storing mixer levels. Focused Cue remembers only that source. Play resumes exact
+positions even with Sync armed; engaging Sync during playback applies a shared phase
+correction while keeping stem offsets. Hold Space on Cue to audition and press Enter
+while holding to continue playback. Releasing outside Cue also ends the audition.
+
+Waveforms show measured focused-source audio, source/deck Cue markers, loop bounds and
+other source positions. Slip adds the advancing background marker. The saved beat map
+includes audio before the first downbeat and tempo changes. Spectral shading measures
+low/mid/high energy before mixer controls; deck identity remains on labels and edges.
+
+**Phones level** is independent of master. **Cue / Master** blends selected pre-fader
+decks (0%) with master output (100%), sharing the same clock and output interface.
 
 Link Audio in Play shares loaded deck outputs, Master and Phones and follows shared
 tempo/transport. Enable Sync on decks that should follow the beat. Local audio remains
