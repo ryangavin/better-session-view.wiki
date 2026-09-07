@@ -669,13 +669,17 @@ sound to those returns. The master sends use the dry combined deck signal. Delay
 beat and Echo a dotted eighth. Settings are retained per slot/effect for this window;
 changing effect lets its previous tail decay. Group and individual FX switches stop new
 send input while retaining settings and existing tails. The group indicates remaining
-tails; Clear tails explicitly cuts them while the group is off.
+tails; Clear tails explicitly cuts them while the group is off. The group **FX** button
+sits at the bottom beside **Phones**. Click to bypass/enable; right-click, Shift-click
+or Shift+F10 on FX opens tail controls.
 
-Choose **Loops: Active stems / Focus only** to address the combination or one source.
+The compact row below each launcher keeps In, Out, Exit/Reloop and quick loop visible.
+Its **···** button opens Q, launch timing, target, length, Slip and detailed loop edits.
+Choose **Loop target: Active stems / Focus only** to address the combination or one source.
 **In** works paused or playing, sets Cue and marks a new loop start. **Out** marks the end
 and repeats. **Q** snaps Cue and manual markers to a chosen saved-grid division; it is
 separate from launch timing. Quick loop uses the chosen beat length: **16 beats = four
-bars in 4/4**. Half/double retain In; move shifts the region by its length; In/Out ± edit
+bars in 4/4**. Half/double retain In; move shifts the region by one beat; In/Out ± edit
 the boundaries. Invalid regions are rejected together. Loop edits leave Cue unchanged.
 **Exit loop** continues from each audible position and keeps the region for **Reloop**.
 Reloop returns to In and stays paused if paused. With **Slip loops**, each source’s hidden
@@ -685,12 +689,22 @@ switching ends that background history. Slip applies only to loops.
 A section-name hot cue clears old loop regions and launches all sources. Stem pads remain
 independent: drums can loop one section while vocals and bass play other sections.
 
-The waveform **Focus** selector chooses the displayed source and focused Play/Cue controls.
+The source-name chip on a loaded waveform opens focus, group movement and zoom settings.
+Its **Focus** selector chooses the displayed source and focused Play/Cue controls.
 It defaults to drums and stays where you put it. Pause focus to drag relatively; pointer-down
 does not jump. **Move active stems** explicitly moves the paused combination by the same
 beat distance, retaining offsets. Escape or a cancelled drag restores the starting state.
 Arrow keys move 1/8 beat; Shift+Arrow moves one beat. Zoom changes the visible span.
 Dragging exits addressed loops but preserves saved regions and Cue.
+
+Each deck has stacked **↑ / ↓** buttons beside Sync. Up advances participating stems
+one saved-grid beat; down rewinds one beat, preserving their beat offsets and each
+source’s playing/paused state. Before first Play all sources participate; later, stopped
+stems stay untouched. Full mode moves the original. Cue stays unchanged. Jumps exit
+addressed loops but retain them for Reloop, discard their Slip backgrounds, and cancel
+queued launches for those sources. They jump from audible positions. If any participant
+would cross the audio start or reach within 1ms of its end, the whole jump is rejected
+with a deck message. A saved grid is required; held Cue and waveform moves block jumps.
 
 Deck Cue remembers the combination’s separate positions, playing participants and loops,
 without storing mixer levels. Focused Cue remembers only that source. Play resumes exact
@@ -703,6 +717,7 @@ other source positions. Slip adds the advancing background marker. The saved bea
 includes audio before the first downbeat and tempo changes. Spectral shading measures
 low/mid/high energy before mixer controls; deck identity remains on labels and edges.
 
+**Phones** at the bottom of the master opens its level and blend panel.
 **Phones level** is independent of master. **Cue / Master** blends selected pre-fader
 decks (0%) with master output (100%), sharing the same clock and output interface.
 
