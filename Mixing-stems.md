@@ -594,8 +594,8 @@ also runs inside mix as the Play view described below, driven there by real audi
 
 ### App-wide themes
 
-The **Theme** button in mix's library footer opens the same role editor used by the
-widgets bench. The initial **Current favorite** palette is shared with that mixer
+Open **Settings** in the header and choose **Theme** for the same role editor used by
+the widgets bench. Theme edits apply and save immediately; no audio restart is needed. The initial **Current favorite** palette is shared with that mixer
 example. Selecting a preset or editing a role updates library badges, stem controls,
 waveforms and app selection states together, including paused waveforms.
 
@@ -626,7 +626,7 @@ tracks include guitar and piano; unavailable stems stay disabled.
 ### Playing and mixing
 
 The Play header centers playback, tempo and position across the window. The logo and
-Link controls sit on the left; **Audio** sits on the right.
+Link controls sit on the left; **Settings** sits on the right.
 
 - Each deck has **Play/Pause**, **Cue** and **Sync** at the bottom. Play resumes from the
   current position. Cue during playback returns to the stored cue and pauses. While
@@ -653,7 +653,7 @@ Link controls sit on the left; **Audio** sits on the right.
 **Phones** is separate from transport Cue. It monitors before the channel fader and
 crossfader. A multichannel output uses channels 1/2 for master and 3/4 for headphones;
 Link Audio also exposes Phones as a named feed. Stereo-only hardware reports that
-separate headphone routing is unavailable. The Audio settings dialog selects the shared interface; headphones use that same
+separate headphone routing is unavailable. Settings → Audio selects the shared interface; headphones use that same
 interface rather than a second device.
 
 ### Effects and loops
@@ -702,7 +702,7 @@ The stem/section launcher remains mix[flow]'s own workflow.
 
 ## Audio settings
 
-Click **Audio** in the header in either Prep or Play to choose the output interface,
+Click **Settings** in the header in either Prep or Play. Its **Audio** section chooses the output interface,
 processing sample rate (device default, 44.1, 48, 88.2 or 96 kHz), and latency preference.
 Low favors performance; Balanced and Stable favor more buffering. The dialog shows the
 active engine's actual processing rate, output channels and reported latency.
@@ -711,7 +711,8 @@ active engine's actual processing rate, output channels and reported latency.
 disconnects Link Audio. Loaded tracks, positions and mixer controls are kept. Press Play
 and reconnect Link Audio when ready. Wait for a Prep track to finish loading before
 applying; a deck still loading during restart needs to be dropped again. Closing the
-dialog without Apply leaves the current settings alone. **Use defaults** changes the
+dialog without Apply leaves audio settings alone. Switching to Theme preserves draft
+audio choices; theme edits save immediately. **Use defaults** changes the
 choices in the dialog; Apply commits them.
 
 **Refresh devices** checks for connected interfaces. Some browser hosts expose only the
