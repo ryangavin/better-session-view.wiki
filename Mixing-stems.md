@@ -475,7 +475,7 @@ its trim/EQ and output controls align with the decks. Collapse the bench sidebar
 the top-left button to use the full browser width. The choice is remembered. Narrow
 panes scroll horizontally; the compact launcher uses 24-pixel rows.
 
-Press a section name to launch all four stems, or a cell to launch just that stem.
+Press a section name to jump all four stems to a hot cue, or a stem cell to loop that section.
 For example, keep drop drums while switching to a verse vocal. Lit cells show selected
 sections. The deck Stop stops all its stems; individual stop buttons affect one stem.
 There are no mute/solo buttons: stop the other stems to play one alone.
@@ -483,15 +483,15 @@ There are no mute/solo buttons: stop the other stems to play one alone.
 The master controls provide:
 
 - **Run/Pause** and **Stop**. Pause holds position and pending choices; Stop clears
-  selections, queued changes and the global loop, and resets the clock.
+  selections, queued changes and deck loops, and resets the clock.
 - **BPM** and **1 bar / Now** together. While running, 1 bar queues launches and deck
   stops for the next four-beat boundary. Now applies them immediately. Pending changes
   show a clock symbol. Switching to Now applies any pending choices.
 - **FX A / FX B** selectors, defaulting to Delay and Reverb. Echo, Chorus and Flanger
   are also available. These select UI settings only; no audio effects are processed.
-- **In / Out** for a global preview loop. In marks the current beat; Out marks a later
-  beat and engages the loop. Its region appears across all four waveforms. Exit loop
-  resumes progression; Reloop returns to the saved start and loops again.
+
+Each deck has **In / Out** below its launcher to capture a preview loop for that deck.
+**Exit loop** resumes progression; **Reloop** returns to the retained region.
 
 Playheads and output meters update on animation frames, while the master clock displays
 whole beats and measures. Meters have smooth attack and release. This is simulated
@@ -602,8 +602,8 @@ tracks include guitar and piano; unavailable stems stay disabled.
   yours to choose. Header tempo changes affect synced decks.
 - The header **Play/Pause** (or Space) controls all loaded decks. **Stop** stops them,
   returns them to the beginning and clears section selections and captured loops.
-- A **section name** launches all sources; a **stem cell** launches just that stem.
-  Saved sections loop to the next section boundary. Without sections, **Track** plays
+- A **section name** acts as a hot cue for all sources and continues playing. A
+  **stem cell** loops only that stem to the next section boundary. Without sections, **Track** plays
   the whole source once. Synced launches during playback wait for the next bar and
   show a queued indication. Stop cells are immediate; the first-column Stop stops the deck.
 - **Full** switches between the original track and separated stems at the current
@@ -630,11 +630,18 @@ sound to those returns. The master sends use the dry combined deck signal. Delay
 beat and Echo a dotted eighth. Settings are retained per slot/effect for this window;
 changing effect replaces its previous tail.
 
-**In** captures current source positions across the playing decks. **Out** marks later
-positions and engages the loop. **Exit** continues onward; **Reloop** returns to the
-retained bounds. Capture a loop before the source section wraps. The header Loop switch
-uses captured bounds when available, otherwise whole tracks. Individual section loops
-remain in place when the global loop is released.
+**In**, **Out** and **Exit loop / Reloop** live below each deck's launcher, with
+status messages above them so the buttons align across decks.
+In marks the playing track's current positions, releasing any existing loops on that
+deck. Out marks the end and repeats. Exit loop releases both custom loops and stem
+section loops, continuing from the current positions without affecting the other decks.
+Reloop returns to the saved regions. The master and Play header no longer control loops.
+
+Click a **section name** to use it as a hot cue: all sources jump to its beginning and
+continue through the rest of the track. This also clears that deck's old loop regions.
+Click a **stem pad** to loop only that stem within the section. In Full mode, section
+names jump the original track. Sync keeps the existing next-bar launch timing; unsynced
+launches are immediate.
 
 The four waveform rows expand with the window and scroll under aligned playheads at
 display refresh rate, normally 60 Hz. They show eight bars around the current position,
