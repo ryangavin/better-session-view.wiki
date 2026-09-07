@@ -590,7 +590,7 @@ Rolling role colors preserves variation; Reset tab resets everything in the benc
 The bench now renders a reusable, controlled mixer face through a separate preview
 adapter. The layout and interactions are unchanged: it still uses fictional audio data
 and produces no sound. Playback simulation stays in the bench; this
-prepares the UI for a future mix playback adapter without adding a Play view to mix yet.
+also runs inside mix as the Play view described below. Four-deck audio remains a separate step.
 
 
 ### App-wide themes
@@ -606,5 +606,28 @@ temporary preview: its edits do not overwrite mix's saved theme. Choosing Curren
 favorite in mix restores the original palette and its variation.
 
 Guitar and Piano remain editable even when the loaded track has only four stems.
-Deck variation controls the paired colors in the four-deck layout; it does not change
-the stem lanes in mix's current preparation view.
+Deck variation controls the paired colors in Play; it does not change the stem lanes in Prep.
+
+
+## Prep and Play
+
+Click **mix[flow]** or press **Tab** to switch between the single-song editor (Prep)
+and the four-deck mixer layout (Play). The logo fills in Play. The library sidebar stays
+in place, and returning to either view retains its settings. Tab in text fields, sliders,
+menus or dialogs keeps normal focus navigation; Shift+Tab also keeps focus navigation.
+
+Drag a library track onto a deck or its waveform row to load it. The target highlights.
+You can also use **Load track…** on each deck. Loads use real track metadata, saved
+sections and the original waveform aligned to the first 32 bars of the saved grid.
+A newer drop replaces an earlier load on that deck. Missing grids and load failures are
+shown on the deck; another drop or picker choice retries. After editing a track in Prep,
+load it again to pick up its newly saved sections and grid.
+
+Six-stem tracks include guitar and piano; unavailable stems are disabled. Tracks without
+stems start in Full mode. Longer section lists scroll inside the launcher. Deck assignments
+and settings last until the window reloads or the library folder changes.
+
+**Play is currently a UI preview.** Its controls hold settings and section choices, but
+four-deck audio is not connected. Run, quantized launch timing and loop capture are disabled;
+meters stay at zero. Prep playback is unchanged and can continue across a view switch;
+**Pause prep** appears in Play while that audio is running or waiting for Link.
