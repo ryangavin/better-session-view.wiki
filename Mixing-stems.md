@@ -633,6 +633,13 @@ These buttons are reserved for the future playback connection and are currently 
 The master has no deck transport pair; its slim crossfader sits along the bottom.
 
 **Play is currently a UI preview.** Its controls hold settings and section choices, but
-four-deck audio is not connected. Run, quantized launch timing and loop capture are disabled;
-meters stay at zero. Prep playback is unchanged and can continue across a view switch;
-**Pause prep** appears in Play while that audio is running or waiting for Link.
+four-deck audio is not connected and meters stay at zero. The same header transport,
+Tempo, Link Audio and Local audio controls remain available in both views, controlling
+the existing single-track playback. Editing and analysis controls stay in Prep.
+
+The master contains effect slots A and B, each with two knobs that change with the
+selected effect: Delay/Echo have Feedback and Tone, Reverb has Decay and Tone, Chorus
+has Rate and Depth, and Flanger has Rate and Feedback. Settings are remembered separately
+for each slot and effect until the window reloads or the library changes. These are
+preview settings and do not process audio yet. Deck loop In/Out remains disabled.
+Launcher messages appear at the bottom, keeping the column headings aligned.
