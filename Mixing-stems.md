@@ -280,8 +280,14 @@ grid back.
    Main playback or any correction stops it.
 3. Scroll along the song and listen again in the middle and near the end. A good start
    alone doesn't tell you whether the grid stays with the song.
-4. Drag a beat marker to its hit. Option bypasses snapping to nearby hits. A focused
-   marker also moves with the arrow keys: 10 ms, or 1 ms with Shift.
+4. Drag a marker to its hit. A **bar marker** — one on a downbeat, the numbered ones
+   when zoomed out — stretches the grid: the beats between the last point you set (bar 1,
+   until you have set a nearer one) and the bar you are dragging spread evenly onto the
+   new span, and every beat after it comes along by the same distance. So a steady song
+   whose tempo is a fraction off is fixed by dragging its last bar onto its hit. A **beat
+   marker** inside a bar moves that one beat only. Option bypasses snapping to nearby
+   hits for both. A focused marker also moves with the arrow keys: 10 ms, or 1 ms with
+   Shift.
 5. **Bar 1 here** makes the beat nearest the playhead bar 1. The beats stay exactly
    where they are; only the count changes. **One beat earlier/later** does the same one
    beat at a time. **−10 ms / +10 ms** nudges every beat together, for when the whole
@@ -290,8 +296,10 @@ grid back.
    it — the first is what an import uses — and draws them over the saved grid. If you
    preferred what you had, **Undo**. **Advanced…** opens the full beat analysis, with
    every algorithm side by side, the transients and the sweeps.
-7. **Replace with a steady grid** deliberately replaces tempo variation with evenly
-   spaced beats at the BPM you enter. The header tempo remains playback speed.
+7. To type a steady tempo, click the tempo in the reading beside **Grid**. It becomes a
+   field; type a BPM and press Enter, and every beat is laid evenly at it from bar 1,
+   deliberately replacing whatever tempo variation was detected. Escape or clicking away
+   brings the reading back. The header tempo remains playback speed.
 
 **The reading beside Grid says whether it is right.** It is the grid you are editing, not
 the saved one: its tempo — `97.61`, or `126–131` where it bends — and how many of its beats
