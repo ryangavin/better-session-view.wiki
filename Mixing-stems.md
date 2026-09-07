@@ -66,7 +66,7 @@ its stem is read.
 
 ## Receiving stems in Ableton Live
 
-Enable **Link Audio** in mix[flow]'s header to share the loaded stems over the local
+Enable **Link Audio** — the two-rings button in mix[flow]'s header — to share the loaded stems over the local
 network, including between apps on the same computer. In Live 12.4 or later, enable
 both **Link** and **Link Audio**, create an audio track, choose **mix[flow]** as its Link
 peer input, and choose the stem in the input channel chooser. Repeat on separate tracks
@@ -75,8 +75,8 @@ for Vocals, Drums, Bass and Other; six-stem songs also offer Guitar and Piano.
 These are separate stereo feeds after mix[flow]'s EQ, faders, mute and solo controls.
 Warped playback is shared as you hear it. Arm Live's receiving tracks to record, or set
 monitoring to **In** to hear them through Live. Enabling Link Audio automatically turns
-**Local audio** off in mix[flow], so you hear Live without a second copy from the app.
-You can turn **Local audio** back on at any time; this controls only the computer's
+**Local audio** — the speaker button beside it — off in mix[flow], so you hear Live
+without a second copy from the app. You can turn **Local audio** back on at any time; this controls only the computer's
 speaker output and leaves the Link feeds unchanged. Disabling Link Audio, or a sharing
 failure, restores local audio. If you choose to listen locally while recording in Live,
 leave monitoring **Off** on Live's receiving tracks to avoid hearing both paths.
