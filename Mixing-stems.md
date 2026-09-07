@@ -252,7 +252,7 @@ fall on, and the beat lines come back as there is room for them.
 **A song arrives gridded.** As soon as the stems are read, mix[flow] fits a tempo *and*
 a downbeat to the song, and the header shows the tempo beside **Grid** — a range, like
 `128–140`, where the record moves. Whether the grid is right is a thing you hear and
-see rather than a number: open Grid, press Listen with click, and watch whether the
+see rather than a number: open Grid, press Space, and watch whether the
 ticks in the warp lane sit on the bar lines all the way to the end of the song. Open Grid and the reading beside it says how much of the kit the grid
 holds — see below.
 
@@ -273,25 +273,31 @@ grid back.
 
 ### Checking and correcting the grid
 
-1. Press **First downbeat**. It zooms to four seconds around bar 1. Check that it sits
-   on the beat you expect to start counting from.
-2. Press **Listen with click**. Four bars of drums play at the recording's original
-   speed from the playhead, with a click on every beat and a higher one on each bar.
-   Main playback or any correction stops it.
-3. Scroll along the song and listen again in the middle and near the end. A good start
-   alone doesn't tell you whether the grid stays with the song.
+1. Press **Worst bar**. The strip under the ruler shades every bar by how much further
+   its beats sit from the kicks and snares than the rest of the song's do — the redder,
+   the further off; a bar with a kick between the beats is not marked — and the button seeks
+   and zooms to the worst of them; press it again for the next-worst, and round again
+   after the last. Home goes to bar 1: check that it sits on the beat you expect to
+   start counting from.
+2. Press **Space**. The drums play at the recording's original speed from the playhead,
+   with a click on every beat and a higher one on each bar, and keep going to the end of
+   the stem; the playhead follows. Space again stops it, and so does any correction.
+3. Let it run through the middle and near the end, or click ahead in the waveform and
+   press Space again. A good start alone doesn't tell you whether the grid stays with
+   the song.
 4. Drag a marker to its hit. A **bar marker** — one on a downbeat, the numbered ones
    when zoomed out — stretches the grid: the beats between the last point you set (bar 1,
    until you have set a nearer one) and the bar you are dragging spread evenly onto the
    new span, and every beat after it comes along by the same distance. So a steady song
    whose tempo is a fraction off is fixed by dragging its last bar onto its hit. A **beat
-   marker** inside a bar moves that one beat only. Option bypasses snapping to nearby
-   hits for both. A focused marker also moves with the arrow keys: 10 ms, or 1 ms with
-   Shift.
-5. **Bar 1 here** makes the beat nearest the playhead bar 1. The beats stay exactly
-   where they are; only the count changes. **One beat earlier/later** does the same one
-   beat at a time. **−10 ms / +10 ms** nudges every beat together, for when the whole
-   grid really is off by a constant.
+   marker** inside a bar moves that one beat only. Hold Command while dragging either
+   to move every beat together, for when the whole grid is off by a constant. Option
+   bypasses snapping to nearby hits. A focused marker also moves with the arrow keys:
+   10 ms, or 1 ms with Shift.
+5. **Bar 1 here** makes the beat nearest the playhead bar 1, and lands it on the kick
+   or snare it is nearest first, when one is within a quarter of a beat; the other beats
+   stay where they are. Hold Option to renumber without moving it. **One beat
+   earlier/later** renumbers one beat at a time.
 6. **Find beats** finds the beats again on the drums with the algorithm chosen beside
    it — the first is what an import uses — and draws them over the saved grid. If you
    preferred what you had, **Undo**. **Advanced…** opens the full beat analysis, with
