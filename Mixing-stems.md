@@ -342,13 +342,13 @@ need your judgment.
 
 ### The track's details
 
-**Details** beside the title in the header opens the track's name, artist, album and
+Clicking the title or artist in the header opens the track's name, artist, album and
 cover, with the model that made its stems and **Separate again**. Fields save as you
 leave them. Starting a separation closes the dialog and shows the job's progress.
 
 ### Debugging and trying waveform designs
 
-The **bug button** at the left edge of the library footer opens **Debug & experiments**.
+The **bug button**, joined to the Settings gear at the right of the header, opens **Debug & experiments**.
 
 - **Beat analysis** contains the existing grid inspection, listening, correction and export tools.
   Its **Grid evidence workbench** adds an RGB mix overview, stem levels and beat-to-hit
@@ -628,7 +628,7 @@ tracks include guitar and piano; unavailable stems stay disabled.
 
 ### Playing and mixing
 
-The Play header centers playback, tempo and position across the window. The logo and
+The header centers playback, tempo and position across the window in both Prep and Play. The logo and
 Link controls sit on the left; **Settings** sits on the right.
 
 - Each deck has **Play/Pause**, **Cue** and **Sync** at the bottom. Play resumes from the
@@ -749,8 +749,10 @@ the spectral settings alone. These settings currently affect Play's full-track w
 
 ### Header icons
 
-The header uses compact icons with tooltips: **ⓘ** opens track details, the magnet marks
+Click the title or artist in the header to open Track Details; the same control works
+with Tab and Enter/Space. The header uses compact icons with tooltips: the magnet marks
 Snap, the grid opens **Edit beat grid**, horizontal stretch arrows toggle **Warp**, the
 arrow leaving a tray opens **Export**, and the gear opens **Settings**. Controls share
 one height and even spacing above and below. Track names, tempos and positions stay readable
-as text; playback remains centered in Play.
+as text; playback remains centered across the window in both Prep and Play. Debug and Settings
+share a joined button group on the right.
