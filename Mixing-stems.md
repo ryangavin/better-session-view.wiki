@@ -673,7 +673,9 @@ tails; Clear tails explicitly cuts them while the group is off. The group **FX**
 sits at the bottom beside **Phones**. Click to bypass/enable; right-click, Shift-click
 or Shift+F10 on FX opens tail controls.
 
-The compact row below each launcher keeps In, Out, Exit/Reloop and quick loop visible.
+The compact row below each launcher keeps In, Out, Exit/Reloop and quick loop visible
+inside the deck. Play, Cue and Sync below are square buttons; stacked beat jumps sit
+beside them. The master has a matching separator between FX/Phones and the crossfader.
 Its **···** button opens Q, launch timing, target, length, Slip and detailed loop edits.
 Choose **Loop target: Active stems / Focus only** to address the combination or one source.
 **In** works paused or playing, sets Cue and marks a new loop start. **Out** marks the end
