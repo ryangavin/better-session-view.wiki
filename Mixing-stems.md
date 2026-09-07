@@ -300,6 +300,11 @@ grid back.
    field; type a BPM and press Enter, and every beat is laid evenly at it from bar 1,
    deliberately replacing whatever tempo variation was detected. Escape or clicking away
    brings the reading back. The header tempo remains playback speed.
+8. If the tempo reads an octave out, or a 4:3 off — 91 for a record at 121, 122 for one
+   at 97.6 — press **×2**, **÷2**, **×3⁄2** or **×2⁄3** beside it. The beats are re-counted
+   at that rate, keeping the variation that was detected and bar 1 on its hit, and the
+   share of beats on a hit tells you straight away whether the new count is the right
+   one. **Undo** steps back.
 
 **The reading beside Grid says whether it is right.** It is the grid you are editing, not
 the saved one: its tempo — `97.61`, or `126–131` where it bends — and how many of its beats
