@@ -628,6 +628,16 @@ tracks include guitar and piano; unavailable stems stay disabled.
 
 ### Playing and mixing
 
+To bring a second track into an ongoing mix:
+
+1. Start a prepared deck. Without Link, it becomes the timing leader at its own tempo.
+2. Load another deck and use Phones to preview it without changing the audience mix.
+3. Enable Sync on that deck and start it; it follows the leader rather than retiming it.
+4. Launch sections or loops on synced decks at the next bar. Stems can keep different
+   section positions while their beats align.
+5. Use Fit to inspect the whole source, or scrub while playing to reposition it. When
+   the leader stops, the next playing deck takes over timing.
+
 The header centers playback, tempo and position across the window in both Prep and Play. The logo and
 Link controls sit on the left; **Settings** sits on the right.
 
@@ -635,15 +645,20 @@ Link controls sit on the left; **Settings** sits on the right.
   current position. Cue during playback returns to the stored cue and pauses. While
   paused elsewhere, Cue sets that position; at the cue point, hold to audition, release
   to return. Press Play while holding Cue to continue.
-- **Sync** matches the shared tempo and beat phase without changing pitch. It needs a
-  saved beat grid; an unsynced deck plays at its recorded speed. Phrase position remains
-  yours to choose. Header tempo changes affect synced decks.
+- **Sync** matches the timing leader’s tempo and beat phase without changing pitch.
+  Without Link, the first playing deck with a saved beat grid leads; loading or syncing
+  another deck never changes its tempo. The header shows the leader’s tempo, or a dash
+  before a leader exists. A **LEADER** label identifies the deck. When it stops, the next
+  playing deck leads; a synced follower keeps its current tempo during handoff. Unsynced
+  decks play at recorded speed, and phrase positions remain yours to choose. Link supplies
+  external tempo/phase when enabled.
 - The header **Play/Pause** (or Space) controls all loaded decks. **Stop** stops them,
   returns them to the beginning and clears section selections and captured loops.
 - A **section name** acts as a hot cue for all sources and continues playing. A
   **stem cell** loops only that stem to the next section boundary. Without sections, **Track** plays
   the whole source once. Launch timing explicitly chooses Now, Next beat or Next bar,
-  independently of Sync, and shows a queued indication. Stop cells are immediate; the first-column Stop stops the deck.
+  with Sync off, and shows a queued indication. With Sync on, launches wait for the next
+  leader bar (four beats). Stop cells are immediate; the first-column Stop stops the deck.
 - **Full** switches between the original track and separated stems at the current
   source group. It pauses playback and preserves each group’s independent positions,
   loops and Cue checkpoints; the original starts from focus only on its first use.
@@ -684,7 +699,10 @@ separate from launch timing. Quick loop uses the chosen beat length: **16 beats 
 bars in 4/4**. Half/double retain In; move shifts the region by one beat; In/Out ± edit
 the boundaries. Invalid regions are rejected together. Loop edits leave Cue unchanged.
 **Exit loop** continues from each audible position and keeps the region for **Reloop**.
-Reloop returns to In and stays paused if paused. With **Slip loops**, each source’s hidden
+Reloop returns to In and stays paused if paused. With Sync on, loop entry, Reloop and
+region edits wait for the next leader bar; the deck reports the queued loop. Regions
+snap to whole beats, at least one beat long. Sub-beat quick loops are available with
+Sync off. Exit remains immediate. With **Slip loops**, each source’s hidden
 position keeps advancing during looping and Exit rejoins it. Pause, Cue, Stop or Full
 switching ends that background history. Slip applies only to loops.
 
@@ -693,11 +711,15 @@ independent: drums can loop one section while vocals and bass play other section
 
 The source-name chip on a loaded waveform opens focus, group movement and zoom settings.
 Its **Focus** selector chooses the displayed source and focused Play/Cue controls.
-It defaults to drums and stays where you put it. Pause focus to drag relatively; pointer-down
-does not jump. **Move active stems** explicitly moves the paused combination by the same
-beat distance, retaining offsets. Escape or a cancelled drag restores the starting state.
+It defaults to drums and stays where you put it. Drag relatively while playing or paused;
+pointer-down does not jump. **Move active stems** explicitly moves the combination by the
+same beat distance, retaining offsets. Playing stems keep playing; paused stems stay paused.
+Escape or a cancelled drag restores starting positions, loops and playback states.
 Arrow keys move 1/8 beat; Shift+Arrow moves one beat. Zoom changes the visible span.
-Dragging exits addressed loops but preserves saved regions and Cue.
+Dragging exits addressed loops and Slip backgrounds but preserves saved regions and Cue.
+The always-visible **Fit** button shows the entire focused source, including audio before
+its first downbeat. The waveform stays fixed while its playhead moves. Press Fit again,
+or use zoom controls, to return to a scrolling view.
 
 Each deck has stacked **↑ / ↓** buttons beside Sync. Up advances participating stems
 one saved-grid beat; down rewinds one beat, preserving their beat offsets and each
@@ -710,8 +732,10 @@ with a deck message. A saved grid is required; held Cue and waveform moves block
 
 Deck Cue remembers the combination’s separate positions, playing participants and loops,
 without storing mixer levels. Focused Cue remembers only that source. Play resumes exact
-positions even with Sync armed; engaging Sync during playback applies a shared phase
-correction while keeping stem offsets. Hold Space on Cue to audition and press Enter
+positions with Sync off; with Sync on, playing followers align to the leader’s beat phase
+while keeping stem offsets. After a scrub, Sync remains on and reacquires phase automatically;
+you do not need to toggle it. Switching between native playback and Sync overlaps the
+two audio paths briefly to avoid cutting the old sound off before the new path is ready. Hold Space on Cue to audition and press Enter
 while holding to continue playback. Releasing outside Cue also ends the audition.
 
 Waveforms show measured focused-source audio, source/deck Cue markers, loop bounds and
