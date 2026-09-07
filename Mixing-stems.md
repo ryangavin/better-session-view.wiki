@@ -745,3 +745,12 @@ Changes apply immediately to loaded waveforms, even while paused, and are saved 
 the app theme. Existing saved themes retain their palette and default to RGB. Spectral
 colors describe frequencies, not stem identities; the identity Randomize button leaves
 the spectral settings alone. These settings currently affect Play's full-track waveforms.
+
+
+### Header icons
+
+The header uses compact icons with tooltips: **ⓘ** opens track details, the magnet marks
+Snap, the grid opens **Edit beat grid**, horizontal stretch arrows toggle **Warp**, the
+arrow leaving a tray opens **Export**, and the gear opens **Settings**. Controls share
+one height and even spacing above and below. Track names, tempos and positions stay readable
+as text; playback remains centered in Play.
