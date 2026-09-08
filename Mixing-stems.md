@@ -4,6 +4,20 @@ In mix[flow], a separated song opens as a stack of lanes — one per stem — ov
 timeline. This page is about that stack: which lanes you get, and how to look closer at
 them.
 
+## The strip along the bottom tells you what things are
+
+Along the bottom of the window, level with the library's own footer, there is a thin
+strip that explains whatever the mouse is over — a button in the header, a knob on a
+stem, an icon you have not met before — in a sentence. Move the pointer around and read
+it; it is the fastest way to learn what the window can do without leaving it.
+
+It follows the keyboard as well as the mouse, so tabbing between controls explains them
+too. When the pointer is over nothing in particular it says *Point at anything to read
+what it does.*
+
+Both layouts carry it. The four-deck Play layout is where it earns its keep, since a wall
+of knobs and faders has the least room for words on it.
+
 ## Getting songs into the library
 
 Choose a library folder first. **Import** opens a picker for one or more audio files, and
@@ -66,7 +80,7 @@ its stem is read.
 
 ## Receiving stems in Ableton Live
 
-Enable **Link Audio** — the two-rings button in mix[flow]'s header — to share the loaded stems over the local
+Enable **Link Audio** — the two-rings button at the right-hand end of the playback controls — to share the loaded stems over the local
 network, including between apps on the same computer. In Live 12.4 or later, enable
 both **Link** and **Link Audio**, create an audio track, choose **mix[flow]** as its Link
 peer input, and choose the stem in the input channel chooser. Repeat on separate tracks

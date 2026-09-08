@@ -556,6 +556,18 @@ Wire something into **out** and it draws. Every unwired inlet has a sensible ans
 half-finished graph shows you a picture rather than going black — which is the only way
 these actually get built: drop a node, look at what it did, wire the next one.
 
+**Pull a cord in either direction.** Dragging an output onto the next node's input is the
+ordinary left-to-right gesture, and starting at the input works too. The dots have a little
+extra landing room beyond the circle you can see. Dropping onto an input that already has a
+cord replaces the old connection; you do not need to cut it first. To insert a node between
+two others, wire the old output into the new node, then wire the new output onto the occupied
+input downstream. The second connection performs the replacement.
+
+**Press `on` in a transform's title to disable it without deleting it.** It changes to `off`
+and passes its main input straight through while keeping every cord, setting, range and mode.
+Press it again to compare the effect in place. Nodes such as sources that create a signal
+rather than transform one have no input to pass through, so they do not show the switch.
+
 **Unwired numbers sit on the node itself.** A `posterize` has a *steps* control on its face;
 turn it and the picture changes. You only need a cord when the number should come from
 somewhere else — a meter, the beat, one number you want in two places at once. Wire one in
@@ -579,11 +591,10 @@ driving it.
 The **value** node in *numbers* is for that last case: one number, on as many inlets as you
 wire it to, so turning it moves all of them together.
 
-**Out is the one node you do not add and cannot delete.** Every flow arrives with exactly
-one; move it wherever you like, but it is what leaves and a flow without one is not a flow.
-Until something reaches it, the canvas says so underneath — a flow with nothing wired to
-out draws nothing, and that line is there so you can tell that apart from a flow that is
-simply dark.
+**Out is what leaves for the wall.** Every new flow arrives with one, and the node browser
+offers it if you delete it and change your mind. A flow without one can still be a provider
+that hands signals out through `give`; otherwise it draws nothing. Until something reaches
+out, the canvas says so underneath, so an unfinished graph does not look like a broken one.
 
 **Changing a node's mode changes its numbers**, so any cord with nowhere to go is cut, and
 so is any number you had set on one the new mode does not have. A `ripple` has *waves*,
@@ -606,6 +617,9 @@ nested flow is read there, exactly as a picture would be, so you can fold, zoom 
 something you already built without opening it.
 
 Every node face shows what *that node* made, so you can read the canvas along the chain.
+Turning a parameter or a modulation range updates that picture without replacing its shader;
+the preview keeps the same uniform-bank layout as the wall, so an edit cannot leave one side
+uploading a different shape from the one the shader expects.
 
 `lens` and `polar` make two things each. Their outlet names are buttons as well as cord
 labels; the amber one is what the little picture shows, and clicking the other changes both
