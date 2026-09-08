@@ -819,3 +819,8 @@ In the waveform source menu, **Full track (original)** displays the original mix
 **Move active stems together is on by default** for newly loaded decks. Launching an individual stem cell unlocks the waveform menu option to move only the focused stem. A whole-track Hot Cue restores grouped movement and locks the option again. Grouped moves preserve relative offsets and leave stopped stems stopped.
 
 The launcher separates **Hot cue** from the individual stem cells. Hot cues jump the whole track and play through; stem cells loop independently. Once a leader is playing, the header tempo is editable. Adjusting a native-speed leader enables pitch-preserving Sync and changes its tempo; synced followers follow it.
+
+New decks show **Full track (original)** by default, with a neutral source selector. Choose a stem in that menu when you want its waveform. **Fit** still controls whether the entire duration is visible.
+
+Empty-deck drop guidance appears in the header and waveform label. The area above
+the loop controls is reserved for loading, operational messages and errors.
