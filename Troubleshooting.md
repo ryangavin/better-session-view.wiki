@@ -184,6 +184,37 @@ linear scan, so the projection is honest.
 If it's the grid rather than the walk, try the **Narrow** column width — fewer visible
 columns is less to render.
 
+## My interface has many outputs but only 1/2 is offered
+
+Settings shows one stereo pair, and Cue output is stuck on **None**, even though the
+interface has eight or sixteen outputs.
+
+This is macOS and the browser engine underneath the app, not the interface. Since
+mid-2026 the engine asks macOS for the device's *preferred channel layout* rather than
+its real channel count. Most interfaces publish a stereo layout — perfectly sensible for
+a pair of monitors, useless for a mixer whose outputs are separate destinations — and the
+engine takes it at its word.
+
+**The fix is an Aggregate Device**, which does not publish a layout, so the real channel
+count is used:
+
+1. Open **Audio MIDI Setup** (Applications → Utilities).
+2. Press **+** at the bottom left and choose **Create Aggregate Device**.
+3. Tick your interface in the list. Nothing else.
+4. Give it a name you will recognise, such as *Model 16 (all outputs)*.
+5. In mix[flow], open **Settings → Audio**, choose that aggregate as the **Output
+   interface**, and press **Apply & restart audio**.
+
+Mix output and Cue output should now offer every pair the interface has. Set the mix to
+the pair feeding the room and the cue to the pair feeding your headphones — they cannot
+be the same pair.
+
+The aggregate changes nothing about the interface itself, and other apps are unaffected.
+
+Configuring a multichannel layout in **Configure Speakers** also works, but it describes
+your outputs as a surround speaker array, which is wrong for a mixer and caps out at
+eight channels.
+
 ## Getting help
 
 Bug reports go to
