@@ -25,6 +25,11 @@ you can also drag audio files anywhere onto the mix[flow] window. The dashed tar
 you when the drop will be accepted. Either way, mix[flow] copies the files into the
 library; moving or deleting the originals later does not break it.
 
+FLAC is supported, including uppercase `.FLAC` filenames, along with WAV, AIFF, MP3,
+M4A, AAC, Ogg, Opus and WebM. Drop the actual audio files: dropping an album folder does
+not import its contents. If you drop a folder, the message asks you to open it and drop
+the files inside. Other audio files in the same drop still import.
+
 For a YouTube video, drag its link from your browser onto the library or anywhere in
 the mix[flow] window. mix[flow] uses its own pinned copy of yt-dlp to fetch the best available
 audio-only stream, then imports that file exactly like a local one. You do not need to
