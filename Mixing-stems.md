@@ -829,3 +829,5 @@ The Hot Cue column is separated from stem cells by a padded vertical divider.
 
 The master strip shows separate **L** and **R** output meters instead of an additional
 level fader. Use master Trim for overall level adjustment.
+
+Trim and the EQ knobs use one uninterrupted stack with no divider between them.
