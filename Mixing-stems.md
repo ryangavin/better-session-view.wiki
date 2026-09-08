@@ -831,3 +831,13 @@ The master strip shows separate **L** and **R** output meters instead of an addi
 level fader. Use master Trim for overall level adjustment.
 
 Trim and the EQ knobs use one uninterrupted stack with no divider between them.
+
+The first stem label and Trim label align across the channel controls.
+
+Play, Cue and Sync are larger squares matching the full height of the paired
+beat-jump arrows. The channel columns share a top alignment.
+
+Channel and routing sections retain balanced spacing above and below their controls.
+
+The deck routing buttons sit between dedicated separator elements, outside the
+row’s equal top and bottom padding. The separators are not borders on the controls.
