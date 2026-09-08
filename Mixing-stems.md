@@ -815,3 +815,7 @@ share a joined button group on the right.
 Native-speed loops smooth their wrap with a short crossfade while retaining the loop length. The blend uses up to 4 ms of neighboring audio on each side of the boundary; it does not move your loop markers.
 
 In the waveform source menu, **Full track (original)** displays the original mix even while stems are playing. It does not switch the audio to Full mode. Positioning and Play/Cue still follow the focused stem named in the menu. Choose a stem to return to its waveform; **Fit** independently shows the entire duration. Secondary stem markers appear only when their positions differ and are visible, with separate labels.
+
+**Move active stems together is on by default** for newly loaded decks. Launching an individual stem cell unlocks the waveform menu option to move only the focused stem. A whole-track Hot Cue restores grouped movement and locks the option again. Grouped moves preserve relative offsets and leave stopped stems stopped.
+
+The launcher separates **Hot cue** from the individual stem cells. Hot cues jump the whole track and play through; stem cells loop independently. Once a leader is playing, the header tempo is editable. Adjusting a native-speed leader enables pitch-preserving Sync and changes its tempo; synced followers follow it.
