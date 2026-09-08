@@ -664,8 +664,12 @@ To bring a second track into an ongoing mix:
 5. Use Fit to inspect the whole source, or scrub while playing to reposition it. When
    the leader stops, the next playing deck takes over timing.
 
-The header centers playback, tempo and position across the window in both Prep and Play. The logo and
-Link controls sit on the left; **Settings** sits on the right.
+The header keeps its controls centered in separate outlined groups with small gaps:
+**Transport** contains play/stop, tempo and position (plus the track loop in Prep);
+**Timing** contains launch timing, marker quantization and quick-loop length in Play;
+**Audio** contains Link Audio, Local audio and Link status (plus Link pins when linked in Prep).
+All remain in the header with their existing shortcuts and availability. The logo and
+Prep/Play selector sit on the left; **Settings** sits on the right.
 
 - Each deck has **Play/Pause**, **Cue** and **Sync** at the bottom. Play resumes from the
   current position. Cue during playback returns to the stored cue and pauses. While
