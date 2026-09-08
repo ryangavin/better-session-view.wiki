@@ -662,7 +662,7 @@ Link controls sit on the left; **Settings** sits on the right.
 - **Full** switches between the original track and separated stems at the current
   source group. It pauses playback and preserves each group’s independent positions,
   loops and Cue checkpoints; the original starts from focus only on its first use.
-- Stem volumes and channel/master faders default to **100% = unity gain**. Zero is
+- Stem volumes and channel faders default to **100% = unity gain**. Zero is
   silence. Use **Trim** for boost. EQ rests at 0 dB; Filter is neutral at center,
   low-pass to the left and high-pass to the right.
 - Crossfader assignments **A / Thru / B** choose left side, bypass, or right side.
@@ -824,3 +824,8 @@ New decks show **Full track (original)** by default, with a neutral source selec
 
 Empty-deck drop guidance appears in the header and waveform label. The area above
 the loop controls is reserved for loading, operational messages and errors.
+
+The Hot Cue column is separated from stem cells by a padded vertical divider.
+
+The master strip shows separate **L** and **R** output meters instead of an additional
+level fader. Use master Trim for overall level adjustment.
