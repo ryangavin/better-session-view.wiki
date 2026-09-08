@@ -627,8 +627,10 @@ Deck variation controls the paired colors in Play; it does not change the stem l
 
 ## Prep and Play
 
-Click **mix[flow]** or press **Tab** to switch between the single-song editor (Prep)
-and the four-deck mixer (Play). The library sidebar stays in place. Switching pauses the
+Use the **Prep / Play** buttons immediately to the right of the **mix[flow]** logo:
+**Prep** opens stem separation and the single-song editor; **Play** opens the four-deck
+DJ mixer. The app starts in **Play**, with its button selected. The selected button is highlighted. The logo no longer switches views or
+changes highlight. Press **Tab** to switch views from the keyboard. The library sidebar stays in place. Switching pauses the
 outgoing view locally and releases its Link connection; it never automatically starts
 the incoming view. Returning retains loaded decks and settings until the window reloads
 or the library folder changes. Tab in editable controls/dialogs keeps normal navigation.
