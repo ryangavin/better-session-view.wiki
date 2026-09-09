@@ -707,6 +707,10 @@ The header keeps its controls centered in separate outlined groups with small ga
 All remain in the header with their existing shortcuts and availability. The logo and
 Prep/Play selector sit on the left; **Settings** sits on the right.
 
+Buttons, header groups and album artwork share the same small corner rounding.
+Joined button groups keep square internal edges and one rounded outer outline;
+header buttons use the same surfaces and active styling as other controls.
+
 Play/Pause and Cue retain their colored labels while inactive. When Play is running
 or Cue is held, their filled buttons use contrasting labels so the icon and CUE remain
 readable.
