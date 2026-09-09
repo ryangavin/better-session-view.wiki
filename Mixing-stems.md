@@ -707,6 +707,10 @@ The header keeps its controls centered in separate outlined groups with small ga
 All remain in the header with their existing shortcuts and availability. The logo and
 Prep/Play selector sit on the left; **Settings** sits on the right.
 
+Play/Pause and Cue retain their colored labels while inactive. When Play is running
+or Cue is held, their filled buttons use contrasting labels so the icon and CUE remain
+readable.
+
 - Each deck has **Play/Pause**, **Cue** and **Sync** at the bottom. Play resumes from the
   current position. Cue during playback returns to the stored cue and pauses. While
   paused elsewhere, Cue sets that position; at the cue point, hold to audition, release
