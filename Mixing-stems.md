@@ -4,6 +4,9 @@ In mix[flow], a separated song opens as a stack of lanes — one per stem — ov
 timeline. This page is about that stack: which lanes you get, and how to look closer at
 them.
 
+For continuous bass pitch, synchronized MIDI audition and the Ableton virtual MIDI port,
+see [[Bass pitch analysis|Bass-pitch-analysis]].
+
 ## The strip along the bottom tells you what things are
 
 Along the bottom of the window, level with the library's own footer, there is a thin
