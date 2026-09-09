@@ -50,13 +50,17 @@ video link are ignored; only its video id is handed to the downloader.
 The library starts in **Artist** order. Collaborations group under their first-billed
 artist when other credits in the library corroborate that name; explicit featuring
 credits can group without that evidence. Full credits remain intact, with collaborators
-beside the title and the complete credit available on hover. Searching a collaborator
-finds the track even when it sits under someone else's heading. Ambiguous band names
+on a separate **With** line below the title and the complete credit available on hover.
+Searching a collaborator finds the track even when it sits under someone else's heading. Ambiguous band names
 are treated conservatively, so some combined credits keep their own heading.
 
 An album gets a heading when at least two of its tracks are in the library. Tracks
 without an album, and single tracks from other albums, appear directly under the artist.
-Album contents sort by title, not album track number. Artist and album headings stay
+Album contents sort by title, not album track number. Headings explicitly say **Artist**
+or **Album** and show a track count; albums have artwork and an inset border joining
+their tracks. Track titles have their own line, followed by collaborators when present
+and preparation status: **Stems** or **Original audio**, plus the grid reading with
+**BPM** for a measured tempo. Artist and album headings stay
 above their own tracks while scrolling. Click a heading to collapse it; Option-click
 collapses all visible headings, and Option-click a collapsed heading opens them all.
 
