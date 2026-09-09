@@ -50,17 +50,20 @@ video link are ignored; only its video id is handed to the downloader.
 The library starts in **Artist** order. Collaborations group under their first-billed
 artist when other credits in the library corroborate that name; explicit featuring
 credits can group without that evidence. Full credits remain intact, with collaborators
-on a separate **With** line below the title and the complete credit available on hover.
+available on hover and in the bottom hint strip. Widening the rail shows collaborator
+suffixes beside titles when there is room.
 Searching a collaborator finds the track even when it sits under someone else's heading. Ambiguous band names
 are treated conservatively, so some combined credits keep their own heading.
 
 An album gets a heading when at least two of its tracks are in the library. Tracks
 without an album, and single tracks from other albums, appear directly under the artist.
-Album contents sort by title, not album track number. Headings explicitly say **Artist**
-or **Album** and show a track count; albums have artwork and an inset border joining
-their tracks. Track titles have their own line, followed by collaborators when present
-and preparation status: **Stems** or **Original audio**, plus the grid reading with
-**BPM** for a measured tempo. Artist and album headings stay
+Album contents sort by title, not album track number. Compact headings say **Artist**
+or **Album** and show a track count; artists have a stronger background and albums
+have a small cover and indentation. Tracks use single-line rows beneath a shared
+**Track / Stems / BPM** header. **Stems** shows the available count (hover to read their
+names); a dash means no separated stems. **BPM** shows a tempo or range, **no fit**,
+**no grid**, or a dash when no reading is available. Narrowing the rail hides the stems
+column to keep titles and tempo readable. Artist and album headings stay
 above their own tracks while scrolling. Click a heading to collapse it; Option-click
 collapses all visible headings, and Option-click a collapsed heading opens them all.
 
@@ -111,10 +114,9 @@ own lane, separate the song again with a six-source model — the **↻** button
 The band also names the model the song was separated with, so what you are looking at is
 always answered on the same screen as the question.
 
-**The library rail still shows all six.** The badge strip beside each track is a fixed six
-cells with the missing ones dimmed, because there the question is which of your tracks
-have a guitar stem — and a gap in a fixed strip is a shape you can scan a hundred rows
-for.
+**The library summarizes preparation in its Stems column.** The count tells you how
+many separated stems are available; hover it to read their names. A dash means the
+original audio has not been separated.
 
 The lanes share the height of the window between them, so four stems fill the same space
 six would. Opening a track lays the lanes out straight away and each waveform appears as
