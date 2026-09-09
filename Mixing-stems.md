@@ -45,6 +45,34 @@ A dropped link imports one video, not a playlist, and refuses live streams. Use 
 you have permission to download. Playlist, radio, timestamp and tracking parameters on a
 video link are ignored; only its video id is handed to the downloader.
 
+## Browsing the library
+
+The library starts in **Artist** order. Collaborations group under their first-billed
+artist when other credits in the library corroborate that name; explicit featuring
+credits can group without that evidence. Full credits remain intact, with collaborators
+beside the title and the complete credit available on hover. Searching a collaborator
+finds the track even when it sits under someone else's heading. Ambiguous band names
+are treated conservatively, so some combined credits keep their own heading.
+
+An album gets a heading when at least two of its tracks are in the library. Tracks
+without an album, and single tracks from other albums, appear directly under the artist.
+Album contents sort by title, not album track number. Artist and album headings stay
+above their own tracks while scrolling. Click a heading to collapse it; Option-click
+collapses all visible headings, and Option-click a collapsed heading opens them all.
+
+Use **Added** for newest imports first or **Title** for an alphabetical list with full
+artist lines and individual covers. The order and collapsed headings survive a reload.
+
+The filter searches title, full artist credit and album. Every word must match somewhere,
+in any order: `skrillex rumble` finds Rumble, and `flowdan quest` finds matching
+collaborations on Quest For Fire. Album headings remain even for a single search result,
+and counts show matches. Results stay expanded during search; clear with **×** or
+**Escape** to restore your collapsed headings.
+
+Drag a track from any order or search result onto a Play deck's strip or waveform to
+load it. Loading does not start playback. Grouping only changes how the library is
+shown; it does not rewrite your music files or their stored credits.
+
 ## The first separation sets itself up
 
 mix[flow] separates and transcribes on your own machine, through a Python engine the app
