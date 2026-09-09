@@ -59,7 +59,9 @@ An album gets a heading when at least two of its tracks are in the library. Trac
 without an album, and single tracks from other albums, appear directly under the artist.
 Album contents sort by title, not album track number. Compact headings say **Artist**
 or **Album** and show a track count; artists have a stronger background and albums
-have a small cover and indentation. Tracks use single-line rows beneath a shared
+have a small cover, bold title and bordered header. A guide connects each album to
+its indented songs, with song titles aligned beneath the album name. Tracks use
+single-line rows beneath a shared
 **Track / Stems / BPM** header. **Stems** shows the available count (hover to read their
 names); a dash means no separated stems. **BPM** shows a tempo or range, **no fit**,
 **no grid**, or a dash when no reading is available. Narrowing the rail hides the stems
