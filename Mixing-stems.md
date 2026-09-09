@@ -758,8 +758,9 @@ tails; Clear tails explicitly cuts them while the group is off. The group **FX**
 sits at the bottom beside **Phones**. Click to bypass/enable; right-click, Shift-click
 or Shift+F10 on FX opens tail controls.
 
-The compact row below each launcher keeps In, Out, Exit/Reloop, halve/double,
-move back/ahead, quick loop and settings equally sized inside every deck. Quick loop
+At narrow widths, the loop controls below each launcher use two rows: In, Out and
+Exit/Reloop above the paired halve/double, move back/ahead and quick-loop/settings
+controls. Wider layouts keep one row. All buttons keep their normal height. Quick loop
 and its **···** settings button are joined, with separate actions and keyboard focus.
 Play, Cue and Sync below are square buttons; stacked beat jumps sit beside them. The master has a matching separator between FX/Phones and the crossfader.
 The loop **···** button opens loop target and Slip settings.
