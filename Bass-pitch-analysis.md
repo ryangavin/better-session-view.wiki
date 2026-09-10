@@ -54,7 +54,7 @@ region to select it for listening.
 
 Key labels are suggestions. Relative major and minor may remain paired; sparse or unclear
 material remains **Unknown**. A different label in the next window does not by itself
-prove a modulation. The lab alone does not save a library key; use the explicit library action below.
+prove a modulation. The lab alone does not save a library key; use the debug backfill below.
 
 For independent checking, **Import reference JSON** accepts time/frequency annotations
 with the exact bass file's SHA-256, a `kind` (`human`, `synthetic`, or `resynthesized`) and
@@ -69,26 +69,18 @@ workbench makes that checking possible; its graphs alone do not prove accuracy.
 
 Return to [[Mixing stems|Mixing-stems]].
 
-## Save a key in the library
+## Library keys
 
-Select a separated song and press **Analyze key** beneath the Artist, Album and Key
-filter lists. This uses the bass pitch map; a saved map is reused, and a missing map
-requires an explicit bass-analysis pass. **Reanalyze key** checks the current evidence
-again. Browsing never starts analysis. Separate a bass stem first if none exists.
+The library shows saved key summaries alongside each song and provides a Key filter
+next to Artist and Album. A single estimated key is preferred; uncertain songs show at
+most two candidates, and insufficient evidence stays **Unknown**. A song with two
+candidates appears under either key. Detailed evidence and analysis controls are kept
+out of the library. Existing manual key metadata takes precedence and is never overwritten.
 
-The song row shows its saved summary. **Key evidence and regions** shows coverage,
-qualitative confidence, alternative scale matches and timed regions. A single bass-root
-guess is marked as an estimate; relative major/minor can remain paired. Sparse evidence
-stays **Unknown**, and differing supported regions appear as **Multiple / possible
-changes**. A scale match or strong bass root is not proof of a song's key. Existing
-manual key metadata takes precedence and is never overwritten by reanalysis.
-
-Choose Artist, then Album, then Key to narrow songs; text search works with those filters.
-Ambiguous songs appear under each suggested key and **Ambiguous**. Songs with possible
-changes appear under their regional candidates and **Multiple / possible changes**.
-Unanalyzed and insufficient results remain available under **Unknown**. **Reset filters**
-clears all selections. New separation invalidates the automatic result, so analyze again
-after replacing stems.
+Use the debug backfill below to prepare existing songs. Saved pitch maps are reused.
+New separation invalidates automatic key results. Text search works with all three
+filters, and **Reset filters** clears them. These bass-based estimates are not verified
+musical keys; diagnostic alternatives and possible changes remain saved for investigation.
 
 ### Debug backfill for an existing library
 
