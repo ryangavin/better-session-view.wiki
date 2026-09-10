@@ -115,3 +115,11 @@ a warning rather than crashing.
 
 Live usually reloads the device on its own. If behaviour looks stale, delete it from the
 track and drag it back on.
+
+## Building from source
+
+The apps use the shared [Desktop](https://github.com/openflowfm/desktop) package
+from a pinned Git commit. Run `npm ci` in the app repository with Node 26 or newer;
+npm installs and builds that dependency automatically. There is no separate Desktop
+folder to copy into the app repository and no npm registry release to wait for.
+Packaged apps include the shared code and continue to run without fetching it.
