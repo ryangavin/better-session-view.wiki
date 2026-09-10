@@ -87,6 +87,14 @@ fields do not reset it. Windows on the same origin share the latest saved arrang
 the desktop app and dev browser keep separate preferences. Artwork always stays beside Song. Clicking a heading still sorts that field. For keyboard
 reordering, focus a heading and press **Alt+Left/Right**. Analysis and Stems are display
 columns that can move but do not sort.
+Drag the **right edge of a column heading** to adjust its width. The pointer changes to
+a resize cursor at the edge; dragging the heading text still reorders it. Widths stay
+with their columns when moved and survive reloads and app reopening. Minimum widths
+keep headings, artwork and analysis controls usable. To resize with the keyboard, focus
+the edge handle and press **Left/Right** (8 pixels per step). **Double-click the edge** or
+press **Home** on its handle to restore that column’s default width. The hover hint
+reminds you of these controls. New columns get default widths without changing yours.
+
 The table scrolls horizontally when the sidebar is too narrow for all seven columns.
 The library's existing right-edge handle still changes its width. Long titles and credits show their full text on hover.
 
