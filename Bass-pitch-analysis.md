@@ -71,8 +71,10 @@ Return to [[Mixing stems|Mixing-stems]].
 
 ## Library keys
 
-The library shows saved key summaries alongside each song and provides a Key filter
-next to Artist and Album. A single estimated key is preferred; uncertain songs show at
+The library shows saved key summaries in a dedicated **Key** column and provides a Key filter
+next to Artist and Album. Click the Key heading to sort; Unknown stays last in either
+direction. Drag the heading or use Alt+Left/Right to reorder it. Existing layouts gain
+Key after BPM without moving the other columns. A single estimated key is preferred; uncertain songs show at
 most two candidates, and insufficient evidence stays **Unknown**. A song with two
 candidates appears under either key. Detailed evidence and analysis controls are kept
 out of the library. Existing manual key metadata takes precedence and is never overwritten.
