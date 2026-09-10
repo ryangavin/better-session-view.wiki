@@ -69,8 +69,8 @@ The lists use full stored credits, including collaborations. **Unknown artist** 
 
 **All artists** clears the artist, album and key choices; **All albums** keeps the artist and clears only
 the album. Text search works within these choices. The lists stay available while typing,
-even if nothing matches. **Reset filters**, beside the text filter, Recent and Import
-in the top row, clears all list choices and text search. Keyboard arrows and
+even if nothing matches. **↻ Reset filters**, the arrow button immediately after the text filter and before
+Recent and Import in the top row, clears all list choices and text search. Keyboard arrows and
 type-to-select work in each list. List choices reset when changing libraries or reloading.
 
 Click a column name to sort it alphabetically; click again to reverse the order. An arrow
@@ -736,6 +736,22 @@ sections or its beat grid in Prep. Unseparated tracks start in **Full** mode. Si
 tracks include guitar and piano; unavailable stems stay disabled.
 
 ### Playing and mixing
+
+**Full** switches between the original recording and separated stems. It is disabled
+on empty decks and when no usable stems were loaded. Original-only tracks still play
+normally; a stale library listing cannot switch them into an empty stem group.
+
+The header’s **1× (Normal speed)** button returns global playback BPM to the current
+leader track’s original analyzed BPM, including saved beat-grid corrections. Playback
+continues without returning to the start. The button is disabled without a playing
+leader with known BPM, or while Link owns the tempo.
+
+Without Link, the transport stops advancing when the last deck pauses, stops, or reaches
+the end. A playing deck at zero volume still counts, and held Cue auditions keep the
+clock running until release. Starting a deck again resumes it; finished sources restart
+at their first beat. With Link enabled, stopping the decks leaves the shared transport
+running. The explicit top Pause and Stop controls keep their usual behavior.
+
 
 To bring a second track into an ongoing mix:
 
