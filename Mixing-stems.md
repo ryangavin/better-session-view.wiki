@@ -814,15 +814,16 @@ interface rather than a second device.
 
 ### Effects and loops
 
-Each FX slot has a **High pass** button below its two knobs. Turn it on to remove low
-frequencies from the signal entering that effect: 200Hz cutoff, 12dB per octave. The dry
-bass stays unchanged, and existing tails keep ringing as before. **Tone** still darkens
-the wet sound; High pass prevents new bass from feeding it. The switch fades smoothly
-between filtered and unfiltered input and works with Delay, Echo, Reverb, Chorus and Flanger.
-Both slots start with High pass off. Each slot remembers its choice across effect changes
-and app reopening; turning it on in A does not change B.
+Each FX slot has an **HP** knob beside its other two knobs, at the same size as the
+send knobs below. It sets the high-pass cutoff for the signal entering that effect:
+**Off**, then **20Hz–2kHz** in small logarithmic steps, at 12dB per octave. The readout
+shows the frequency. Double-click resets to Off; keyboard arrows adjust one step.
+Dry bass and existing tails stay unchanged; **Tone** still darkens the wet sound.
+Cutoff changes and transitions to/from Off are smoothed to avoid abrupt jumps.
+Each slot remembers its frequency across effect changes and app reopening. Existing
+High pass On settings become 200Hz; Off stays bypassed. Adjusting A does not change B.
 
-FX A and B are shared wet returns. Each selector and its two knobs form a lightly shaded
+FX A and B are shared wet returns. Each selector and its three knobs form a lightly shaded
 group: Delay/Echo use Feedback and Tone; Reverb uses Decay and Tone; Chorus uses Rate
 and Depth; Flanger uses Rate and Feedback. The channel FX A/B knobs send post-fader
 sound to those returns. The master sends use the dry combined deck signal. Delay is one
