@@ -89,3 +89,15 @@ changes appear under their regional candidates and **Multiple / possible changes
 Unanalyzed and insufficient results remain available under **Unknown**. **Reset filters**
 clears all selections. New separation invalidates the automatic result, so analyze again
 after replacing stems.
+
+### Debug backfill for an existing library
+
+During development, run `node tools/mix-key-backfill.ts` while `npm run dev:mix` is
+open to preview missing bass/key analyses. Add `--run` to process the list, one song
+at a time. Saved results—including Unknown—are skipped; `--reanalyze` includes them.
+Completed results stay saved, so running it again resumes missing work. Errors are
+reported per song. Ctrl+C stops after the current song finishes.
+
+This temporary backfill uses existing bass stems; songs without them are skipped.
+It does not separate tracks, generate waveform/beat analysis, or change import behavior.
+There is no new bulk button in the library.
