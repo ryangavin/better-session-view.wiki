@@ -90,6 +90,13 @@ Drag a track from any order or search result onto a Play deck's strip or wavefor
 load it. Loading does not start playback. Grouping only changes how the library is
 shown; it does not rewrite your music files or their stored credits.
 
+## Library waveforms after deck loading
+
+After first-time deck analysis saves an original waveform, its library preview updates
+automatically. Rows outside the visible area update when scrolled into view. Browsing
+only reads saved data; it does not start analysis. Pending or failed cache reads keep a
+dash rather than displaying an invented waveform, with the state available on hover.
+
 ## The first separation sets itself up
 
 mix[flow] separates and transcribes on your own machine, through a Python engine the app
