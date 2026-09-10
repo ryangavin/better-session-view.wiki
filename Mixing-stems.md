@@ -603,7 +603,8 @@ may repeat stems to measure drawing cost; these rows explicitly say **(copy)**.
 ## Four-deck play-view study
 
 A silent, interactive preview of a future play view lives in **widget bench → Play →
-Four-deck mixer**. Start `npm run dev:widgets` and open [the widget bench](http://localhost:5273).
+Four-deck mixer**. In the separate [Widgets repository](https://github.com/openflowfm/widgets), run
+`npm ci` then `npm run dev` and open [the widget bench](http://localhost:5273).
 It uses fictional tracks and waveforms and is not yet a view in mix[flow].
 
 Four waveforms span the width above decks A, B, Master, C and D. They share a 32-bar
