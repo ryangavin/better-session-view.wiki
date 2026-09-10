@@ -69,7 +69,8 @@ The lists use full stored credits, including collaborations. **Unknown artist** 
 
 **All artists** clears the artist, album and key choices; **All albums** keeps the artist and clears only
 the album. Text search works within these choices. The lists stay available while typing,
-even if nothing matches. **Reset filters** clears all list choices and text search. Keyboard arrows and
+even if nothing matches. **Reset filters**, beside the text filter, Recent and Import
+in the top row, clears all list choices and text search. Keyboard arrows and
 type-to-select work in each list. List choices reset when changing libraries or reloading.
 
 Click a column name to sort it alphabetically; click again to reverse the order. An arrow
@@ -87,7 +88,9 @@ fields do not reset it. Windows on the same origin share the latest saved arrang
 the desktop app and dev browser keep separate preferences. Artwork always stays beside Song. Clicking a heading still sorts that field. For keyboard
 reordering, focus a heading and press **Alt+Left/Right**. Analysis and Stems are display
 columns that can move but do not sort.
-Drag the **right edge of a column heading** to adjust its width. The pointer changes to
+Drag the **right edge of an Artist, Album, Song, BPM or Key heading** to adjust its width.
+**Stems** and **Analysis** keep fixed widths, with no resize handles; you can still
+reorder them. Previously saved widths for those two columns are ignored. The pointer changes to
 a resize cursor at the edge; dragging the heading text still reorders it. Widths stay
 with their columns when moved and survive reloads and app reopening. Minimum widths
 keep headings, artwork and analysis controls usable. To resize with the keyboard, focus
