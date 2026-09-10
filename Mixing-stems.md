@@ -122,7 +122,7 @@ failed cache reads keep the dash, with their state available on hover.
 
 **Stems** has its own column beside Analysis. Four available stems make a tiny 2×2 square
 of colored tiles; six make a 3×2 grid. Partial sets show only the stems actually present,
-and no stems shows a dash. Hover for source names. The waveform and tiles stay in separate
+and no stems shows one neutral gray tile, with “No separated stems” on hover. Hover for source names. The waveform and tiles stay in separate
 cells, so each belongs clearly to its song. Drag the Stems heading to move it just like any other field.
 
 Hover a song to read its available stems and beat-grid status. These details also appear
@@ -957,7 +957,7 @@ with Tab and Enter/Space. The header uses compact icons with tooltips: the magne
 Snap, the grid opens **Edit beat grid**, horizontal stretch arrows toggle **Warp**, the
 arrow leaving a tray opens **Export**, and the gear opens **Settings**. Controls share
 one height and even spacing above and below. Track names, tempos and positions stay readable
-as text; playback remains centered across the window in both Prep and Play. Debug and Settings
+as text. In Play, transport, timing and audio groups spread evenly through the center space between branding and settings. Joined controls stay together; narrow center regions can scroll. Debug and Settings
 share a joined button group on the right.
 
 Native-speed loops smooth their wrap with a short crossfade while retaining the loop length. The blend uses up to 4 ms of neighboring audio on each side of the boundary; it does not move your loop markers.
@@ -966,7 +966,7 @@ In the waveform source menu, **Full track (original)** displays the original mix
 
 **Move active stems together is on by default** for newly loaded decks. Launching an individual stem cell unlocks the waveform menu option to move only the focused stem. A whole-track Hot Cue restores grouped movement and locks the option again. Grouped moves preserve relative offsets and leave stopped stems stopped.
 
-The launcher separates **Hot cue** from the individual stem cells. Hot cues jump the whole track and play through; stem cells loop independently. Once a leader is playing, the header tempo is editable. Adjusting a native-speed leader enables pitch-preserving Sync and changes its tempo; synced followers follow it.
+The launcher separates **Hot cue** from the individual stem cells. Hot cues jump the whole track and play through; stem cells loop independently. The top playback tempo always shows a value: 120 BPM initially, then the last engine tempo after pause, stop, natural end or unloading. Link supplies this value even while stopped or without peers. Loading a track does not retime it; starting a native leader establishes that track’s mapped tempo. Once a leader is playing, the header tempo is editable. Adjusting a native-speed leader enables pitch-preserving Sync and changes its tempo; synced followers follow it.
 
 New decks show **Full track (original)** by default, with a neutral source selector. Choose a stem in that menu when you want its waveform. **Fit** still controls whether the entire duration is visible.
 
@@ -1024,8 +1024,9 @@ Mixer separators are dedicated elements in both orientations. Each owns a one-pi
 stroke and six pixels of non-shrinking margin on either side, governed by one shared
 spacing token. Section wrappers keep that clearance outside the controls; the Hot
 Cue grid reserves the corresponding gutter. Compact mode changes that shared margin to five pixels; it never collapses.
-Each Play deck keeps at least 260px of width so its routing, knobs and transport
-controls stay inside its column. When the mixer cannot fit beside the library, scroll
+Each Play deck keeps at least 260px of width and grows to fit its controls when needed.
+The fader ranges from 88px down to 66px (75%), while L/R meters retain their width.
+The gaps between fader and meters match the adjacent separators’ side clearance. When the mixer cannot fit beside the library, scroll
 it horizontally to reach the remaining decks; the library stays visible.
 
 Compact Play layouts stagger both the stem and Trim/EQ controls into two columns,
@@ -1035,3 +1036,14 @@ and waveform icon. Effects controls also retain their normal size and readouts.
 
 The FX/filter row takes its height from its knobs; it has no fixed-height track
 or additional vertical padding beyond the shared separators.
+
+
+Display text cannot be selected accidentally while clicking or dragging around the
+app. Search, numeric text editors and other editable fields still allow normal text
+selection. Knobs show the standard rounded control focus frame for keyboard use,
+without an oval or a persistent ring after pointer selection.
+
+Library Reset, Recent and Import use the same shared control faces and height as the
+header. Disabled actions remain visible with a single dimming treatment. Table headings
+have a slightly lighter background and clearer text. Empty decks and tracks without a
+known BPM omit their deck BPM label; the top playback tempo remains visible.
