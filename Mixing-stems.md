@@ -50,6 +50,11 @@ video link are ignored; only its video id is handed to the downloader.
 
 ## Browsing the library
 
+Drag the library’s right edge, or focus the handle and use the arrow keys, to widen it.
+It can expand beyond 560px while leaving one deck’s width visible. The DJ controls keep
+their usable size; scroll horizontally within the DJ area to reach the other decks.
+Your chosen library width is remembered and temporarily fitted to the available space.
+
 The library starts in **Artist** order. Collaborations group under their first-billed
 artist when other credits in the library corroborate that name; explicit featuring
 credits can group without that evidence. Full credits remain intact, with collaborators
