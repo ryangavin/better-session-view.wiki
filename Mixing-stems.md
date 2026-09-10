@@ -55,47 +55,69 @@ It can expand beyond 560px while leaving one deck’s width visible. The DJ cont
 their usable size; scroll horizontally within the DJ area to reach the other decks.
 Your chosen library width is remembered and temporarily fitted to the available space.
 
-The library starts in **Artist** order. Collaborations group under their first-billed
-artist when other credits in the library corroborate that name; explicit featuring
-credits can group without that evidence. Full credits remain intact, with collaborators
-available on hover and in the bottom hint strip. Widening the rail shows collaborator
-suffixes beside titles when there is room.
-Searching a collaborator finds the track even when it sits under someone else's heading. Ambiguous band names
-are treated conservatively, so some combined credits keep their own heading.
+The library shows **one song per row**, with a small cover beside every song title and
+separate **Artist**, **Album**, **Song**, **BPM**, **Key**, **Analysis**, and **Stems** columns. Artwork repeats
+when songs share an album. Missing artist or album information appears as a dash.
+Subtle alternating shading runs across each whole row to help you follow a song across
+columns. It follows the displayed order when sorting or filtering; hover and selection
+remain distinct.
 
-An album gets a heading when at least two of its tracks are in the library. Tracks
-without an album, and single tracks from other albums, appear directly under the artist.
-Album contents sort by title, not album track number. Compact headings say **Artist**
-or **Album** and show a track count; artists have a stronger background and albums
-have a small cover, bold title and bordered header. A guide connects each album to
-its indented songs, with song titles aligned beneath the album name. Tracks use
-single-line rows beneath a shared
-**Track / Stems / BPM** header. **Stems** shows the available count (hover to read their
-names); a dash means no separated stems. **BPM** shows a tempo or range, **no fit**,
-**no grid**, or a dash when no reading is available. Narrowing the rail hides the stems
-column to keep titles and tempo readable. Artist and album headings stay
-above their own tracks while scrolling. Click a heading to collapse it; Option-click
-collapses all visible headings, and Option-click a collapsed heading opens them all.
+Use the **Artists**, **Albums**, and **Keys** lists below the text filter for quick browsing.
+Choose an artist to narrow albums and songs; choose an album and key to narrow the songs further.
+The lists use full stored credits, including collaborations. **Unknown artist** and
+**No album** let you find songs with missing metadata. Each list scrolls independently.
 
-Use **Added** for newest imports first or **Title** for an alphabetical list with full
-artist lines and individual covers. The order and collapsed headings survive a reload.
+**All artists** clears the artist, album and key choices; **All albums** keeps the artist and clears only
+the album. Text search works within these choices. The lists stay available while typing,
+even if nothing matches. **Reset filters** clears all list choices and text search. Keyboard arrows and
+type-to-select work in each list. List choices reset when changing libraries or reloading.
 
-The filter searches title, full artist credit and album. Every word must match somewhere,
+Click a column name to sort it alphabetically; click again to reverse the order. An arrow
+shows the current direction. **Artist** is the default: matching artist credits sort by
+Album, then Song. Album order breaks ties by Artist, then Song. Full artist credits stay
+intact, including collaborators. Missing information stays at the bottom.
+
+**Recent** above the table puts the newest imports first; click again for oldest first.
+The chosen sort column and direction survive a reload.
+
+Drag a column heading onto another heading to rearrange the fields. Thin separators
+between headings make their boundaries clear. Each move saves immediately and survives
+reloads and app reopen. New columns keep your existing order; duplicate or obsolete
+fields do not reset it. Windows on the same origin share the latest saved arrangement;
+the desktop app and dev browser keep separate preferences. Artwork always stays beside Song. Clicking a heading still sorts that field. For keyboard
+reordering, focus a heading and press **Alt+Left/Right**. Analysis and Stems are display
+columns that can move but do not sort.
+The table scrolls horizontally when the sidebar is too narrow for all seven columns.
+The library's existing right-edge handle still changes its width. Long titles and credits show their full text on hover.
+
+The filter searches title, full artist credit, and album. Every word must match somewhere,
 in any order: `skrillex rumble` finds Rumble, and `flowdan quest` finds matching
-collaborations on Quest For Fire. Album headings remain even for a single search result,
-and counts show matches. Results stay expanded during search; clear with **×** or
-**Escape** to restore your collapsed headings.
+collaborations on Quest For Fire. Filtering keeps your current sort. Clear with **×** or
+**Escape** to restore all songs. The footer shows how many songs match.
 
-Drag a track from any order or search result onto a Play deck's strip or waveform to
-load it. Loading does not start playback. Grouping only changes how the library is
-shown; it does not rewrite your music files or their stored credits.
+**Key** shows the saved key estimate or manual key, with at most two candidates and
+Unknown when evidence is insufficient. Click its heading to sort; Unknown stays last.
+Drag the heading or use Alt+Left/Right to move it. Existing layouts gain Key after BPM
+without changing the relative order of other columns. The Keys quick filter remains
+available, and Song contains only the title and artwork.
 
-## Library waveforms after deck loading
+**BPM** shows the measured tempo or range, or a dash when none is saved. **Analysis**
+shows only a tiny whole-song waveform, colored with your waveform palette, when a saved
+original-audio scan exists. A missing waveform shows a dash. Browsing reads saved analysis
+only and never starts audio processing. When first-time deck analysis saves a waveform, the library row updates automatically.
+Offscreen rows pick up the saved result when scrolled into view; no reload or manual
+refresh is needed. A failed save does not display a completed waveform. Pending and
+failed cache reads keep the dash, with their state available on hover.
 
-After first-time deck analysis saves an original waveform, its library preview updates
-automatically. Rows outside the visible area update when scrolled into view. Browsing
-only reads saved data; it does not start analysis. Pending or failed cache reads keep a
-dash rather than displaying an invented waveform, with the state available on hover.
+**Stems** has its own column beside Analysis. Four available stems make a tiny 2×2 square
+of colored tiles; six make a 3×2 grid. Partial sets show only the stems actually present,
+and no stems shows a dash. Hover for source names. The waveform and tiles stay in separate
+cells, so each belongs clearly to its song. Drag the Stems heading to move it just like any other field.
+
+Hover a song to read its available stems and beat-grid status. These details also appear
+in the bottom hint strip. Click a row to select its Prep track, or use the song button from the keyboard. Drag a row onto a Play deck's strip
+or waveform to load it. Loading does not start playback. Sorting and filtering never
+rewrite your music files or their stored credits.
 
 ## The first separation sets itself up
 
@@ -131,9 +153,8 @@ own lane, separate the song again with a six-source model — the **↻** button
 The band also names the model the song was separated with, so what you are looking at is
 always answered on the same screen as the question.
 
-**The library summarizes preparation in its Stems column.** The count tells you how
-many separated stems are available; hover it to read their names. A dash means the
-original audio has not been separated.
+**The library shows available stems as colored tiles in Stems.** Hover to read their
+names. Only available stems get tiles.
 
 The lanes share the height of the window between them, so four stems fill the same space
 six would. Opening a track lays the lanes out straight away and each waveform appears as
@@ -936,6 +957,10 @@ row’s equal top and bottom padding. The separators are not borders on the cont
 Routing and transport share footer columns: headphones align with Play, A/Thru/B
 spans Cue and Sync, and Full aligns with the beat arrows. A and B remain square;
 Thru flexes into the remaining width.
+
+At full height, each deck’s mixer and FX/filter sections share the centered width
+of the routing and transport controls below. Extra window width stays outside those
+controls. Compact Play keeps the full deck width for its staggered knob columns.
 
 Faders and meters fill the channel height, sharing a flexible track row above
 their readings. Fader drag distance follows the current track size.
