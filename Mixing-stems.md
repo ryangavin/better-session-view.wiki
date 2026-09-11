@@ -1069,3 +1069,22 @@ empty bands above or below. Its border and the dividers between tracks remain vi
 
 The opt-in [Launchkey controller prototype](Launchkey-controller) connects a selected
 MK4 DAW pair to deck gains, FX controls, beat jumps and loops through Debug → Controllers.
+
+### Waveform V2 comparison
+
+In Debug & experiments, **Waveform V2** compares two refinements of the original
+Waveform lab's Musical topology view. **Three-band** uses blue lows, orange mids and
+pale highs inside the measured peak shape. **Spectral RGB** uses red lows, green mids
+and blue highs inside that same shape. Both have restrained fills and a brighter edge.
+These colors describe frequency content in the decoded stem sum.
+
+The compact previews use the current Play deck lane height, shown below the rows
+(72px when no Play lane is available). **Larger view** adds 220px versions. All rows
+share the same source time and whole-track peak scale. Scroll to pan, Shift-scroll
+to zoom, or use **Whole track** to see the entire recording.
+
+**Stem activity** adds separately labeled strips in the app's stem colors. Their
+brightness shows stem RMS from −60 to 0 dBFS; it does not change the frequency colors.
+The earlier bright-center design and its controls remain under **Legacy RMS experiment**.
+The original Waveform lab, Waveform rendering experiments and production waveforms
+remain available unchanged. This comparison does not start playback.
