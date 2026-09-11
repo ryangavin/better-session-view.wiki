@@ -792,6 +792,8 @@ To bring a second track into an ongoing mix:
 The header places two groups beside the logo: **Prep/Play** on its own, then
 **Link Audio**, **Local audio**, and Play's **Preserve pitch** together.
 Both stay left-aligned, separated by the same 8px gap as Transport and Timing.
+Preserve pitch uses a compact note-and-lock icon, with its name and explanation in
+the tooltip; all three audio toggles have the same icon-sized footprint.
 Prep/Play selects one view; the three audio switches remain independent toggles.
 Link status and Prep's linked-only Link pins follow in the same group.
 **Transport** contains play/stop, tempo and position (plus the track loop in Prep);
