@@ -103,3 +103,15 @@ The updated neutral detents, mod-wheel feel and deck LED colors still need physi
 confirmation. Automated checks verify their routing, ranges, lifecycle and generated
 messages. Browser tests verify immediate Cue and Sync-dependent Play latching; they
 do not measure speaker latency.
+
+
+If the buttons below the faders do not select or light, check **Fader buttons · CC/RGB
+v2** in Controllers to confirm the corrected implementation is running. It shows the
+fader-mode report and last button press; buttons 1, 2 and 9 should report `BF 25`,
+`BF 26` and `BF 2D` and select A, B and Master. “No fader-button presses received”
+means the app has not received a selector press. If a Custom fader mode is reported,
+choose Volume on the keyboard.
+
+The earlier selector implementation used pad messages for those buttons. The corrected
+version uses fader Control Changes and the separate button RGB command. This addresses
+a protocol error; the physical selection and lights still require a fresh trial.
