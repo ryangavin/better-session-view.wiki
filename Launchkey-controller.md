@@ -42,6 +42,9 @@ is sending anything. **Clear messages** clears this bounded log. If SysEx permis
 fails, retry discovery with Screen labels unchecked. To enable labels later, disconnect,
 tick Screen labels, find ports again and reconnect.
 
-The panel has been visually checked in Electron and the adapter has automated coverage.
-Physical control, LED and display behavior still needs the hardware trial; port identity
-alone does not establish every control works.
+The panel has been visually checked in Electron, and the user has confirmed hardware
+control responds. Native knob and pad packets were captured. Knob movement is applied
+immediately without echoing its position back into the moving encoder; the keyboard’s
+acceleration is preserved. The debug log refreshes in small batches without delaying
+control input. Status distinguishes ports opened from actual received input. Other
+controls, LEDs, screen labels and the refined knob feel still need physical confirmation.
