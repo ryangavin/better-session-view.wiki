@@ -122,7 +122,10 @@ failed cache reads keep the dash, with their state available on hover.
 
 **Stems** has its own column beside Analysis. Four available stems make a tiny 2×2 square
 of colored tiles; six make a 3×2 grid. Partial sets show only the stems actually present,
-and no stems shows one neutral gray tile, with “No separated stems” on hover. Hover for source names. The waveform and tiles stay in separate
+and no stems shows a small three-lane **Separate stems** icon button. Click it, or focus
+it and press Enter/Space, to select that track and open its Prep separation screen.
+Separation starts only when you explicitly press Generate stems; an existing job keeps
+its normal progress/busy behavior. Colored tiles still show available sources on hover. The waveform and tiles stay in separate
 cells, so each belongs clearly to its song. Drag the Stems heading to move it just like any other field.
 
 Hover a song to read its available stems and beat-grid status. These details also appear
