@@ -1048,3 +1048,6 @@ Library Reset, Recent and Import use the same shared control faces and height as
 header. Disabled actions remain visible with a single dimming treatment. Table headings
 have a slightly lighter background and clearer text. Empty decks and tracks without a
 known BPM omit their deck BPM label; the top playback tempo remains visible.
+
+The four-track waveform overview meets the surrounding section boundaries without
+empty bands above or below. Its border and the dividers between tracks remain visible.
