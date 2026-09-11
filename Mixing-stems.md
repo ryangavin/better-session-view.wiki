@@ -789,8 +789,9 @@ To bring a second track into an ongoing mix:
 5. Use Fit to inspect the whole source, or scrub while playing to reposition it. When
    the leader stops, the next playing deck takes over timing.
 
-The header groups **Prep/Play**, **Link Audio**, **Local audio**, and Play's
-**Preserve pitch** together on one joined control surface beside the logo.
+The header places two groups beside the logo: **Prep/Play** on its own, then
+**Link Audio**, **Local audio**, and Play's **Preserve pitch** together.
+Both stay left-aligned, separated by the same 8px gap as Transport and Timing.
 Prep/Play selects one view; the three audio switches remain independent toggles.
 Link status and Prep's linked-only Link pins follow in the same group.
 **Transport** contains play/stop, tempo and position (plus the track loop in Prep);
