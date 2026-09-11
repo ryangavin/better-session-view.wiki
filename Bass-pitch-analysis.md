@@ -71,92 +71,69 @@ Return to [[Mixing stems|Mixing-stems]].
 
 ## Library keys
 
-The library shows saved key summaries in a dedicated **Key** column and provides a Key filter
-next to Artist and Album. Click the Key heading to sort; Unknown stays last in either
-direction. Drag the heading or use Alt+Left/Right to reorder it. Existing layouts gain
-Key after BPM without moving the other columns. One provisional primary key is shown
-with **?**, or **Unknown** when evidence is insufficient. Competing hypotheses never
-add extra keys or filter matches; the current bass evidence cannot verify modulation.
-Detailed evidence and analysis controls are kept
-out of the library. Existing manual key metadata takes precedence and is never overwritten.
+The library shows one plain **Key**, or **Unknown**, with no uncertainty badge.
+The default is libkeyfinder on the whole original song; bass stems are not required.
+Click a key to correct it. **Save key** keeps a manual correction (including Unknown);
+**Use detected** clears the correction and shows the automatic result. **Detect from
+original** checks that song and refreshes the library. Corrections survive reanalysis.
 
-Use **Debug & experiments → Key detection** to prepare existing songs. Saved pitch maps are reused.
-New separation invalidates automatic key results. Text search works with all three
-filters, and **Reset filters** clears them. These bass-based estimates are not verified
-musical keys; diagnostic alternatives and possible changes remain saved for investigation.
+The Key heading sorts with Unknown last, and the Key filter combines with Artist,
+Album and text. Drag the heading to reorder it. The column can narrow to 80 px without
+shrinking the editor; its width survives closing/reopening.
 
-### Key detection debug panel
+New imports preserve the original audio, then attempt key detection. A failed or busy
+detector leaves the song imported and reports that its key needs retrying. The installed
+macOS Apple Silicon app carries its detector; no experiment setup or end-user compiler
+is needed. These are practical guesses, with provenance available in Debug.
 
-Choose a track within the panel to inspect saved primary/Unknown, uncertainty,
-coverage, source hashes, summary version, competing scales and timed regions. Selecting
-here does not load or play a track. **Refresh saved evidence** only rereads metadata;
-**Analyze selected track** explicitly runs its analysis. Alternatives and regions
-are diagnostic evidence, not confirmed key changes or confidence probabilities.
+### Update existing library keys
 
-The bulk preview lists/counts tracks to analyze, already analyzed tracks, and songs
-without bass stems. **Analyze missing keys** skips valid saved results, including
-Unknown. Enable **Reanalyze already analyzed tracks** to include those results.
-The current bass-backed worker reuses valid cached pitch maps and computes missing ones through the existing
-bass engine; it never separates stemless tracks. Manual overrides remain intact.
+Open **Debug & experiments → Key detection → Update library keys**. This is the
+canonical library operation: it checks all recordings, reuses matching results and
+saves the default libkeyfinder key. Manual corrections remain intact.
 
-If the desktop backend is older than the panel, analysis controls remain disabled.
-Rebuild/restart the desktop app after its job and playback finish, then use **Refresh
-saved evidence** to check compatibility again. Stored diagnostics remain available.
+Under **Advanced · library key detection**, **Analyze missing keys** skips current
+results, including Unknown. Enable **Include current detected keys** to check those
+as well. Stop after current, closing the workspace or switching tabs stops scheduling
+further songs; completed results remain saved. Per-song errors remain visible.
 
-The batch processes tracks sequentially and shows its current track, completed,
-skipped and failed counts. Per-song failures are logged and remaining songs continue.
-An occupied engine or library change stops the run; refresh the preview and retry when
-ready. **Stop after current track**, closing the workspace, switching tabs or resetting
-the tab stops scheduling after the current result saves. Saved results remain available
-in the library. Opening or previewing the panel never starts work automatically.
+The new native backend must be installed before these controls enable. A stale backend
+shows a restart message. Old bass guesses stay available diagnostically but are not
+presented as the new original-song key. Previously completed libkeyfinder experiments
+are reused only when the exact original fingerprint, detector version and settings
+match; no blind promotion or automatic whole-library job occurs on opening the panel.
 
-### Compare whole-recording key detectors
+The developer equivalent is `node tools/mix-key-backfill.ts` to preview, `--run` for
+missing keys, or `--run --reanalyze` to check all. Valid current results are reused.
 
-The Key detection dashboard compares libkeyfinder and Essentia on the complete
-original recording, so stems are not required. **Analyze library** starts the full
-batch; select a song in the comparison table for **Analyze selected song**. Bass is
-an optional cached baseline. Results stay
-in separate experimental files and do not replace library keys or manual overrides.
-Overview cards show analyzed songs, usable references and matches over scored
-reference/result pairs. With no results, detectors say **Not evaluated**; reference
-coverage is separate. Large keys and text/symbol badges distinguish Match, Different,
-Uncertain, Unavailable and Not run. Progress and Stop appear only during a run.
-Sources and result evidence are under **Sources & selected-song details**. Detector
-choices, refresh/download, custom batches and logs are under **Settings & diagnostics**.
-Canonical backfill lives under **Advanced · canonical bass analysis**.
+### Optional detector comparison
 
-Install the optional local tools from the source checkout with
-`node tools/mix-key-experiments-setup.ts`. They are isolated from the app's normal
-engine. Missing tools show setup instructions; new native handlers require a safe
-rebuild/restart. These research dependencies are not shipped with the app.
+Expand **Compare detectors · experiments** for the visual libkeyfinder/Essentia matrix.
+Its **Analyze library** button saves separate experiments, not canonical library keys.
+Bass is an optional cached baseline. Overview cards show analyzed coverage and matches
+over scored reference/result pairs; unevaluated results say **Not evaluated**.
 
-The comparison records backend/version, original-audio hash, configuration, result,
-runtime and score meaning. Scores are not comparable across detectors and are never
-averaged. Stop after current track keeps completed results and stops scheduling.
-The shared worker slot prevents concurrent analysis jobs.
+**Sources & selected-song details** preserves published raw keys, direct links,
+version notes and detector evidence. **Settings & diagnostics** contains detector
+choices, refresh/download, custom batches and logs. Equivalent spellings display
+consistently, with original labels retained in details. Major/minor disagreements
+remain disagreements. Runtime includes process startup and detector execution, not
+shared decoding or all other pipeline overhead.
 
-The panel reads saved results and references on opening, without analysis.
-**Refresh detectors & results** rereads them; **Download evidence** exports them. References retain direct source links and version notes.
-Published references are fallible; disputed, missing, unmatched-version and stale-audio
-references are excluded from accuracy. Exact pitch class/mode accepts enharmonic and
-Camelot equivalents. Unknown/ambiguous predictions count as abstentions. Agreement
-between detectors is not proof of accuracy. A person can explicitly save a separately
-verified reference without changing the library key.
+Published references are fallible. Disputed, missing, unmatched-version and stale
+references are unscored. Unknown/ambiguous predictions abstain; detector agreement
+is not proof of accuracy. A separately verified experimental reference does not change
+an editable library key.
 
-The September 11 research inventory covers 24 recordings: 10 published references,
-9 disputed, 3 needing version confirmation and 2 without published keys. No user audio
-was uploaded. Synthetic C-major and silence checks passed for both detectors, but
-full-library accuracy has not yet been measured. Essentia took about 45 seconds per
-synthetic invocation here, including startup; full recordings may take longer.
+The September 11 inventory covers 24 recordings: 10 published references, 9 disputed,
+3 needing version confirmation and 2 without published keys. The user’s completed batch
+saved 24 paired results in about 39 seconds. Median detector time was 0.42 seconds for
+libkeyfinder and 0.79 seconds for Essentia; the earlier 45-second cold smoke invocation
+was not representative. They agreed on 16 of 23 music recordings (excluding the spoken
+video). Published-reference matches were 9/10 and 10/10 respectively. The user chose
+libkeyfinder as a practical default, with manual correction available.
 
-### Command-line backfill for an existing library
-
-During development, run `node tools/mix-key-backfill.ts` while `npm run dev:mix` is
-open to preview missing bass/key analyses. Add `--run` to process the list, one song
-at a time. Saved results—including Unknown—are skipped; `--reanalyze` includes them.
-Completed results stay saved, so running it again resumes missing work. Errors are
-reported per song. Ctrl+C stops after the current song finishes.
-
-This temporary backfill uses existing bass stems; songs without them are skipped.
-It does not separate tracks, generate waveform/beat analysis, or change import behavior.
-There is no new bulk button in the library.
+Essentia remains an optional local research installation via
+`node tools/mix-key-experiments-setup.ts`. The shipped standalone libkeyfinder helper
+includes its GPL licenses, corresponding source and rebuild instructions separately;
+the application’s root license is unchanged.
