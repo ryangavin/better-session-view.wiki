@@ -463,6 +463,15 @@ leave them. Starting a separation closes the dialog and shows the job's progress
 
 The **bug button**, joined to the Settings gear at the right of the header, opens **Debug & experiments**.
 
+- **Key detection** inspects saved key estimates, uncertainty, coverage, source/version,
+  competing scales and timed regions. These are diagnostic hypotheses, not confirmed
+  key changes. **Analyze missing keys** previews and processes eligible songs one at
+  a time; saved Unknown counts as analyzed. Enable **Reanalyze already analyzed tracks**
+  to include them. Missing bass stems are skipped, and manual keys are preserved.
+  Progress and errors remain visible; **Stop after current track** keeps the current
+  result and stops the queue. Closing or switching tabs uses the same stop policy.
+  Opening the panel or selecting a track never starts analysis or changes audio.
+  See [[Bass pitch analysis|Bass-pitch-analysis]] for cache and evidence details.
 - **Beat analysis** contains the existing grid inspection, listening, correction and export tools.
   Its **Grid evidence workbench** adds an RGB mix overview, stem levels and beat-to-hit
   offsets on the same timeline. Compare the candidate with the app's grid; **Save

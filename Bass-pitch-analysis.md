@@ -74,17 +74,43 @@ Return to [[Mixing stems|Mixing-stems]].
 The library shows saved key summaries in a dedicated **Key** column and provides a Key filter
 next to Artist and Album. Click the Key heading to sort; Unknown stays last in either
 direction. Drag the heading or use Alt+Left/Right to reorder it. Existing layouts gain
-Key after BPM without moving the other columns. A single estimated key is preferred; uncertain songs show at
-most two candidates, and insufficient evidence stays **Unknown**. A song with two
-candidates appears under either key. Detailed evidence and analysis controls are kept
+Key after BPM without moving the other columns. One provisional primary key is shown
+with **?**, or **Unknown** when evidence is insufficient. Competing hypotheses never
+add extra keys or filter matches; the current bass evidence cannot verify modulation.
+Detailed evidence and analysis controls are kept
 out of the library. Existing manual key metadata takes precedence and is never overwritten.
 
-Use the debug backfill below to prepare existing songs. Saved pitch maps are reused.
+Use **Debug & experiments → Key detection** to prepare existing songs. Saved pitch maps are reused.
 New separation invalidates automatic key results. Text search works with all three
 filters, and **Reset filters** clears them. These bass-based estimates are not verified
 musical keys; diagnostic alternatives and possible changes remain saved for investigation.
 
-### Debug backfill for an existing library
+### Key detection debug panel
+
+Choose a track within the panel to inspect saved primary/Unknown, uncertainty,
+coverage, source hashes, summary version, competing scales and timed regions. Selecting
+here does not load or play a track. **Refresh saved evidence** only rereads metadata;
+**Analyze selected track** explicitly runs its analysis. Alternatives and regions
+are diagnostic evidence, not confirmed key changes or confidence probabilities.
+
+The bulk preview lists/counts tracks to analyze, already analyzed tracks, and songs
+without bass stems. **Analyze missing keys** skips valid saved results, including
+Unknown. Enable **Reanalyze already analyzed tracks** to include those results.
+The current bass-backed worker reuses valid cached pitch maps and computes missing ones through the existing
+bass engine; it never separates stemless tracks. Manual overrides remain intact.
+
+If the desktop backend is older than the panel, analysis controls remain disabled.
+Rebuild/restart the desktop app after its job and playback finish, then use **Refresh
+saved evidence** to check compatibility again. Stored diagnostics remain available.
+
+The batch processes tracks sequentially and shows its current track, completed,
+skipped and failed counts. Per-song failures are logged and remaining songs continue.
+An occupied engine or library change stops the run; refresh the preview and retry when
+ready. **Stop after current track**, closing the workspace, switching tabs or resetting
+the tab stops scheduling after the current result saves. Saved results remain available
+in the library. Opening or previewing the panel never starts work automatically.
+
+### Command-line backfill for an existing library
 
 During development, run `node tools/mix-key-backfill.ts` while `npm run dev:mix` is
 open to preview missing bass/key analyses. Add `--run` to process the list, one song
