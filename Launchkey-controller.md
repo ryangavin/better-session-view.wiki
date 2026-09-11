@@ -126,7 +126,25 @@ controls, then the screen returns to the selected deck/title. Long titles are sh
 to fit the device display.
 
 Manual Debug selection has been physically confirmed to change the hardware screen
-labels and selector LEDs. The next physical check is button 2 → **Deck B / Empty deck**,
-button 9 → **Master**, and button 1 → the loaded track title after the input fix.
+labels and selector LEDs. The user also confirmed that physical selector buttons now work after the input fix.
 Automated checks cover the captured packets and every MIDI channel; this does not
 replace the physical trial.
+
+### Pad layout and fader labels
+
+Assigned pads stay lit even when the selected deck is empty. Top-row loop pads use
+that deck's color; quick-loop and loop-toggle brighten when its loop is enabled.
+Play stays green and Cue orange. Unassigned pads and Master-focus pads remain off.
+Pressing a track-dependent pad on an empty deck does nothing.
+
+With screen labels enabled, moving faders1–4 shows **Deck A Level** through
+**Deck D Level**. Faders5–9 show **Unused**. The numeric display is the hardware MIDI
+value. Existing knob labels remain available, and temporary displays return to the
+selected deck/title.
+
+Novation documents touch messages and describes the display touch gesture as
+Shift + rotate; that does not confirm capacitive touch sensors. Touch reporting
+remains disabled while input channels are ignored. Labels appear on movement.
+
+Physical selector operation is now confirmed by the user. The new always-visible pad
+layout, deck-colored loop pads and fader labels still need a hardware trial.
