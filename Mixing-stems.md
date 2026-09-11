@@ -1100,6 +1100,17 @@ renderer on the decoded stem sum. **Three-band** shows low/mid/high frequency la
 **Peak spectrum** blends the same frequencies inside the same peak shape. Neither has a
 bright RMS center. These colors describe frequencies, not separated stems.
 
+**Low / mid crossover** and **Mid / high crossover** set the frequency boundaries for
+both previews. They remeasure the decoded audio, so changing them changes actual band
+energy rather than recoloring the old bands. The broad filters overlap near each cutoff.
+Controls stay ordered and below the audio's Nyquist limit. **Reset crossovers** returns
+to 250 / 2500 Hz for ordinary sample rates and leaves your visual settings alone.
+
+Analysis starts after a brief pause in editing. The last completed image stays visible;
+**Preview crossovers** shows the values it currently represents while the measuring
+message is shown. Longer recordings take longer to remeasure. These settings are saved
+separately and affect only V2, without changing audio playback or production waveforms.
+
 **Vivid peaks** is the starting look: the earlier experiment's saturated colors,
 translucent fill and bright matching outline, applied only to the ordinary peak shape.
 It has no inner energy contour. Under **Palette & layer balance**, **Fill opacity**
@@ -1114,6 +1125,13 @@ not reproduce the other products' proprietary analysis. **Palette & layer balanc
 opens per-band hue, saturation and lightness, low/mid and high/mid proportions, and edge
 brightness. **Reset style** restores Vivid peaks. Your visual settings survive reloads
 and track changes; production defaults and audio playback are unaffected.
+
+Three additional opt-in palettes are available: **Prism** for a broader RGB spectrum,
+**Aurora** for violet/green/cyan, and **Ember** for orange/magenta/blue. They change only
+when explicitly selected. Prism is the suggested starting point for more rainbow
+variation; bass-heavy material still naturally favors its low-frequency color. These
+are frequency-driven color choices, not decorative rainbow patterns. They do not
+change crossovers or production defaults.
 
 The compact previews use the current Play deck lane height (72px fallback), shown
 below the rows. **Larger view** adds 220px versions. All rows share source time and a
