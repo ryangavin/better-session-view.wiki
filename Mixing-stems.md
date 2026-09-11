@@ -106,8 +106,10 @@ in any order: `skrillex rumble` finds Rumble, and `flowdan quest` finds matching
 collaborations on Quest For Fire. Filtering keeps your current sort. Clear with **×** or
 **Escape** to restore all songs. The footer shows how many songs match.
 
-**Key** shows the saved key estimate or manual key, with at most two candidates and
-Unknown when evidence is insufficient. Click its heading to sort; Unknown stays last.
+**Key** shows one preferred saved estimate with a provisional **?**, or your manual key.
+It shows Unknown when evidence is insufficient. Competing estimates are diagnostic
+alternatives, not key changes, and do not appear in the Keys filter. The current bass
+analysis cannot reliably verify modulation, so it never displays multiple automatic keys. Click its heading to sort; Unknown stays last.
 Drag the heading or use Alt+Left/Right to move it. Existing layouts gain Key after BPM
 without changing the relative order of other columns. The Keys quick filter remains
 available, and Song contains only the title and artwork.
