@@ -789,12 +789,15 @@ To bring a second track into an ongoing mix:
 5. Use Fit to inspect the whole source, or scrub while playing to reposition it. When
    the leader stops, the next playing deck takes over timing.
 
-The header keeps its controls centered in separate outlined groups with small gaps:
+The header groups **Prep/Play**, **Link Audio**, **Local audio**, and Play's
+**Preserve pitch** together on one joined control surface beside the logo.
+Prep/Play selects one view; the three audio switches remain independent toggles.
+Link status and Prep's linked-only Link pins follow in the same group.
 **Transport** contains play/stop, tempo and position (plus the track loop in Prep);
-**Timing** contains launch timing, marker quantization and quick-loop length in Play;
-**Audio** contains Link Audio, Local audio and Link status (plus Link pins when linked in Prep).
-All remain in the header with their existing shortcuts and availability. The logo and
-Prep/Play selector sit on the left; **Settings** sits on the right.
+**Timing** contains launch timing, marker quantization and quick-loop length in Play.
+All retain their existing shortcuts and availability. **Settings** stays on the right.
+On narrower windows, Transport and Timing move to a second row to keep the controls
+readable.
 
 Buttons, header groups and album artwork share the same small corner rounding.
 Joined button groups keep square internal edges and one rounded outer outline;
