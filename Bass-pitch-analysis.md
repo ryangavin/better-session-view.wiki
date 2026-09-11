@@ -112,12 +112,18 @@ in the library. Opening or previewing the panel never starts work automatically.
 
 ### Compare whole-recording key detectors
 
-The Key detection panel also offers **Whole-mix detector comparison**: libkeyfinder
-and Essentia analyze the complete original recording, so stems are not required.
-Choose **Compare selected track**, or review the checked recordings and explicitly
-start **Compare checked tracks**. Bass is an optional cached baseline. Results stay
+The Key detection dashboard compares libkeyfinder and Essentia on the complete
+original recording, so stems are not required. **Analyze library** starts the full
+batch; select a song in the comparison table for **Analyze selected song**. Bass is
+an optional cached baseline. Results stay
 in separate experimental files and do not replace library keys or manual overrides.
-Canonical bass diagnostics and backfill are inside their own disclosure below it.
+Overview cards show analyzed songs, usable references and matches over scored
+reference/result pairs. With no results, detectors say **Not evaluated**; reference
+coverage is separate. Large keys and text/symbol badges distinguish Match, Different,
+Uncertain, Unavailable and Not run. Progress and Stop appear only during a run.
+Sources and result evidence are under **Sources & selected-song details**. Detector
+choices, refresh/download, custom batches and logs are under **Settings & diagnostics**.
+Canonical backfill lives under **Advanced · canonical bass analysis**.
 
 Install the optional local tools from the source checkout with
 `node tools/mix-key-experiments-setup.ts`. They are isolated from the app's normal
@@ -129,8 +135,8 @@ runtime and score meaning. Scores are not comparable across detectors and are ne
 averaged. Stop after current track keeps completed results and stops scheduling.
 The shared worker slot prevents concurrent analysis jobs.
 
-**Load library results and references** reads the saved comparison inventory; download
-exports loaded evidence. References retain direct source links and version notes.
+The panel reads saved results and references on opening, without analysis.
+**Refresh detectors & results** rereads them; **Download evidence** exports them. References retain direct source links and version notes.
 Published references are fallible; disputed, missing, unmatched-version and stale-audio
 references are excluded from accuracy. Exact pitch class/mode accepts enharmonic and
 Camelot equivalents. Unknown/ambiguous predictions count as abstentions. Agreement
