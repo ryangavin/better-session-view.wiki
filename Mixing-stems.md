@@ -797,7 +797,10 @@ readable.
 - Each deck has **Play/Pause**, **Cue** and **Sync** at the bottom. Play resumes from the
   current position. Cue during playback returns to the stored cue and pauses. While
   paused elsewhere, Cue sets that position; at the cue point, hold to audition, release
-  to return. Press Play while holding Cue to continue.
+  to return. Audition starts immediately even against another running deck. Press Play
+  while holding Cue to continue: with Sync on, the latch aligns to the running beat
+  reference; with Sync off, it preserves the audition’s timing. Releasing Cue after
+  latching keeps playback running.
 - **Sync** matches the timing leader’s tempo and beat phase without changing pitch.
   Without Link, the first playing deck with a saved beat grid leads; loading or syncing
   another deck never changes its tempo. The header shows the leader’s tempo, or a dash

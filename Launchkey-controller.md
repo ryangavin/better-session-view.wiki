@@ -4,7 +4,7 @@ Click the **Launchkey** status in the footer, or open the bug button → **Contr
 while in **Play**. The footer status works even with no loaded tracks or audio playing;
 it distinguishes a linked port awaiting input from received controller messages.
 
-1. For keyboard screen labels, tick **Screen labels** before finding ports. This requests
+1. For keyboard screen labels and matching deck colors, tick **Screen labels and deck colors** before finding ports. This requests
    SysEx permission; ordinary controls and LEDs work without it.
 2. Click **Find MIDI ports**. A single matching pair is selected for you. Otherwise choose
    the Launchkey **DAW Out** input and **DAW In** output.
@@ -18,25 +18,32 @@ verified. Avoid having another DAW control the same DAW pair simultaneously.
 | Control | Mapping |
 |---|---|
 | Faders 1–4 | Deck A–D gain |
-| Faders 5–8 | Unused |
-| Fader 9 | Master gain |
+| Faders 5–9 | Unused |
 | Fader buttons 1–4 / 9 | Focus deck A–D / Master |
 | Knobs 1–3 | Focused deck/master FX A, Filter, FX B |
-| Knob 4 | Unused |
-| Knobs 5–8 | Focused deck/master Low, Mid, High, Trim |
+| Knobs 4–6 | Focused deck/master Low, Mid, High |
+| Knob 7 | Selected deck Trim; unused in Master focus |
+| Knob 8 | Master Trim, regardless of focus |
+| Mod wheel | Selected deck scrub: up moves forward, down moves backward |
 | Top pads 1–4 | Focused deck quick loop, half, double, loop on/off |
 | Top pads 5–8 | Unused |
 | Bottom pads 1–5, left to right | Focused deck Play/Pause (green), hold Cue (orange), Sync, beat back, beat forward |
 | Bottom pads 6–8 | Unused |
 | Play / Stop | Global playback controls |
 
-Focus chooses what the knobs and pads control; it does not load a song. The bottom
+Focus chooses the deck for knobs 1–7 and the pads; knob 8 always controls Master Trim.
+Selection works on empty decks, so you can preconfigure their EQ, filter and Trim
+before loading. It does not load a song or start audio, and loading preserves selection.
+All four deck-select buttons stay lit. The selected button is brighter; with SysEx
+enabled their colors match the app, otherwise distinct hardware palette colors are used. The bottom
 row follows the selected deck’s on-screen transport order. Pads are inactive in
 Master focus. Play and Cue stay green and orange while paused, brightening while active. Loop/jump pads require a loaded deck and keep the normal beat-grid and loop
 rules. The panel's Deck A–D and Master buttons offer the same focus selection.
 
 Hold the selected deck’s Cue pad for temporary audition. Press Play while still
-holding Cue to keep playback running when you release Cue. Releasing Cue, disconnecting
+holding Cue to keep playback running when you release Cue. Audition starts immediately
+even with another deck running. With Sync on, pressing Play aligns to the running
+beat reference; with Sync off, it keeps the audition’s timing unchanged. Releasing Cue, disconnecting
 or changing focus clears the held gesture safely. These are transport Cue controls,
 not headphone monitoring switches.
 
@@ -73,3 +80,26 @@ The debug log refreshes in small batches and ignores unused clock/aftertouch tra
 Rate counters show incoming messages, control applications, mixer updates and outgoing
 traffic to help diagnose stalls. Status distinguishes ports opened from actual received input. Other
 controls, LEDs, screen labels and the refined knob feel still need physical confirmation.
+
+
+Filter, Low/Mid/High EQ and both Trim knobs have a small neutral detent: slow turns
+near neutral snap to exactly zero, and a deliberate turn escapes it. This only affects
+MIDI input. FX A/B sends remain continuous. Master Trim is bounded to −12…+12 dB.
+
+The **mod wheel** uses the matching standard **MIDI Out** input in addition to the DAW
+pair. The controller panel shows whether that input is available and the channel it
+receives. Its first CC1 value establishes a baseline without jumping. Subsequent travel
+moves the selected deck forward or back, four beats per full sweep, preserving whether
+it was playing or paused and stopping at the file boundaries. Selection changes and
+reconnection reset that baseline. Missing wheel input does not disconnect DAW controls.
+
+Physical **fader 9 is unassigned**; button 9 still selects Master. There is no new master
+level control. If earlier use of that fader lowered the internal master level, this
+update does not unexpectedly raise it during playback. A fresh engine defaults that
+internal level to unity; arrange recovery while stopped or muted. Knob 8 is Master
+Trim, not a silence-to-unity volume fader.
+
+The updated neutral detents, mod-wheel feel and deck LED colors still need physical
+confirmation. Automated checks verify their routing, ranges, lifecycle and generated
+messages. Browser tests verify immediate Cue and Sync-dependent Play latching; they
+do not measure speaker latency.
