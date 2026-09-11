@@ -34,7 +34,7 @@ verified. Avoid having another DAW control the same DAW pair simultaneously.
 Focus chooses the deck for knobs 1–7 and the pads; knob 8 always controls Master Trim.
 Selection works on empty decks, so you can preconfigure their EQ, filter and Trim
 before loading. It does not load a song or start audio, and loading preserves selection.
-All four deck-select buttons stay lit. The selected button is brighter; with SysEx
+All four deck-select buttons stay lit. The selected deck or Master button is green; with SysEx
 enabled their colors match the app, otherwise distinct hardware palette colors are used. The bottom
 row follows the selected deck’s on-screen transport order. Pads are inactive in
 Master focus. Play and Cue stay green and orange while paused, brightening while active. Loop/jump pads require a loaded deck and keep the normal beat-grid and loop
@@ -105,16 +105,17 @@ messages. Browser tests verify immediate Cue and Sync-dependent Play latching; t
 do not measure speaker latency.
 
 
-If the buttons below the faders do not select or light, check **Fader buttons · CC/RGB
-v2** in Controllers to confirm the corrected implementation is running. It shows the
-fader-mode report and last button press; buttons 1, 2 and 9 should report `BF 25`,
-`BF 26` and `BF 2D` and select A, B and Master. “No fader-button presses received”
-means the app has not received a selector press. If a Custom fader mode is reported,
-choose Volume on the keyboard.
+Incoming controls now accept all 16 MIDI channels on the chosen Launchkey inputs.
+The captured physical selectors sent `B0 25`, `B0 26`, `B0 27` and `B0 2D`:
+nonzero values select A, B, C and Master; zero values are releases. The old channel-16
+filter rejected these presses. Faders, knobs, pads and transport also accept every
+channel; their existing control numbers and mappings remain in effect.
 
-The earlier selector implementation used pad messages for those buttons. The corrected
-version uses fader Control Changes and the separate button RGB command. This addresses
-a protocol error; the physical selection and lights still require a fresh trial.
+Controllers shows the last raw hardware button packet and whether it was recognized.
+Touch reporting is disabled during connection because touch and knob positions share
+control numbers across channels. Outgoing LED and screen messages retain the hardware's
+required channels. Unselected deck buttons retain their dim deck colors; selection is
+green for both decks and Master.
 
 
 With **Screen labels and deck colors** enabled, the Launchkey screen shows the selected
@@ -124,7 +125,8 @@ was already selected. Normal knob parameter displays still appear while adjustin
 controls, then the screen returns to the selected deck/title. Long titles are shortened
 to fit the device display.
 
-The user has confirmed that selector lights work and presses reach the app's diagnostic.
-The next trial is button 2 → **Deck B / Empty deck**, button 9 → **Master**, and button
-1 → the loaded track title. An empty deck can be selected and its knobs adjusted before
-loading; confirm those controls move on that deck without changing another deck.
+Manual Debug selection has been physically confirmed to change the hardware screen
+labels and selector LEDs. The next physical check is button 2 → **Deck B / Empty deck**,
+button 9 → **Master**, and button 1 → the loaded track title after the input fix.
+Automated checks cover the captured packets and every MIDI channel; this does not
+replace the physical trial.
