@@ -31,8 +31,16 @@ Focus chooses what the knobs control; it does not load a song. Master focus leav
 inactive. Loop/jump pads require a loaded deck and keep the normal beat-grid and loop
 rules. The panel's Deck A–D and Master buttons offer the same focus selection.
 
-Closing the debug panel leaves the controller connected. **Disconnect**, switching to
-Prep, or leaving the app releases it. After unplugging/replugging, reconnect explicitly.
+Once configured, **Auto-connect remembered Launchkey** restores the selected pair and
+Screen labels preference when the app opens in Play, when you return to Play, and after
+unplugging/replugging. It never starts playback. Only the remembered device is used;
+ambiguous or unavailable ports stay visible instead of choosing another device.
+
+Closing the debug panel leaves the controller connected. Switching to Prep releases
+it until Play resumes. **Disconnect** releases the pair and turns automatic connection
+off until you check Auto-connect again or explicitly connect. Unchecking Auto-connect
+prevents future reconnections without interrupting an existing connection. If the browser
+needs a permission gesture, use Find MIDI ports once; the app does not keep prompting.
 If you change to a Custom mode on the keyboard, those controls stop controlling mix[flow].
 For the standard knob mapping, hold Shift and choose Plugin mode again.
 
