@@ -21,7 +21,7 @@ verified. Avoid having another DAW control the same DAW pair simultaneously.
 | Faders 5–8 | Unused |
 | Fader 9 | Master gain |
 | Fader buttons 1–4 / 9 | Focus deck A–D / Master |
-| Knobs 1–7 | Focused deck/master Send A, Send B, filter, low/mid/high EQ, trim |
+| Knobs 1–7 | Focused deck/master FX A, Filter, FX B, low/mid/high EQ, trim |
 | Knob 8 | Unused |
 | Top pads 1–4 | Focused deck quick loop, half, double, loop on/off |
 | Top pads 5–8 | Unused |
@@ -65,7 +65,9 @@ are summed. Button and pad press/releases remain immediate. Knob positions are n
 echoed back into the moving encoder; the keyboard’s
 acceleration is preserved. Hardware display/LED feedback is changed-only and capped at 20 updates per second.
 Fader updates are isolated from the library and hidden Prep view so they no longer
-rerender every song row. The live responsiveness trial is still pending.
+rerender every song row. The user confirmed smooth fader and UI response in the
+subsequent hardware trial. Knobs 1–3 now mirror the app’s FX A, Filter, FX B order;
+the screen labels and returned knob positions follow the same order.
 The debug log refreshes in small batches and ignores unused clock/aftertouch traffic.
 Rate counters show incoming messages, control applications, mixer updates and outgoing
 traffic to help diagnose stalls. Status distinguishes ports opened from actual received input. Other
