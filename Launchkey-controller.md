@@ -23,18 +23,18 @@ verified. Avoid having another DAW control the same DAW pair simultaneously.
 | Fader buttons 1–4 / 9 | Focus deck A–D / Master |
 | Knobs 1–7 | Focused deck/master Send A, Send B, filter, low/mid/high EQ, trim |
 | Knob 8 | Unused |
-| Top pads 1–2 | Selected deck back/forward one beat |
-| Bottom pads 1–4 | Quick loop, half loop, double loop, loop on/off |
-| Top pads 3–6 | Deck A–D Play/Pause, green |
-| Top pads 7–8 | Focused deck Sync / Play-Pause |
-| Bottom pads 5–8 | Deck A–D hold Cue, orange |
+| Top pads 1–4 | Focused deck quick loop, half, double, loop on/off |
+| Top pads 5–8 | Unused |
+| Bottom pads 1–5, left to right | Focused deck Play/Pause (green), hold Cue (orange), Sync, beat back, beat forward |
+| Bottom pads 6–8 | Unused |
 | Play / Stop | Global playback controls |
 
-Focus chooses what the knobs control; it does not load a song. The dedicated A–D
-Play/Cue pads work in any focus, including Master. Loop/jump pads require a loaded deck and keep the normal beat-grid and loop
+Focus chooses what the knobs and pads control; it does not load a song. The bottom
+row follows the selected deck’s on-screen transport order. Pads are inactive in
+Master focus. Play and Cue stay green and orange while paused, brightening while active. Loop/jump pads require a loaded deck and keep the normal beat-grid and loop
 rules. The panel's Deck A–D and Master buttons offer the same focus selection.
 
-Hold a deck's Cue pad for temporary audition. Press that deck's Play pad while still
+Hold the selected deck’s Cue pad for temporary audition. Press Play while still
 holding Cue to keep playback running when you release Cue. Releasing Cue, disconnecting
 or changing focus clears the held gesture safely. These are transport Cue controls,
 not headphone monitoring switches.
@@ -64,6 +64,8 @@ control responds. Native knob and pad packets were captured. Continuous fader/kn
 are summed. Button and pad press/releases remain immediate. Knob positions are not
 echoed back into the moving encoder; the keyboard’s
 acceleration is preserved. Hardware display/LED feedback is changed-only and capped at 20 updates per second.
+Fader updates are isolated from the library and hidden Prep view so they no longer
+rerender every song row. The live responsiveness trial is still pending.
 The debug log refreshes in small batches and ignores unused clock/aftertouch traffic.
 Rate counters show incoming messages, control applications, mixer updates and outgoing
 traffic to help diagnose stalls. Status distinguishes ports opened from actual received input. Other
