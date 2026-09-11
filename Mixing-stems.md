@@ -1066,3 +1066,6 @@ known BPM omit their deck BPM label; the top playback tempo remains visible.
 
 The four-track waveform overview meets the surrounding section boundaries without
 empty bands above or below. Its border and the dividers between tracks remain visible.
+
+The opt-in [Launchkey controller prototype](Launchkey-controller) connects a selected
+MK4 DAW pair to deck gains, FX controls, beat jumps and loops through Debug → Controllers.
