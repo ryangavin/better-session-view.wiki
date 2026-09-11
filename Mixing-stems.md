@@ -978,7 +978,8 @@ macOS Audio MIDI Setup or your interface's driver.
 ### Spectral waveform themes
 
 Open **Theme** to choose **Waveform style: Spectral** or **Deck color**. Spectral mode
-has **RGB**, **Warm** and **Ice** palettes. Select **Low**, **Mid** or **High** to edit
+has **RGB**, **Prism**, **Aurora**, **Ember**, **Warm** and **Ice** palettes. Prism uses the captured Clean
+waveform treatment: an opaque frequency-colored fill and a white edge. Select **Low**, **Mid** or **High** to edit
 that frequency band's hue, saturation and lightness, or roll each value individually.
 **Spectral color strength** makes the colors gentler without changing waveform height.
 Deck color mode uses the existing deck tint and its Waveform color strength control.
@@ -986,7 +987,24 @@ Deck color mode uses the existing deck tint and its Waveform color strength cont
 Changes apply immediately to loaded waveforms, even while paused, and are saved with
 the app theme. Existing saved themes retain their palette and default to RGB. Spectral
 colors describe frequencies, not stem identities; the identity Randomize button leaves
-the spectral settings alone. These settings currently affect Play's full-track waveforms.
+the spectral settings alone. These settings affect Play's full-track waveforms and saved library waveform previews.
+Library previews update immediately without reloading the track or rereading analysis.
+In Deck color mode they use a neutral color because library rows have no assigned deck.
+Choosing a palette preserves the selected waveform mode.
+
+
+Prism in V2 and the production Theme selector share the captured Custom settings:
+smoothness .35, detail 2, height .86, strength 100, RGB hue, saturation 100, lightness
+50/46/46, opaque fill, curve 2.114115, white edge .8788055, and low/mid/high balance
+.85/1/1.8. V2 shows both representations; Play retains its blended waveform. This
+preset update does not reset your saved Custom settings or change audio crossovers.
+
+Aurora and Ember are available in production Theme settings too, with their reviewed
+Vivid treatment: violet/green/cyan for Aurora and orange/magenta/blue for Ember,
+translucent frequency fill, colored edge and dark backing. Library miniatures use
+the chosen colors, frequency balance, contrast, opacity and backing immediately;
+their compact column shape remains suited to browsing. Selecting a style does not
+reload cached analysis or change playback.
 
 
 ### Header icons
@@ -1126,7 +1144,7 @@ opens per-band hue, saturation and lightness, low/mid and high/mid proportions, 
 brightness. **Reset style** restores Vivid peaks. Your visual settings survive reloads
 and track changes; production defaults and audio playback are unaffected.
 
-Three additional opt-in palettes are available: **Prism** for a broader RGB spectrum,
+Three additional opt-in palettes are available: **Prism** for the captured Clean RGB waveform,
 **Aurora** for violet/green/cyan, and **Ember** for orange/magenta/blue. They change only
 when explicitly selected. Prism is the suggested starting point for more rainbow
 variation; bass-heavy material still naturally favors its low-frequency color. These
