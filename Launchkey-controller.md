@@ -115,3 +115,16 @@ choose Volume on the keyboard.
 The earlier selector implementation used pad messages for those buttons. The corrected
 version uses fader Control Changes and the separate button RGB command. This addresses
 a protocol error; the physical selection and lights still require a fresh trial.
+
+
+With **Screen labels and deck colors** enabled, the Launchkey screen shows the selected
+deck letter and track title. An unloaded deck says **Empty deck**; button 9 shows
+**Master**. Pressing a selector briefly brings that selection to the front, even if it
+was already selected. Normal knob parameter displays still appear while adjusting
+controls, then the screen returns to the selected deck/title. Long titles are shortened
+to fit the device display.
+
+The user has confirmed that selector lights work and presses reach the app's diagnostic.
+The next trial is button 2 → **Deck B / Empty deck**, button 9 → **Master**, and button
+1 → the loaded track title. An empty deck can be selected and its knobs adjusted before
+loading; confirm those controls move on that deck without changing another deck.
