@@ -1097,15 +1097,22 @@ MK4 DAW pair to deck gains, FX controls, beat jumps and loops through Debug → 
 
 In Debug & experiments, **Waveform V2** lets you tune the shared production waveform
 renderer on the decoded stem sum. **Three-band** shows low/mid/high frequency layers;
-**Spectrum** blends the same frequencies inside the same peak shape. Neither has a
+**Peak spectrum** blends the same frequencies inside the same peak shape. Neither has a
 bright RMS center. These colors describe frequencies, not separated stems.
 
-Start with **Topology A**, **Rekordbox inspired**, **Denon inspired**, **Traktor inspired**
+**Vivid peaks** is the starting look: the earlier experiment's saturated colors,
+translucent fill and bright matching outline, applied only to the ordinary peak shape.
+It has no inner energy contour. Under **Palette & layer balance**, **Fill opacity**
+and **Color contrast** tune that finish; color contrast does not change peak height.
+The earlier experiment stays available below for comparison. Existing production
+waveforms remain unchanged while you tune this preview.
+
+Start with **Vivid peaks**, **Topology A**, **Rekordbox inspired**, **Denon inspired**, **Traktor inspired**
 or **RGB**, then adjust **Smoothness**, **Detail**, **Height ratio**, and **Color strength**.
 The reference presets suggest familiar information layouts using our styling; they do
 not reproduce the other products' proprietary analysis. **Palette & layer balance**
 opens per-band hue, saturation and lightness, low/mid and high/mid proportions, and edge
-brightness. **Reset style** restores Topology A. Your visual settings survive reloads
+brightness. **Reset style** restores Vivid peaks. Your visual settings survive reloads
 and track changes; production defaults and audio playback are unaffected.
 
 The compact previews use the current Play deck lane height (72px fallback), shown
