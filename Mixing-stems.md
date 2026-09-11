@@ -989,6 +989,8 @@ the app theme. Existing saved themes retain their palette and default to RGB. Sp
 colors describe frequencies, not stem identities; the identity Randomize button leaves
 the spectral settings alone. These settings affect Play's full-track waveforms and saved library waveform previews.
 Library previews update immediately without reloading the track or rereading analysis.
+Their brightness is gently reduced to sit alongside the library text; this does not
+dim deck waveforms or change the chosen palette.
 In Deck color mode they use a neutral color because library rows have no assigned deck.
 Choosing a palette preserves the selected waveform mode.
 
@@ -998,6 +1000,11 @@ smoothness .35, detail 2, height .86, strength 100, RGB hue, saturation 100, lig
 50/46/46, opaque fill, curve 2.114115, white edge .8788055, and low/mid/high balance
 .85/1/1.8. V2 shows both representations; Play retains its blended waveform. This
 preset update does not reset your saved Custom settings or change audio crossovers.
+
+Play retains finer peaks from the existing saved scan, so zooming reveals short attacks,
+decays and gaps instead of stretching coarse lobes. The drawing follows the visible zoom
+without changing playback timing. Tracks already loaded before this update gain the finer
+reading on their next normal load; the current session is not reset automatically.
 
 Aurora and Ember are available in production Theme settings too, with their reviewed
 Vivid treatment: violet/green/cyan for Aurora and orange/magenta/blue for Ember,
