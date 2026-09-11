@@ -1095,22 +1095,28 @@ MK4 DAW pair to deck gains, FX controls, beat jumps and loops through Debug → 
 
 ### Waveform V2 comparison
 
-In Debug & experiments, **Waveform V2** compares two refinements of the original
-Waveform lab's Musical topology view. **Three-band** uses blue lows, orange mids and
-pale highs inside the measured peak shape. **Spectral RGB** uses red lows, green mids
-and blue highs inside that same shape. Both have restrained fills and a brighter edge.
-These colors describe frequency content in the decoded stem sum.
+In Debug & experiments, **Waveform V2** lets you tune the shared production waveform
+renderer on the decoded stem sum. **Three-band** shows low/mid/high frequency layers;
+**Spectrum** blends the same frequencies inside the same peak shape. Neither has a
+bright RMS center. These colors describe frequencies, not separated stems.
 
-The compact previews use the current Play deck lane height, shown below the rows
-(72px when no Play lane is available). **Larger view** adds 220px versions. All rows
-share the same source time and whole-track peak scale. Scroll to pan, Shift-scroll
-to zoom, or use **Whole track** to see the entire recording.
+Start with **Topology A**, **Rekordbox inspired**, **Denon inspired**, **Traktor inspired**
+or **RGB**, then adjust **Smoothness**, **Detail**, **Height ratio**, and **Color strength**.
+The reference presets suggest familiar information layouts using our styling; they do
+not reproduce the other products' proprietary analysis. **Palette & layer balance**
+opens per-band hue, saturation and lightness, low/mid and high/mid proportions, and edge
+brightness. **Reset style** restores Topology A. Your visual settings survive reloads
+and track changes; production defaults and audio playback are unaffected.
 
-**Stem activity** adds separately labeled strips in the app's stem colors. Their
-brightness shows stem RMS from −60 to 0 dBFS; it does not change the frequency colors.
-The earlier bright-center design and its controls remain under **Legacy RMS experiment**.
-The original Waveform lab, Waveform rendering experiments and production waveforms
-remain available unchanged. This comparison does not start playback.
+The compact previews use the current Play deck lane height (72px fallback), shown
+below the rows. **Larger view** adds 220px versions. All rows share source time and a
+fixed whole-track peak scale. Scroll to pan, Shift-scroll to zoom, or use **Whole track**.
+Smoothing changes the curve between measured points; it does not create new audio detail.
+
+**Stem activity** adds separately labeled strips in the app's stem colors, with RMS
+brightness from −60 to 0 dBFS. The earlier bright-center experiment remains under
+**Legacy RMS experiment**. Original Waveform lab and rendering experiments are unchanged.
+This comparison does not start playback.
 
 Deck panels A–D share the master strip’s background color. Deck accents, keyboard
 focus and highlighted drop targets remain distinct.
