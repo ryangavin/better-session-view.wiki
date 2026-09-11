@@ -84,7 +84,7 @@ controls, LEDs, screen labels and the refined knob feel still need physical conf
 
 Filter, Low/Mid/High EQ and both Trim knobs have a small neutral detent: slow turns
 near neutral snap to exactly zero, and a deliberate turn escapes it. This only affects
-MIDI input. FX A/B sends remain continuous. Master Trim is bounded to −12…+12 dB.
+MIDI input. FX A/B sends remain continuous. Master Trim is bounded to −24…+12 dB.
 
 The **mod wheel** uses the matching standard **MIDI Out** input in addition to the DAW
 pair. The controller panel shows whether that input is available and the channel it
@@ -148,3 +148,6 @@ remains disabled while input channels are ignored. Labels appear on movement.
 
 Physical selector operation is now confirmed by the user. The new always-visible pad
 layout, deck-colored loop pads and fader labels still need a hardware trial.
+
+Deck and Master Trim now match EQ at **−24 to +12 dB**. Both reset to **0 dB**.
+Knobs7 and8 span the full range and snap to zero around two-thirds travel.
