@@ -1111,3 +1111,6 @@ brightness shows stem RMS from −60 to 0 dBFS; it does not change the frequency
 The earlier bright-center design and its controls remain under **Legacy RMS experiment**.
 The original Waveform lab, Waveform rendering experiments and production waveforms
 remain available unchanged. This comparison does not start playback.
+
+Deck panels A–D share the master strip’s background color. Deck accents, keyboard
+focus and highlighted drop targets remain distinct.
