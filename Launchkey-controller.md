@@ -21,8 +21,9 @@ verified. Avoid having another DAW control the same DAW pair simultaneously.
 | Faders 5–8 | Unused |
 | Fader 9 | Master gain |
 | Fader buttons 1–4 / 9 | Focus deck A–D / Master |
-| Knobs 1–7 | Focused deck/master FX A, Filter, FX B, low/mid/high EQ, trim |
-| Knob 8 | Unused |
+| Knobs 1–3 | Focused deck/master FX A, Filter, FX B |
+| Knob 4 | Unused |
+| Knobs 5–8 | Focused deck/master Low, Mid, High, Trim |
 | Top pads 1–4 | Focused deck quick loop, half, double, loop on/off |
 | Top pads 5–8 | Unused |
 | Bottom pads 1–5, left to right | Focused deck Play/Pause (green), hold Cue (orange), Sync, beat back, beat forward |
