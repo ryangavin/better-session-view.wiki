@@ -1114,3 +1114,21 @@ remain available unchanged. This comparison does not start playback.
 
 Deck panels A–D share the master strip’s background color. Deck accents, keyboard
 focus and highlighted drop targets remain distinct.
+
+### Play stem gain and output limiting
+
+Each Play stem knob reads **−∞ dB** at mute, **0.0 dB** at unity and up to **+6.0 dB**.
+Reset returns to 0 dB. Existing saved gain values keep the same volume. Deck and Master
+Trim both span **−24 to +12 dB**, with 0 dB as their reset.
+
+The complete master mix, including FX returns, passes through a stereo-linked limiter
+before the main hardware output, published Master and recording taps. The final
+headphone cue/master blend has a separate limiter before headphone outputs and Phones
+publication. Both use a −1 dBFS sample-peak ceiling, preserving normal below-threshold
+dynamics without makeup gain. Sustained overload still reduces dynamics.
+
+The master limiter adds about 5 ms. Cue is delayed to match master before blending,
+and the headphone limiter adds another 5 ms: about 10 ms total for headphones.
+Individual published decks remain separate and unlimited; keep those feeds below
+clipping at the receiving boundary. These are sample-peak limiters, not true-peak
+protection or a guarantee against distortion inside an effect.
