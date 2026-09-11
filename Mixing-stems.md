@@ -795,6 +795,7 @@ Prep/Play selects one view; the three audio switches remain independent toggles.
 Link status and Prep's linked-only Link pins follow in the same group.
 **Transport** contains play/stop, tempo and position (plus the track loop in Prep);
 **Timing** contains launch timing, marker quantization and quick-loop length in Play.
+Transport and Timing sit together with a small, consistent gap.
 All retain their existing shortcuts and availability. **Settings** stays on the right.
 On narrower windows, Transport and Timing move to a second row to keep the controls
 readable.
