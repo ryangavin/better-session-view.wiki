@@ -110,6 +110,39 @@ ready. **Stop after current track**, closing the workspace, switching tabs or re
 the tab stops scheduling after the current result saves. Saved results remain available
 in the library. Opening or previewing the panel never starts work automatically.
 
+### Compare whole-recording key detectors
+
+The Key detection panel also offers **Whole-mix detector comparison**: libkeyfinder
+and Essentia analyze the complete original recording, so stems are not required.
+Choose **Compare selected track**, or review the checked recordings and explicitly
+start **Compare checked tracks**. Bass is an optional cached baseline. Results stay
+in separate experimental files and do not replace library keys or manual overrides.
+Canonical bass diagnostics and backfill are inside their own disclosure below it.
+
+Install the optional local tools from the source checkout with
+`node tools/mix-key-experiments-setup.ts`. They are isolated from the app's normal
+engine. Missing tools show setup instructions; new native handlers require a safe
+rebuild/restart. These research dependencies are not shipped with the app.
+
+The comparison records backend/version, original-audio hash, configuration, result,
+runtime and score meaning. Scores are not comparable across detectors and are never
+averaged. Stop after current track keeps completed results and stops scheduling.
+The shared worker slot prevents concurrent analysis jobs.
+
+**Load library results and references** reads the saved comparison inventory; download
+exports loaded evidence. References retain direct source links and version notes.
+Published references are fallible; disputed, missing, unmatched-version and stale-audio
+references are excluded from accuracy. Exact pitch class/mode accepts enharmonic and
+Camelot equivalents. Unknown/ambiguous predictions count as abstentions. Agreement
+between detectors is not proof of accuracy. A person can explicitly save a separately
+verified reference without changing the library key.
+
+The September 11 research inventory covers 24 recordings: 10 published references,
+9 disputed, 3 needing version confirmation and 2 without published keys. No user audio
+was uploaded. Synthetic C-major and silence checks passed for both detectors, but
+full-library accuracy has not yet been measured. Essentia took about 45 seconds per
+synthetic invocation here, including startup; full recordings may take longer.
+
 ### Command-line backfill for an existing library
 
 During development, run `node tools/mix-key-backfill.ts` while `npm run dev:mix` is
