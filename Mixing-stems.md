@@ -114,7 +114,9 @@ Drag the heading or use Alt+Left/Right to move it. Existing layouts gain Key aft
 without changing the relative order of other columns. The Keys quick filter remains
 available, and Song contains only the title and artwork.
 
-**BPM** shows the measured tempo or range, or a dash when none is saved. **Analysis**
+**BPM** shows a consistent musical tempo for steady songs. Only supported sustained
+tempo regions produce a range; a displaced kick or clap does not. A dash means no usable
+reading, including a half/double beat-count ambiguity needing grid review. **Analysis**
 shows only a tiny whole-song waveform, colored with your waveform palette, when a saved
 original-audio scan exists. A missing waveform shows a dash. Browsing reads saved analysis
 only and never starts audio processing. When first-time deck analysis saves a waveform, the library row updates automatically.
@@ -363,8 +365,12 @@ fall on, and the beat lines come back as there is room for them.
 ## The tempo, and where bar 1 is
 
 **A song arrives gridded.** As soon as the stems are read, mix[flow] fits a tempo *and*
-a downbeat to the song, and the header shows the tempo beside **Grid** — a range, like
-`128–140`, where the record moves. Whether the grid is right is a thing you hear and
+a downbeat to the song, and fits a musical clock through the detected beats. The header
+shows one BPM beside **Grid** for a steady song and a range only for supported sustained
+tempo changes. Raw beat observations remain available for diagnosis. A half/double
+counting ambiguity says **Check beat count** and needs review before Play Sync. Manual
+grids stay as prepared; older analyses with no recorded algorithm need explicit review
+or reanalysis to adopt the new fitting. Whether the grid is right is a thing you hear and
 see rather than a number: open Grid, press Space, and watch whether the
 ticks in the warp lane sit on the bar lines all the way to the end of the song. Open Grid and the reading beside it says how much of the kit the grid
 holds — see below.
@@ -757,10 +763,14 @@ tracks include guitar and piano; unavailable stems stay disabled.
 on empty decks and when no usable stems were loaded. Original-only tracks still play
 normally; a stale library listing cannot switch them into an empty stem group.
 
-The header’s **1× (Normal speed)** button returns global playback BPM to the current
-leader track’s original analyzed BPM, including saved beat-grid corrections. Playback
-continues without returning to the start. The button is disabled without a playing
-leader with known BPM, or while Link owns the tempo.
+The header’s **1× (Normal speed)** button clears an explicit speed adjustment and
+returns the current leader to native playback at its current musical tempo. It is
+disabled without a playing gridded leader or while Link owns tempo. A sole playing deck
+is the leader regardless of how many other decks are loaded; at normal speed its original
+audio plays unchanged, even if Sync is armed. Starting a follower with Sync on matches
+tempo and beat phase. Stopping the former leader leaves the remaining deck at native
+speed unless you explicitly adjusted that deck's tempo. **Q** controls marker snapping
+and **2 bars** is a quick-loop size; neither controls Sync correction or stretching.
 
 Without Link, the transport stops advancing when the last deck pauses, stops, or reaches
 the end. A playing deck at zero volume still counts, and held Cue auditions keep the
@@ -801,11 +811,14 @@ readable.
   while holding Cue to continue: with Sync on, the latch aligns to the running beat
   reference; with Sync off, it preserves the audition’s timing. Releasing Cue after
   latching keeps playback running.
-- **Sync** matches the timing leader’s tempo and beat phase without changing pitch.
+- **Sync** matches the timing leader’s musical tempo and beat phase. **Preserve pitch**
+  defaults on and keeps the original pitch while changing speed. Turn it off for
+  vinyl-like speed/pitch coupling; it does not match another song’s key.
+  Ongoing correction gently changes speed instead of pulling each drum hit onto a grid.
+  Cue, launch and deliberate scrub alignment still happen as separate actions.
   Without Link, the first playing deck with a saved beat grid leads; loading or syncing
-  another deck never changes its tempo. The header shows the leader’s tempo, or a dash
-  before a leader exists. A **LEADER** label identifies the deck. When it stops, the next
-  playing deck leads; a synced follower keeps its current tempo during handoff. Unsynced
+  another deck never changes its tempo. The header shows the current playback tempo and retains it while stopped. A **LEADER** label identifies the deck. When it stops, the next
+  playing deck leads, returning to native speed unless it has an explicit tempo override. Unsynced
   decks play at recorded speed, and phrase positions remain yours to choose. Link supplies
   external tempo/phase when enabled.
 - The header **Play/Pause** (or Space) controls all loaded decks. **Stop** stops them,
