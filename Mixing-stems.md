@@ -98,6 +98,8 @@ the edge handle and press **Left/Right** (8 pixels per step). **Double-click the
 press **Home** on its handle to restore that column’s default width. The hover hint
 reminds you of these controls. New columns get default widths without changing yours.
 
+Only the song rows scroll vertically, so the scrollbar starts below the full-width column header.
+The header stays aligned when scrolling horizontally, resizing or reordering columns.
 The table scrolls horizontally when the sidebar is too narrow for all seven columns.
 The library's existing right-edge handle still changes its width. Long titles and credits show their full text on hover.
 
@@ -117,8 +119,13 @@ available, and Song contains only the title and artwork.
 **BPM** shows a consistent musical tempo for steady songs. Only supported sustained
 tempo regions produce a range; a displaced kick or clap does not. A dash means no usable
 reading, including a half/double beat-count ambiguity needing grid review. **Analysis**
-shows only a tiny whole-song waveform, colored with your waveform palette, when a saved
-original-audio scan exists. A missing waveform shows a dash. Browsing reads saved analysis
+shows a representative whole-song envelope, colored with your waveform palette, when a saved
+original-audio scan exists. The envelope emphasizes sustained activity while keeping a smaller
+contribution from isolated peaks, so a single loud instant does not fill an entire region.
+Quiet regions stay quiet; it is not a sample-accurate peak meter or a per-song normalization.
+The waveform box matches the 22px album art. Row contents are vertically centered;
+Analysis and Stems are horizontally centered too, while text stays left-aligned. Song,
+BPM, Key and headings share the same 11px table typography. A missing waveform shows a dash. Browsing reads saved analysis
 only and never starts audio processing. When first-time deck analysis saves a waveform, the library row updates automatically.
 Offscreen rows pick up the saved result when scrolled into view; no reload or manual
 refresh is needed. A failed save does not display a completed waveform. Pending and
@@ -126,7 +133,7 @@ failed cache reads keep the dash, with their state available on hover.
 
 **Stems** has its own column beside Analysis. Four available stems make a tiny 2×2 square
 of colored tiles; six make a 3×2 grid. Partial sets show only the stems actually present,
-and no stems shows a small three-lane **Separate stems** icon button. Click it, or focus
+and no stems shows a small branching-line **Generate stems** icon button. Click it, or focus
 it and press Enter/Space, to select that track and open its Prep separation screen.
 The icon is muted at rest and turns bright on hover or keyboard focus, matching the quiet buttons. Only the icon lights up; there is no background highlight.
 Separation starts only when you explicitly press Generate stems; an existing job keeps
@@ -1188,3 +1195,14 @@ and the headphone limiter adds another 5 ms: about 10 ms total for headphones.
 Individual published decks remain separate and unlimited; keep those feeds below
 clipping at the receiving boundary. These are sample-peak limiters, not true-peak
 protection or a guarantee against distortion inside an effect.
+
+### Paired deck controls and position display
+
+Every deck groups the loop move-left/right buttons together, and halve/double in a
+separate group. The bottom beat-jump arrows form their own group. Their actions and
+availability are unchanged.
+
+The header shows one position display, defaulting to beats. Click it or focus it and
+press Enter/Space to switch between bar.beat.sixteenth and elapsed minutes:seconds.
+The display keeps its width, remembers the choice, and never starts, stops or seeks
+playback. Its tooltip and accessible label name the current and next display.
