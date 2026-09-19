@@ -26,7 +26,7 @@ through a Max for Live device — it never touches your `.als` file.
 | [The running order](The-running-order) | dragging songs and scenes into the order you want |
 | [Moving clips](Moving-clips) | dragging clips between slots |
 | [Push](Push) | one encoder that walks the running order by name, without the laptop |
-| [Visuals](Visuals) | generated visuals that follow the set — design them first, bind them after |
+| [Visuals](https://github.com/openflowfm/visuals/wiki) | generated visuals that follow the set — its own app, with its own manual |
 | [Mixing stems](Mixing-stems) | mix[flow]'s lanes: which stems you get, and zooming in on them |
 
 ## When it goes wrong
