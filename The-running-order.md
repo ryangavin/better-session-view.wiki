@@ -3,7 +3,8 @@
 > **This is the only thing in the app that can destroy work, and the only write with no
 > undo on our side.** Read [Undo](Undo) before using it in anger.
 
-Three ways to reorder, for three different jobs.
+Three ways to reorder, for three different jobs — and a fourth, **New show**, that sets
+the order *and* deletes every song you didn't name.
 
 ## Dragging one song in the grid
 
@@ -112,6 +113,48 @@ state this app could leave a set in.
 
 Only the scenes that actually have to move do move. Moving one song out of a hundred
 costs what dragging that one song costs.
+
+## Starting a new show
+
+**New show**, at the bottom of the running order, swaps it for a list that starts empty.
+Type tonight's songs in the order you'll play them; when you're done, the set holds those
+songs in that order and **every other song is deleted**.
+
+Typing suggests the set's songs that aren't in the list yet. Matching ignores case; the
+exact title comes first, then titles that start with what you typed, then titles that
+contain it.
+
+| key | does |
+|---|---|
+| **Enter** | adds the highlighted suggestion (the first, unless you moved) and clears the field |
+| **↑ / ↓** | moves the highlight |
+| **Backspace** in an empty field | takes the last song back out |
+| **Esc** | clears the field; in an empty field, closes the modal |
+
+Clicking a suggestion adds it too. Each row reads like the running order's — position,
+bpm, key, name, tag — and can be dragged, nudged with `↑`/`↓`, or taken out with `×`.
+
+What is kept follows the running order's rules exactly:
+
+- **The picked songs, in the order you typed them**, each song's runs gathered into one.
+- **A scene the app couldn't read** goes with the song it currently sits after: kept if
+  that song is in the show, deleted if it isn't. Unread scenes above the first song stay
+  at the top.
+
+**Commit takes two presses.** The first arms it, and the button says what the second will
+do — `Delete 34 songs — press again`. Any change to the list disarms it. Before either
+press, the line beside it states the cost and how many songs and scenes will be deleted.
+Commit stays disabled while the list is empty.
+
+It goes to Live as one plan and one message, and the app sends the name of every scene it
+planned against. If the set changed in Live since — a scene renamed, added or removed —
+the bridge refuses the plan and nothing happens; take a fresh snapshot and commit again.
+If a copy fails partway, **nothing is deleted**: the set holds the new order's copies, some
+blank scenes and every original, and the log says so in red — tidy it up in Live.
+
+Committing closes the modal and clears the selection. **There is no undo here** for the
+reason below, and this one deletes whole songs. **Save your set before committing a new
+show.**
 
 ## Why there's no undo
 
