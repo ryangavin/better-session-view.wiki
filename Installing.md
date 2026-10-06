@@ -45,8 +45,8 @@ clone of the repository.
 1. Drag `SessionBridge.amxd` onto any track. It's an audio effect with a straight
    passthrough, so it's inert on the signal path — the Master track is a fine home.
 2. Wait for the device's Status to read **Connected to Live**.
-3. Open **set[flow]**, the session manager. It finds the device by itself, and the
-   **set[flow]** dot on the device lights up.
+3. Open **set[flow]**, the session manager. It finds the device by itself, and
+   **set[flow]** appears on the device's face with its dot lit.
 
 The set loads by itself — you don't have to ask for it. The snapshot starts as soon as
 the device reports it's ready to talk to Live.
@@ -61,21 +61,25 @@ the device reports it's ready to talk to Live.
 | `Waiting for Live` | the server is listening, but Live isn't answering yet |
 | `Connected to Live` | running — the resting state, whether or not an app is attached |
 
-Under it, one row for each app in the suite, each with a dot in that app's own colour.
-The dot is lit while that app is connected and a dead grey while it isn't — so if the
-grid has gone quiet, the device tells you at a glance whether the app is still on the
-other end.
+Under it, a row for each app that has connected — **set[flow]**, **visual[flow]**,
+**chart[flow]**, **master[flow]**, or anything newer — in the order each first
+connected, with a dot in that app's own colour. An app that tells the device its version
+shows it beside its name. The dot is lit while that app is connected — so if the grid has
+gone quiet, the device tells you at a glance whether the app is still on the other end.
 
-| row | lights when |
-|---|---|
-| **set[flow]** | the session manager is attached |
-| **visual[flow]** | the VJ rig is attached |
-| **chart[flow]** | the chart server is attached — one dot however many phones are reading it |
+**Closing an app dims its row rather than removing it.** The name greys out and the dot
+goes dark, but the row stays where it was and the ones below don't move up, so an app is
+always where you last saw it. Open the app again and its row lights back up. The rows
+reset only when the device reloads.
 
-The rows never move, so you're reading a colour rather than a list.
+One app is one row however many connections it has — **chart[flow]** gets one dot
+however many phones are reading it.
 
-**`plus 1 more`** appears under them when something else is on the socket: a second
-set[flow] window, or a browser you left pointed at the device. It's worth chasing — an
+There are four rows. A fifth app takes the place of one that has closed; if all four are
+still connected, it is counted in the line below instead.
+
+**`plus 1 more`** appears under the rows when something on the socket has no lit row: an
+app past the fourth, or a browser you left pointed at the device. It's worth chasing — an
 old window on another desktop is still connected, and still reading and writing the same
 set.
 
@@ -109,7 +113,9 @@ The server binds `127.0.0.1` only, and nothing is downloaded at runtime. This is
 to work on stage with no network.
 
 **One device per set.** Two copies would fight over port 17800; a second instance posts
-a warning rather than crashing.
+a warning rather than crashing. (master[flow]'s small measuring device, the probe, is a
+different device and you can load as many as you like — see
+[master[flow]](https://github.com/openflowfm/master).)
 
 ## After an update
 

@@ -30,11 +30,13 @@ picked up without reloading the page.
 every timing line lands there. That's the first place to look for anything the app
 can't tell you.
 
-Under Status, a row per app — **set[flow]**, **visual[flow]**, **chart[flow]** — with a
-dot that lights while that app is connected. A dot that stays dark after you've opened
-the app means it never reached the device, not that the device is broken. And `plus 1
-more` under the rows means something you may not know about is attached: a second window
-left on another desktop is still connected, and still writing.
+Under Status, a row for each app that has connected — **set[flow]**, **visual[flow]**,
+**chart[flow]**, **master[flow]** — in the order each first connected, with a dot that
+lights while that app is connected. A closed app's row dims rather than disappearing. An
+app that has no row, or whose row stays dim, after you've opened it never reached the
+device — that isn't the device being broken. And `plus 1 more` under the rows means
+something you may not know about is attached: an app past the fourth row, or a browser
+left on another desktop that is still connected, and still writing.
 
 Common causes:
 
